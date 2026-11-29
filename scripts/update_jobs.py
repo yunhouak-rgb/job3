@@ -41,7 +41,7 @@ with open("jobs.html", "r", encoding="utf-8") as f:
     content = f.read()
 
 jobs_json = json.dumps(result, ensure_ascii=False)
-content = re.sub(r'const STATIC_JOBS = .*?;', f'const STATIC_JOBS = {jobs_json};', content)
+content = re.sub(r'const STATIC_JOBS = [^\n]*', lambda m: f'const STATIC_JOBS = {jobs_json};', content)
 
 with open("jobs.html", "w", encoding="utf-8") as f:
     f.write(content)
