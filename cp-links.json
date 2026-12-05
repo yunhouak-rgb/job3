@@ -1,299 +1,306 @@
 {
- "_안내": "쿠팡 파트너스에서 각 search 주소로 '간편 링크 만들기'를 한 뒤, 나온 단축 링크(https://link.coupang.com/...)를 url에 붙여 넣으면 해당 글에 자동으로 표시됩니다. url이 비어 있으면 화면에 아무것도 나오지 않습니다. src가 linkprice인 항목은 링크프라이스 딥링크(bestmore.net/click.php, 어필리에이트 A100709938)입니다.",
- "items": {
-  "suit-men": {
-   "label": "남자 면접 정장 보기",
-   "search": "https://www.coupang.com/np/search?q=%EB%82%A8%EC%9E%90+%EB%A9%B4%EC%A0%91+%EC%A0%95%EC%9E%A5",
-   "url": "https://link.coupang.com/a/iD9tuuQuuO",
-   "icon": "👔",
-   "note": "첫 면접은 검정·네이비 무지가 무난합니다"
-  },
-  "suit-women": {
-   "label": "여자 면접 정장 보기",
-   "search": "https://www.coupang.com/np/search?q=%EC%97%AC%EC%9E%90+%EB%A9%B4%EC%A0%91+%EC%A0%95%EC%9E%A5",
-   "url": "https://link.coupang.com/a/iD9uD8h2Ki",
-   "icon": "🧥",
-   "note": "바지·스커트 정장 모두 괜찮습니다"
-  },
-  "shirt": {
-   "label": "면접 셔츠·블라우스 보기",
-   "search": "https://www.coupang.com/np/search?q=%EB%A9%B4%EC%A0%91+%EC%85%94%EC%B8%A0",
-   "url": "https://link.coupang.com/a/iD9uRXCuU8",
-   "icon": "👕",
-   "note": "흰색·하늘색 기본 셔츠가 무난합니다"
-  },
-  "webcam": {
-   "label": "화상 면접용 웹캠 보기",
-   "search": "https://www.coupang.com/np/search?q=%EC%9B%B9%EC%BA%A0",
-   "url": "https://link.coupang.com/a/iD9u55hMtw",
-   "icon": "📷",
-   "note": "노트북 내장 카메라가 흐릴 때"
-  },
-  "ring-light": {
-   "label": "화상 면접용 조명 보기",
-   "search": "https://www.coupang.com/np/search?q=%EB%A7%81%EB%9D%BC%EC%9D%B4%ED%8A%B8",
-   "url": "https://link.coupang.com/a/iD9vj2yIa4",
-   "icon": "💡",
-   "note": "얼굴이 어둡게 나올 때 정면 조명"
-  },
-  "aptitude-book": {
-   "label": "해커스 GSAT 통합 기본서",
-   "search": "https://www.coupang.com/vp/products/9268797670",
-   "url": "https://link.coupang.com/a/jdOzuES8ya",
-   "icon": "📘",
-   "note": "수리·추리 기출유형 + 실전모의고사"
-  },
-  "ncs-book": {
-   "label": "해커스공기업 NCS 통합 기본서",
-   "search": "https://www.coupang.com/vp/products/9263011645",
-   "url": "https://link.coupang.com/a/jdOAOEYxhI",
-   "icon": "📙",
-   "note": "모듈형·피듈형 한 권 정리"
-  },
-  "toeic-book": {
-   "label": "ETS 토익 정기시험 기출문제집 1000 Vol.5",
-   "search": "https://www.coupang.com/vp/products/9640276384",
-   "url": "https://link.coupang.com/a/jdOAZrXCGO",
-   "icon": "📕",
-   "note": "출제기관 실전 문제로 점수 확인"
-  },
-  "civil-interview-book": {
-   "label": "스티마 면접 지방직(공통편)",
-   "search": "https://www.coupang.com/vp/products/9604440112",
-   "url": "https://link.coupang.com/a/jdOCSQjeHA",
-   "icon": "🗣️",
-   "note": "지방직 면접 공통 질문 대비"
-  },
-  "cert-book": {
-   "label": "시나공 컴활 2급 필기+실기",
-   "search": "https://www.coupang.com/vp/products/9103413277",
-   "url": "https://link.coupang.com/a/jdOCmcHoL6",
-   "icon": "💻",
-   "note": "필기·실기 한 권 구성"
-  },
-  "udemy-excel": {
-   "label": "실무 엑셀 강의 보기 (Udemy)",
-   "src": "linkprice",
-   "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3D%25EC%2597%2591%25EC%2585%2580%26lang%3Dko",
-   "icon": "🎓",
-   "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
-  },
-  "udemy-sql": {
-   "label": "SQL·데이터 분석 강의 보기 (Udemy)",
-   "src": "linkprice",
-   "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DSQL%26lang%3Dko",
-   "icon": "🎓",
-   "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
-  },
-  "udemy-python": {
-   "label": "파이썬 강의 보기 (Udemy)",
-   "src": "linkprice",
-   "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3D%25ED%258C%258C%25EC%259D%25B4%25EC%258D%25AC%26lang%3Dko",
-   "icon": "🎓",
-   "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
-  },
-  "udemy-ai": {
-   "label": "ChatGPT·생성형 AI 활용 강의 보기 (Udemy)",
-   "src": "linkprice",
-   "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DChatGPT%26lang%3Dko",
-   "icon": "🎓",
-   "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
-  },
-  "laptop-bag": {
-   "label": "노트북 가방 보기",
-   "search": "https://www.coupang.com/np/search?q=%EB%85%B8%ED%8A%B8%EB%B6%81+%EA%B0%80%EB%B0%A9",
-   "url": "https://link.coupang.com/a/iI2BDarwu4",
-   "icon": "💼",
-   "note": "출근용 노트북 수납"
-  },
-  "card-wallet": {
-   "label": "명함지갑 보기",
-   "search": "https://www.coupang.com/np/search?q=%EB%AA%85%ED%95%A8%EC%A7%80%EA%B0%91",
-   "url": "https://link.coupang.com/a/iI2DkhnvcO",
-   "icon": "🪪",
-   "note": "입사하면 명함을 받습니다"
-  },
-  "tumbler": {
-   "label": "텀블러 보기",
-   "search": "https://www.coupang.com/np/search?q=%ED%85%80%EB%B8%94%EB%9F%AC",
-   "url": "https://link.coupang.com/a/iI2EwugJWe",
-   "icon": "🥤",
-   "note": "사무실에서 매일 쓰는 물건"
-  },
-  "interview-bag": {
-   "label": "면접용 서류가방 보기",
-   "search": "https://www.coupang.com/np/search?q=%EC%84%9C%EB%A5%98%EA%B0%80%EB%B0%A9",
-   "url": "https://link.coupang.com/a/iI2EH57tNQ",
-   "icon": "👜",
-   "note": "A4 서류가 구겨지지 않는 크기"
-  },
-  "interview-shoes": {
-   "label": "면접 구두 보기",
-   "search": "https://www.coupang.com/np/search?q=%EB%A9%B4%EC%A0%91+%EA%B5%AC%EB%91%90",
-   "url": "https://link.coupang.com/a/iI2EUdb5Yy",
-   "icon": "👞",
-   "note": "새 구두는 미리 신어 길들이기"
-  },
-  "pen-gift": {
-   "label": "각인 볼펜 보기",
-   "search": "https://www.coupang.com/np/search?q=%EA%B0%81%EC%9D%B8+%EB%B3%BC%ED%8E%9C",
-   "url": "https://link.coupang.com/a/iI2E6uj4Xk",
-   "icon": "🖊️",
-   "note": "이름 각인으로 취업 선물"
-  },
-  "laptop-office": {
-   "label": "사무용 노트북 보기",
-   "search": "https://www.coupang.com/np/search?q=%EC%82%AC%EB%AC%B4%EC%9A%A9+%EB%85%B8%ED%8A%B8%EB%B6%81",
-   "url": "https://link.coupang.com/a/iI3O1wXRNQ",
-   "icon": "💻",
-   "note": "문서·화상회의용 기본 사양"
-  },
-  "laptop-light": {
-   "label": "가벼운 노트북 보기",
-   "search": "https://www.coupang.com/np/search?q=%EA%B0%80%EB%B2%BC%EC%9A%B4+%EB%85%B8%ED%8A%B8%EB%B6%81",
-   "url": "https://link.coupang.com/a/iI3PetjLbg",
-   "icon": "🪶",
-   "note": "들고 다닐 일이 많을 때"
-  },
-  "laptop-dev": {
-   "label": "개발자 노트북 보기",
-   "search": "https://www.coupang.com/np/search?q=%EA%B0%9C%EB%B0%9C%EC%9E%90+%EB%85%B8%ED%8A%B8%EB%B6%81",
-   "url": "https://link.coupang.com/a/iI3QW9Nj64",
-   "icon": "🖥️",
-   "note": "메모리 16GB 이상부터 보기"
-  },
-  "monitor": {
-   "label": "주연테크 27인치 FHD 100Hz 모니터 V27FX",
-   "search": "https://www.coupang.com/vp/products/7410323525",
-   "url": "https://link.coupang.com/a/i2uBmEKQU0",
-   "icon": "🖥️",
-   "note": "사무용 27인치, 리뷰 많은 기본형"
-  },
-  "laptop-stand": {
-   "label": "홈플래닛 와이드 메탈 노트북 거치대",
-   "search": "https://www.coupang.com/vp/products/4674285118",
-   "url": "https://link.coupang.com/a/i2uAYHg7Pg",
-   "icon": "📐",
-   "note": "화상 면접 때 카메라 눈높이 맞추기"
-  },
-  "keyboard-mouse": {
-   "label": "로지텍 무소음 무선 키보드·마우스 MK295",
-   "search": "https://www.coupang.com/vp/products/4829338756",
-   "url": "https://link.coupang.com/a/i2uBJBlzqe",
-   "icon": "⌨️",
-   "note": "노트북 작업이 길 때"
-  },
-  "monitor-arm": {
-   "label": "카멜 싱글 모니터암 CA1",
-   "search": "https://www.coupang.com/vp/products/8586588219",
-   "url": "https://link.coupang.com/a/i2uwS7wotU",
-   "icon": "🦾",
-   "note": "모니터 높이를 눈높이에 맞출 때"
-  },
-  "monitor-arm-dual": {
-   "label": "카멜 듀얼 모니터암 CA-1D",
-   "search": "https://www.coupang.com/vp/products/4896992301",
-   "url": "https://link.coupang.com/a/i2ux95cYgK",
-   "icon": "🦾",
-   "note": "모니터 2대를 나란히 띄울 때"
-  },
-  "hdmi": {
-   "label": "벨킨 HDMI 2.1 케이블 2m",
-   "search": "https://www.coupang.com/vp/products/6241080920",
-   "url": "https://link.coupang.com/a/i2uylqFkaW",
-   "icon": "🔌",
-   "note": "노트북 포트와 모니터 단자를 먼저 확인"
-  },
-  "vertical-mouse": {
-   "label": "로지텍 리프트 버티컬 마우스",
-   "search": "https://www.coupang.com/vp/products/7295558262",
-   "url": "https://link.coupang.com/a/i2uyxh3EBM",
-   "icon": "🖱️",
-   "note": "손목을 세운 자세로 쥐는 마우스"
-  },
-  "wrist-rest": {
-   "label": "레이저 키보드 손목 받침대",
-   "search": "https://www.coupang.com/vp/products/1232274995",
-   "url": "https://link.coupang.com/a/i2uyIG5G8a",
-   "icon": "✋",
-   "note": "키보드 앞 손목 높이 맞추기"
-  },
-  "office-chair": {
-   "label": "체어클럽 M2 헤더형 메쉬의자",
-   "search": "https://www.coupang.com/vp/products/2420328",
-   "url": "https://link.coupang.com/a/i2uABAHHhs",
-   "icon": "🪑",
-   "note": "등판 메쉬·헤드레스트형"
-  },
-  "lumbar-chair": {
-   "label": "에이블루 커블체어 와이더",
-   "search": "https://www.coupang.com/vp/products/5617771260",
-   "url": "https://link.coupang.com/a/i2uANzE2KW",
-   "icon": "🪑",
-   "note": "의자 위에 올려 쓰는 자세 보조 의자"
-  },
-  "excel-pad": {
-   "label": "엑셀 단축키·함수 장패드",
-   "search": "https://www.coupang.com/vp/products/8871703947",
-   "url": "https://link.coupang.com/a/i2uBaNiaTQ",
-   "icon": "⌨️",
-   "note": "책상에 깔아 두고 바로 보는 단축키표"
-  },
-  "cooling-pad": {
-   "label": "노벨뷰 노트북 쿨러 거치대",
-   "search": "https://www.coupang.com/vp/products/115777942",
-   "url": "https://link.coupang.com/a/i2uBx42n2i",
-   "icon": "🌀",
-   "note": "노트북 바닥 열을 빼 주는 받침"
-  },
-  "monitor-stand": {
-   "label": "스톤힐 MS-01 메탈 모니터 받침대",
-   "search": "https://www.coupang.com/vp/products/8565578311",
-   "url": "https://link.coupang.com/a/i2uBU3687M",
-   "icon": "🖥️",
-   "note": "모니터암 없이 높이 올리기"
-  },
-  "skct-book": {
-   "label": "에듀윌 SKCT 통합 기본서",
-   "search": "https://www.coupang.com/vp/products/9344830060",
-   "url": "https://link.coupang.com/a/jdOADDei7g",
-   "icon": "📗",
-   "note": "SK 종합역량검사 기출복원 + 모의고사"
-  },
-  "toeic-rc": {
-   "label": "해커스 토익 RC 리딩",
-   "search": "https://www.coupang.com/vp/products/8209981710",
-   "url": "https://link.coupang.com/a/jdOBarhQGa",
-   "icon": "📕",
-   "note": "문법·독해 기본서"
-  },
-  "opic-book": {
-   "label": "해커스 오픽 START (IM 목표)",
-   "search": "https://www.coupang.com/vp/products/7565566877",
-   "url": "https://link.coupang.com/a/jdOBlzmGqq",
-   "icon": "🎤",
-   "note": "IM 등급 목표 단기 준비"
-  },
-  "comp2-book": {
-   "label": "시나공 컴활 2급 필기+실기",
-   "search": "https://www.coupang.com/vp/products/9103413277",
-   "url": "https://link.coupang.com/a/jdOCmcHoL6",
-   "icon": "💻",
-   "note": "필기·실기 한 권 구성"
-  },
-  "comp1-book": {
-   "label": "시나공 컴활 1급 필기+실기",
-   "search": "https://www.coupang.com/vp/products/9103410708",
-   "url": "https://link.coupang.com/a/jdOCxdXmuX",
-   "icon": "💻",
-   "note": "필기·실기 한 권 구성"
-  },
-  "history-book": {
-   "label": "최태성 별별한국사 한능검 심화",
-   "search": "https://www.coupang.com/vp/products/9233416287",
-   "url": "https://link.coupang.com/a/jdOCH2Y5Zt",
-   "icon": "📜",
-   "note": "심화(1·2·3급) 개념 정리"
+  "_안내": "쿠팡 파트너스에서 각 search 주소로 '간편 링크 만들기'를 한 뒤, 나온 단축 링크(https://link.coupang.com/...)를 url에 붙여 넣으면 해당 글에 자동으로 표시됩니다. url이 비어 있으면 화면에 아무것도 나오지 않습니다. src가 linkprice인 항목은 링크프라이스 딥링크(bestmore.net/click.php, 어필리에이트 A100709938)입니다.",
+  "items": {
+    "suit-men": {
+      "label": "남자 면접 정장 보기",
+      "search": "https://www.coupang.com/np/search?q=%EB%82%A8%EC%9E%90+%EB%A9%B4%EC%A0%91+%EC%A0%95%EC%9E%A5",
+      "url": "https://link.coupang.com/a/iD9tuuQuuO",
+      "icon": "👔",
+      "note": "첫 면접은 검정·네이비 무지가 무난합니다"
+    },
+    "suit-women": {
+      "label": "여자 면접 정장 보기",
+      "search": "https://www.coupang.com/np/search?q=%EC%97%AC%EC%9E%90+%EB%A9%B4%EC%A0%91+%EC%A0%95%EC%9E%A5",
+      "url": "https://link.coupang.com/a/iD9uD8h2Ki",
+      "icon": "🧥",
+      "note": "바지·스커트 정장 모두 괜찮습니다"
+    },
+    "shirt": {
+      "label": "면접 셔츠·블라우스 보기",
+      "search": "https://www.coupang.com/np/search?q=%EB%A9%B4%EC%A0%91+%EC%85%94%EC%B8%A0",
+      "url": "https://link.coupang.com/a/iD9uRXCuU8",
+      "icon": "👕",
+      "note": "흰색·하늘색 기본 셔츠가 무난합니다"
+    },
+    "webcam": {
+      "label": "화상 면접용 웹캠 보기",
+      "search": "https://www.coupang.com/np/search?q=%EC%9B%B9%EC%BA%A0",
+      "url": "https://link.coupang.com/a/iD9u55hMtw",
+      "icon": "📷",
+      "note": "노트북 내장 카메라가 흐릴 때"
+    },
+    "ring-light": {
+      "label": "화상 면접용 조명 보기",
+      "search": "https://www.coupang.com/np/search?q=%EB%A7%81%EB%9D%BC%EC%9D%B4%ED%8A%B8",
+      "url": "https://link.coupang.com/a/iD9vj2yIa4",
+      "icon": "💡",
+      "note": "얼굴이 어둡게 나올 때 정면 조명"
+    },
+    "aptitude-book": {
+      "label": "해커스 GSAT 통합 기본서",
+      "search": "https://www.coupang.com/vp/products/9268797670",
+      "url": "https://link.coupang.com/a/jdOzuES8ya",
+      "icon": "📘",
+      "note": "수리·추리 기출유형 + 실전모의고사"
+    },
+    "ncs-book": {
+      "label": "해커스공기업 NCS 통합 기본서",
+      "search": "https://www.coupang.com/vp/products/9263011645",
+      "url": "https://link.coupang.com/a/jdOAOEYxhI",
+      "icon": "📙",
+      "note": "모듈형·피듈형 한 권 정리"
+    },
+    "toeic-book": {
+      "label": "ETS 토익 정기시험 기출문제집 1000 Vol.5",
+      "search": "https://www.coupang.com/vp/products/9640276384",
+      "url": "https://link.coupang.com/a/jdOAZrXCGO",
+      "icon": "📕",
+      "note": "출제기관 실전 문제로 점수 확인"
+    },
+    "civil-interview-book": {
+      "label": "스티마 면접 지방직(공통편)",
+      "search": "https://www.coupang.com/vp/products/9604440112",
+      "url": "https://link.coupang.com/a/jdOCSQjeHA",
+      "icon": "🗣️",
+      "note": "지방직 면접 공통 질문 대비"
+    },
+    "cert-book": {
+      "label": "시나공 컴활 2급 필기+실기",
+      "search": "https://www.coupang.com/vp/products/9103413277",
+      "url": "https://link.coupang.com/a/jdOCmcHoL6",
+      "icon": "💻",
+      "note": "필기·실기 한 권 구성"
+    },
+    "udemy-excel": {
+      "label": "실무 엑셀 강의 보기 (Udemy)",
+      "src": "linkprice",
+      "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3D%25EC%2597%2591%25EC%2585%2580%26lang%3Dko",
+      "icon": "🎓",
+      "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
+    },
+    "udemy-sql": {
+      "label": "SQL·데이터 분석 강의 보기 (Udemy)",
+      "src": "linkprice",
+      "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DSQL%26lang%3Dko",
+      "icon": "🎓",
+      "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
+    },
+    "udemy-python": {
+      "label": "파이썬 강의 보기 (Udemy)",
+      "src": "linkprice",
+      "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3D%25ED%258C%258C%25EC%259D%25B4%25EC%258D%25AC%26lang%3Dko",
+      "icon": "🎓",
+      "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
+    },
+    "udemy-ai": {
+      "label": "ChatGPT·생성형 AI 활용 강의 보기 (Udemy)",
+      "src": "linkprice",
+      "url": "https://bestmore.net/click.php?m=udemy&a=A100709938&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DChatGPT%26lang%3Dko",
+      "icon": "🎓",
+      "note": "무료 미리보기로 수준이 맞는지 먼저 확인"
+    },
+    "laptop-bag": {
+      "label": "노트북 가방 보기",
+      "search": "https://www.coupang.com/np/search?q=%EB%85%B8%ED%8A%B8%EB%B6%81+%EA%B0%80%EB%B0%A9",
+      "url": "https://link.coupang.com/a/iI2BDarwu4",
+      "icon": "💼",
+      "note": "출근용 노트북 수납"
+    },
+    "card-wallet": {
+      "label": "명함지갑 보기",
+      "search": "https://www.coupang.com/np/search?q=%EB%AA%85%ED%95%A8%EC%A7%80%EA%B0%91",
+      "url": "https://link.coupang.com/a/iI2DkhnvcO",
+      "icon": "🪪",
+      "note": "입사하면 명함을 받습니다"
+    },
+    "tumbler": {
+      "label": "텀블러 보기",
+      "search": "https://www.coupang.com/np/search?q=%ED%85%80%EB%B8%94%EB%9F%AC",
+      "url": "https://link.coupang.com/a/iI2EwugJWe",
+      "icon": "🥤",
+      "note": "사무실에서 매일 쓰는 물건"
+    },
+    "interview-bag": {
+      "label": "면접용 서류가방 보기",
+      "search": "https://www.coupang.com/np/search?q=%EC%84%9C%EB%A5%98%EA%B0%80%EB%B0%A9",
+      "url": "https://link.coupang.com/a/iI2EH57tNQ",
+      "icon": "👜",
+      "note": "A4 서류가 구겨지지 않는 크기"
+    },
+    "interview-shoes": {
+      "label": "면접 구두 보기",
+      "search": "https://www.coupang.com/np/search?q=%EB%A9%B4%EC%A0%91+%EA%B5%AC%EB%91%90",
+      "url": "https://link.coupang.com/a/iI2EUdb5Yy",
+      "icon": "👞",
+      "note": "새 구두는 미리 신어 길들이기"
+    },
+    "pen-gift": {
+      "label": "각인 볼펜 보기",
+      "search": "https://www.coupang.com/np/search?q=%EA%B0%81%EC%9D%B8+%EB%B3%BC%ED%8E%9C",
+      "url": "https://link.coupang.com/a/iI2E6uj4Xk",
+      "icon": "🖊️",
+      "note": "이름 각인으로 취업 선물"
+    },
+    "laptop-office": {
+      "label": "사무용 노트북 보기",
+      "search": "https://www.coupang.com/np/search?q=%EC%82%AC%EB%AC%B4%EC%9A%A9+%EB%85%B8%ED%8A%B8%EB%B6%81",
+      "url": "https://link.coupang.com/a/iI3O1wXRNQ",
+      "icon": "💻",
+      "note": "문서·화상회의용 기본 사양"
+    },
+    "laptop-light": {
+      "label": "가벼운 노트북 보기",
+      "search": "https://www.coupang.com/np/search?q=%EA%B0%80%EB%B2%BC%EC%9A%B4+%EB%85%B8%ED%8A%B8%EB%B6%81",
+      "url": "https://link.coupang.com/a/iI3PetjLbg",
+      "icon": "🪶",
+      "note": "들고 다닐 일이 많을 때"
+    },
+    "laptop-dev": {
+      "label": "개발자 노트북 보기",
+      "search": "https://www.coupang.com/np/search?q=%EA%B0%9C%EB%B0%9C%EC%9E%90+%EB%85%B8%ED%8A%B8%EB%B6%81",
+      "url": "https://link.coupang.com/a/iI3QW9Nj64",
+      "icon": "🖥️",
+      "note": "메모리 16GB 이상부터 보기"
+    },
+    "monitor": {
+      "label": "주연테크 27인치 FHD 100Hz 모니터 V27FX",
+      "search": "https://www.coupang.com/vp/products/7410323525",
+      "url": "https://link.coupang.com/a/i2uBmEKQU0",
+      "icon": "🖥️",
+      "note": "사무용 27인치, 리뷰 많은 기본형"
+    },
+    "laptop-stand": {
+      "label": "홈플래닛 와이드 메탈 노트북 거치대",
+      "search": "https://www.coupang.com/vp/products/4674285118",
+      "url": "https://link.coupang.com/a/i2uAYHg7Pg",
+      "icon": "📐",
+      "note": "화상 면접 때 카메라 눈높이 맞추기"
+    },
+    "keyboard-mouse": {
+      "label": "로지텍 무소음 무선 키보드·마우스 MK295",
+      "search": "https://www.coupang.com/vp/products/4829338756",
+      "url": "https://link.coupang.com/a/i2uBJBlzqe",
+      "icon": "⌨️",
+      "note": "노트북 작업이 길 때"
+    },
+    "monitor-arm": {
+      "label": "카멜 싱글 모니터암 CA1",
+      "search": "https://www.coupang.com/vp/products/8586588219",
+      "url": "https://link.coupang.com/a/i2uwS7wotU",
+      "icon": "🦾",
+      "note": "모니터 높이를 눈높이에 맞출 때"
+    },
+    "monitor-arm-dual": {
+      "label": "카멜 듀얼 모니터암 CA-1D",
+      "search": "https://www.coupang.com/vp/products/4896992301",
+      "url": "https://link.coupang.com/a/i2ux95cYgK",
+      "icon": "🦾",
+      "note": "모니터 2대를 나란히 띄울 때"
+    },
+    "hdmi": {
+      "label": "벨킨 HDMI 2.1 케이블 2m",
+      "search": "https://www.coupang.com/vp/products/6241080920",
+      "url": "https://link.coupang.com/a/i2uylqFkaW",
+      "icon": "🔌",
+      "note": "노트북 포트와 모니터 단자를 먼저 확인"
+    },
+    "vertical-mouse": {
+      "label": "로지텍 리프트 버티컬 마우스",
+      "search": "https://www.coupang.com/vp/products/7295558262",
+      "url": "https://link.coupang.com/a/i2uyxh3EBM",
+      "icon": "🖱️",
+      "note": "손목을 세운 자세로 쥐는 마우스"
+    },
+    "wrist-rest": {
+      "label": "레이저 키보드 손목 받침대",
+      "search": "https://www.coupang.com/vp/products/1232274995",
+      "url": "https://link.coupang.com/a/i2uyIG5G8a",
+      "icon": "✋",
+      "note": "키보드 앞 손목 높이 맞추기"
+    },
+    "office-chair": {
+      "label": "체어클럽 M2 헤더형 메쉬의자",
+      "search": "https://www.coupang.com/vp/products/2420328",
+      "url": "https://link.coupang.com/a/i2uABAHHhs",
+      "icon": "🪑",
+      "note": "등판 메쉬·헤드레스트형"
+    },
+    "lumbar-chair": {
+      "label": "에이블루 커블체어 와이더",
+      "search": "https://www.coupang.com/vp/products/5617771260",
+      "url": "https://link.coupang.com/a/i2uANzE2KW",
+      "icon": "🪑",
+      "note": "의자 위에 올려 쓰는 자세 보조 의자"
+    },
+    "excel-pad": {
+      "label": "엑셀 단축키·함수 장패드",
+      "search": "https://www.coupang.com/vp/products/8871703947",
+      "url": "https://link.coupang.com/a/i2uBaNiaTQ",
+      "icon": "⌨️",
+      "note": "책상에 깔아 두고 바로 보는 단축키표"
+    },
+    "cooling-pad": {
+      "label": "노벨뷰 노트북 쿨러 거치대",
+      "search": "https://www.coupang.com/vp/products/115777942",
+      "url": "https://link.coupang.com/a/i2uBx42n2i",
+      "icon": "🌀",
+      "note": "노트북 바닥 열을 빼 주는 받침"
+    },
+    "monitor-stand": {
+      "label": "스톤힐 MS-01 메탈 모니터 받침대",
+      "search": "https://www.coupang.com/vp/products/8565578311",
+      "url": "https://link.coupang.com/a/i2uBU3687M",
+      "icon": "🖥️",
+      "note": "모니터암 없이 높이 올리기"
+    },
+    "skct-book": {
+      "label": "에듀윌 SKCT 통합 기본서",
+      "search": "https://www.coupang.com/vp/products/9344830060",
+      "url": "https://link.coupang.com/a/jdOADDei7g",
+      "icon": "📗",
+      "note": "SK 종합역량검사 기출복원 + 모의고사"
+    },
+    "toeic-rc": {
+      "label": "해커스 토익 RC 리딩",
+      "search": "https://www.coupang.com/vp/products/8209981710",
+      "url": "https://link.coupang.com/a/jdOBarhQGa",
+      "icon": "📕",
+      "note": "문법·독해 기본서"
+    },
+    "opic-book": {
+      "label": "해커스 오픽 START (IM 목표)",
+      "search": "https://www.coupang.com/vp/products/7565566877",
+      "url": "https://link.coupang.com/a/jdOBlzmGqq",
+      "icon": "🎤",
+      "note": "IM 등급 목표 단기 준비"
+    },
+    "comp2-book": {
+      "label": "시나공 컴활 2급 필기+실기",
+      "search": "https://www.coupang.com/vp/products/9103413277",
+      "url": "https://link.coupang.com/a/jdOCmcHoL6",
+      "icon": "💻",
+      "note": "필기·실기 한 권 구성"
+    },
+    "comp1-book": {
+      "label": "시나공 컴활 1급 필기+실기",
+      "search": "https://www.coupang.com/vp/products/9103410708",
+      "url": "https://link.coupang.com/a/jdOCxdXmuX",
+      "icon": "💻",
+      "note": "필기·실기 한 권 구성"
+    },
+    "history-book": {
+      "label": "최태성 별별한국사 한능검 심화",
+      "search": "https://www.coupang.com/vp/products/9233416287",
+      "url": "https://link.coupang.com/a/jdOCH2Y5Zt",
+      "icon": "📜",
+      "note": "심화(1·2·3급) 개념 정리"
+    },
+    "flatbed-scanner": {
+      "label": "엡손 평판 스캐너 퍼펙션 V39II",
+      "search": "https://www.coupang.com/vp/products/7390012592",
+      "url": "https://link.coupang.com/a/jdPQNLUSQK",
+      "icon": "🖨️",
+      "note": "증명서·서류를 해상도 골라 스캔"
+    }
   }
- }
 }

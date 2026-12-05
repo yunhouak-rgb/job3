@@ -1065,3 +1065,4 @@ cd job3-site && cat OPERATIONS.md
 - 출처: Adobe Acrobat 도움말(최적화·페이지 구성), Apple 지원(미리보기 Quartz 필터·썸네일 삭제), Microsoft Edge 인쇄 안내, PDF24, 한글 그림 용량 줄이기 안내 2곳
 - 제외한 수치: 제출처별 업로드 용량 제한(출처마다 상이), 압축률·가격(경쟁사 단일 출처), 알PDF 라이선스 범위(단일 출처 → 약관 확인 문구로 대체)
 - 재측정: 2026-12-26 GSC 노출(pdf 용량 줄이기·pdf 페이지 삭제), GA pdf_merge 이벤트 증가 여부
+- 2026-12-05 (3) pdf-size-reduce 스캔 구간에 쿠팡 인라인 링크(flatbed-scanner, 엡손 V39II·리뷰 165). 재측정 2026-12-19 cp_click item=flatbed-scanner
