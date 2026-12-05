@@ -1044,3 +1044,10 @@ cd job3-site && cat OPERATIONS.md
 - **사고**: 2026-08-19 커밋(1b0102c) 배너 일괄 삽입이 JS 문자열 안에 <a>를 넣어 계산기 8종 스크립트 문법 오류 → 퇴직금·실업급여·최저임금·연차·연차수당·주휴·연장근로·경력 계산기가 약 3개월간 작동 안 함. 스크립트 내 배너 제거로 복구, 브라우저 실행 확인
 - jobs.html STATIC_JOBS 깨짐(봇 정규식 .*?; 가 제목 속 ; 에서 끊김) → 데이터 복구 + scripts/update_jobs.py 정규식 수정. 봇 마지막 업데이트 11-09(이후 미실행 확인 필요)
 - 재발 방지: scripts/jscheck.py (모든 인라인 스크립트 node --check). 배너·링크 일괄 삽입 후 반드시 실행
+
+## 2026-12-05 취업 교재 쿠팡 링크: 검색결과 → 개별 상품 딥링크
+- 교체: aptitude-book(해커스 GSAT 통합 기본서), ncs-book(해커스공기업 NCS), toeic-book(ETS 기출 1000 Vol.5), civil-interview-book(스티마 지방직), cert-book→시나공 컴활 2급
+- 추가: skct-book, toeic-rc, opic-book, comp2-book, comp1-book, history-book(별별한국사 심화)
+- 선정 기준: 쿠팡 검색 상위 중 리뷰 수 최다(GSAT 184, NCS 259, ETS 666, 컴활2 971, 한능검 1,589)
+- 박스 확장 9개 글, 인라인 링크: aptitude-book-guide, toeic-score-for-job
+- 주의: 2027년판 출간 시(1~2월) 인적성 교재 링크 최신판으로 교체. 재측정 2026-12-19 cp_click(item=*-book)

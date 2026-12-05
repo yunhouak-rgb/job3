@@ -37,39 +37,39 @@
    "note": "얼굴이 어둡게 나올 때 정면 조명"
   },
   "aptitude-book": {
-   "label": "인적성(GSAT·SKCT) 문제집 보기",
-   "search": "https://www.coupang.com/np/search?q=%EC%9D%B8%EC%A0%81%EC%84%B1+%EB%AC%B8%EC%A0%9C%EC%A7%91",
-   "url": "https://link.coupang.com/a/iD9wR7qjmK",
+   "label": "해커스 GSAT 통합 기본서",
+   "search": "https://www.coupang.com/vp/products/9268797670",
+   "url": "https://link.coupang.com/a/jdOzuES8ya",
    "icon": "📘",
-   "note": "GSAT·SKCT 등 기업별 기출 유형 확인"
+   "note": "수리·추리 기출유형 + 실전모의고사"
   },
   "ncs-book": {
-   "label": "NCS 문제집 보기",
-   "search": "https://www.coupang.com/np/search?q=NCS+%EB%AC%B8%EC%A0%9C%EC%A7%91",
-   "url": "https://link.coupang.com/a/iD9w7C7h3k",
-   "icon": "📗",
-   "note": "공기업 직업기초능력 대비"
+   "label": "해커스공기업 NCS 통합 기본서",
+   "search": "https://www.coupang.com/vp/products/9263011645",
+   "url": "https://link.coupang.com/a/jdOAOEYxhI",
+   "icon": "📙",
+   "note": "모듈형·피듈형 한 권 정리"
   },
   "toeic-book": {
-   "label": "토익 교재 보기",
-   "search": "https://www.coupang.com/np/search?q=%ED%86%A0%EC%9D%B5+%EA%B5%90%EC%9E%AC",
-   "url": "https://link.coupang.com/a/iD9xlOQwFw",
-   "icon": "📙",
-   "note": "목표 점수대에 맞춰 고르기"
+   "label": "ETS 토익 정기시험 기출문제집 1000 Vol.5",
+   "search": "https://www.coupang.com/vp/products/9640276384",
+   "url": "https://link.coupang.com/a/jdOAZrXCGO",
+   "icon": "📕",
+   "note": "출제기관 실전 문제로 점수 확인"
   },
   "civil-interview-book": {
-   "label": "공무원 면접 교재 보기",
-   "search": "https://www.coupang.com/np/search?q=%EA%B3%B5%EB%AC%B4%EC%9B%90+%EB%A9%B4%EC%A0%91",
-   "url": "https://link.coupang.com/a/iD9xzG2v2O",
-   "icon": "📕",
-   "note": "공무원 면접 기출·5분 발표 대비"
+   "label": "스티마 면접 지방직(공통편)",
+   "search": "https://www.coupang.com/vp/products/9604440112",
+   "url": "https://link.coupang.com/a/jdOCSQjeHA",
+   "icon": "🗣️",
+   "note": "지방직 면접 공통 질문 대비"
   },
   "cert-book": {
-   "label": "자격증 교재 보기",
-   "search": "https://www.coupang.com/np/search?q=%EC%9E%90%EA%B2%A9%EC%A6%9D+%EA%B5%90%EC%9E%AC",
-   "url": "https://link.coupang.com/a/iD9xNzbINE",
-   "icon": "📚",
-   "note": "시험 일정과 개정판 여부 확인"
+   "label": "시나공 컴활 2급 필기+실기",
+   "search": "https://www.coupang.com/vp/products/9103413277",
+   "url": "https://link.coupang.com/a/jdOCmcHoL6",
+   "icon": "💻",
+   "note": "필기·실기 한 권 구성"
   },
   "udemy-excel": {
    "label": "실무 엑셀 강의 보기 (Udemy)",
@@ -252,6 +252,48 @@
    "url": "https://link.coupang.com/a/i2uBU3687M",
    "icon": "🖥️",
    "note": "모니터암 없이 높이 올리기"
+  },
+  "skct-book": {
+   "label": "에듀윌 SKCT 통합 기본서",
+   "search": "https://www.coupang.com/vp/products/9344830060",
+   "url": "https://link.coupang.com/a/jdOADDei7g",
+   "icon": "📗",
+   "note": "SK 종합역량검사 기출복원 + 모의고사"
+  },
+  "toeic-rc": {
+   "label": "해커스 토익 RC 리딩",
+   "search": "https://www.coupang.com/vp/products/8209981710",
+   "url": "https://link.coupang.com/a/jdOBarhQGa",
+   "icon": "📕",
+   "note": "문법·독해 기본서"
+  },
+  "opic-book": {
+   "label": "해커스 오픽 START (IM 목표)",
+   "search": "https://www.coupang.com/vp/products/7565566877",
+   "url": "https://link.coupang.com/a/jdOBlzmGqq",
+   "icon": "🎤",
+   "note": "IM 등급 목표 단기 준비"
+  },
+  "comp2-book": {
+   "label": "시나공 컴활 2급 필기+실기",
+   "search": "https://www.coupang.com/vp/products/9103413277",
+   "url": "https://link.coupang.com/a/jdOCmcHoL6",
+   "icon": "💻",
+   "note": "필기·실기 한 권 구성"
+  },
+  "comp1-book": {
+   "label": "시나공 컴활 1급 필기+실기",
+   "search": "https://www.coupang.com/vp/products/9103410708",
+   "url": "https://link.coupang.com/a/jdOCxdXmuX",
+   "icon": "💻",
+   "note": "필기·실기 한 권 구성"
+  },
+  "history-book": {
+   "label": "최태성 별별한국사 한능검 심화",
+   "search": "https://www.coupang.com/vp/products/9233416287",
+   "url": "https://link.coupang.com/a/jdOCH2Y5Zt",
+   "icon": "📜",
+   "note": "심화(1·2·3급) 개념 정리"
   }
  }
 }
