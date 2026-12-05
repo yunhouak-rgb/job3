@@ -329,6 +329,27 @@
       "url": "https://link.coupang.com/a/jepqFKIFc4",
       "icon": "📘",
       "note": "이론+실무+최신기출 단기형 2급 교재"
+    },
+    "comp2-2027-yigijuk": {
+      "label": "2027 이기적 컴퓨터활용능력 2급 필기+실기 올인원",
+      "search": "https://www.coupang.com/vp/products/9684744829",
+      "url": "https://link.coupang.com/a/jeqZUlPuIm",
+      "icon": "📗",
+      "note": "2027년 출제기준 반영 2급 올인원 교재"
+    },
+    "comp1-2027-yigijuk": {
+      "label": "2027 이기적 컴퓨터활용능력 1급 필기+실기 올인원",
+      "search": "https://www.coupang.com/vp/products/9710654942",
+      "url": "https://link.coupang.com/a/jeq0Eymo3x",
+      "icon": "📗",
+      "note": "2027년 출제기준 반영 1급 올인원 교재"
+    },
+    "comp2-2027-sinagong": {
+      "label": "2027 시나공 컴퓨터활용능력 2급 필기 기본서",
+      "search": "https://www.coupang.com/vp/products/9787304806",
+      "url": "https://link.coupang.com/a/jeq1nLcBc4",
+      "icon": "📘",
+      "note": "2027년 변경 출제기준 반영 2급 필기 기본서"
     }
   }
 }
