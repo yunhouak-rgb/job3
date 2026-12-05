@@ -6,7 +6,15 @@
     <atom:link href="https://jobok.co.kr/rss.xml" rel="self" type="application/rss+xml" />
     <description>채용 실무 관점으로 만든 취업 준비·퇴사 절차 가이드와 무료 계산 도구</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 05 Dec 2026 18:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 19:00:00 +0900</lastBuildDate>
+    <item>
+      <title>전산회계 교재 추천 (1급·2급 독학 교재 고르는 법)</title>
+      <link>https://jobok.co.kr/blog/computer-accounting-book-guide</link>
+      <guid isPermaLink="true">https://jobok.co.kr/blog/computer-accounting-book-guide</guid>
+      <category>기업이해</category>
+      <description>전산회계 1급·2급 교재를 이론·실무 통합서, 기출문제집, 요약형, 단기형으로 나눠 비교. 급수 고르는 법과 실무(KcLep) 연습, 판 확인 기준.</description>
+      <pubDate>Sat, 05 Dec 2026 19:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>한능검 교재 추천 2027 (심화·기본 교재 유형별 고르는 법)</title>
       <link>https://jobok.co.kr/blog/korean-history-book-guide</link>
