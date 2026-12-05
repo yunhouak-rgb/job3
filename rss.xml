@@ -6,7 +6,23 @@
     <atom:link href="https://jobok.co.kr/rss.xml" rel="self" type="application/rss+xml" />
     <description>채용 실무 관점으로 만든 취업 준비·퇴사 절차 가이드와 무료 계산 도구</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 05 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 09:51:00 +0900</lastBuildDate>
+    <item>
+      <title>PDF 페이지 삭제·분할 방법 무료 (크롬·미리보기·아크로뱃으로 일부만 저장)</title>
+      <link>https://jobok.co.kr/blog/pdf-page-delete-split</link>
+      <guid isPermaLink="true">https://jobok.co.kr/blog/pdf-page-delete-split</guid>
+      <category>기업이해</category>
+      <description>PDF에서 필요 없는 페이지를 지우거나 일부만 따로 저장하는 방법. 크롬·엣지 인쇄, 맥 미리보기 썸네일, 아크로뱃 페이지 구성.</description>
+      <pubDate>Sat, 05 Dec 2026 09:51:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>PDF 용량 줄이기 무료 (한글·워드·맥·스캔 PDF 압축 방법 정리)</title>
+      <link>https://jobok.co.kr/blog/pdf-size-reduce</link>
+      <guid isPermaLink="true">https://jobok.co.kr/blog/pdf-size-reduce</guid>
+      <category>기업이해</category>
+      <description>PDF 용량이 커서 업로드·메일 첨부가 안 될 때 줄이는 순서. 한글·워드 그림 줄이기, 아크로뱃 최적화, 맥 미리보기, 스캔 해상도.</description>
+      <pubDate>Sat, 05 Dec 2026 09:50:00 +0900</pubDate>
+    </item>
     <item>
       <title>오픽 IM2 수준·준비 방법 (등급표·시험 구성·취업에 필요한 등급)</title>
       <link>https://jobok.co.kr/blog/opic-im2</link>
