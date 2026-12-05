@@ -6,7 +6,15 @@
     <atom:link href="https://jobok.co.kr/rss.xml" rel="self" type="application/rss+xml" />
     <description>채용 실무 관점으로 만든 취업 준비·퇴사 절차 가이드와 무료 계산 도구</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 05 Dec 2026 09:51:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 18:00:00 +0900</lastBuildDate>
+    <item>
+      <title>한능검 교재 추천 2027 (심화·기본 교재 유형별 고르는 법)</title>
+      <link>https://jobok.co.kr/blog/korean-history-book-guide</link>
+      <guid isPermaLink="true">https://jobok.co.kr/blog/korean-history-book-guide</guid>
+      <category>기업이해</category>
+      <description>한능검 교재를 개념서·기출문제집·단권화 노트·벼락치기 유형별로 비교. 목표 급수와 남은 기간에 맞춰 고르는 기준과 2027판 확인법.</description>
+      <pubDate>Sat, 05 Dec 2026 18:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>PDF 페이지 삭제·분할 방법 무료 (크롬·미리보기·아크로뱃으로 일부만 저장)</title>
       <link>https://jobok.co.kr/blog/pdf-page-delete-split</link>
