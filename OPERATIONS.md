@@ -1098,3 +1098,10 @@ cd job3-site && cat OPERATIONS.md
 - 근거: make2t(2027-01-01 이후 시험은 신기준, 필기 합격 후 실기 2년), foxcg(실기 출제 항목·함수 범위 대조표상 유지), comcbt(대한상의 1급 대조표 요약: 멀티미디어 일부 삭제, AI 항목 추가) 3건 교차
 - 바뀐 것: "확인하지 못한 것" 축소(적용일·실기 기준 확인), FAQ·표 갱신, 출처 3건 추가. 1급 프로시저·쿼리 변경은 2024년 내용으로 판단해 제외
 - 재측정: 12-19 cp_click, 2027-01 이후 실기 후기 나오면 재보강
+
+## 2026-12-06 유입 확대: GSC(11/13 내보내기) 갭 분석 → 삼성전자 채용 글
+- 진단: 최근 3개월 클릭 430·노출 8,774(한국 98%). 검색어 '삼성전자 채용' 노출 202·클릭 0·순위 12.3인데 전용 글 없음(제목 grep 0건). pytrends 3개월 평균 '삼성전자 채용' 12.2 > GSAT 9.3
+- 신규: blog/samsung-electronics-recruit-process (기업이해). 역링크 6곳(samsung-cover-letter, gsat-2026-h2-roadmap, job-trend-2026-hiring-schedule, aptitude-test-guide, conglomerate-cover-letter, aptitude-book-guide)
+- 검증: 삼성 뉴스룸 2건(상·하반기)+한경·SBS Biz 2건+연합·잡플래닛·링커리어 교차. 제외: GSAT 커트라인·발표일, 사업부별 전형, 연도별 채용 인원, 문항 수·시간
+- 쿠팡 링크 없음(GSAT 2027판 미확인)
+- 재측정: 12-20 GSC '삼성전자 채용' 노출·순위, 2027-03 상반기 공고 시 갱신
