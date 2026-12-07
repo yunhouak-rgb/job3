@@ -348,12 +348,12 @@ function calc(){
      +'<li><b>윗사람과 말조심할 달:</b> '+(talk.join(', ')||'없음')+'</li>'
      +'<li><b>가장 힘이 실리는 분기:</b> '+(bq+1)+'분기('+(bq*3+1)+'~'+(bq*3+3)+'월)</li></ul></div>';
   } else {
-    var open=function(ix){return ix<3||(shared&&ix<6);};
+    var open=function(ix){return ix<3||(shared&&ix<4);};
     var cnt={move:0,up:0,pay:0}; rows.forEach(function(x){var a=TG[x[1]][1];if(a[0]>=4)cnt.move++;if(a[1]>=4)cnt.up++;if(a[2]>=4)cnt.pay++;});
     html+='<div class="sj-card" id="sjPay"><div class="sjp-cover"><small>✦ '+gzName+' · 2027 직장운 달력</small><h3>올해 힘이 실리는 달, 이만큼 있어요</h3><div class="sjp-stat"><div><b>'+cnt.move+'</b>이직운 달</div><div><b>'+cnt.up+'</b>승진·평가운 달</div><div><b>'+cnt.pay+'</b>연봉운 달</div></div></div>'
-     +'<p style="margin:0 0 8px;color:var(--text-sub);font-size:.88rem;line-height:1.7;">'+(shared?'1~6월':'1~3월')+'은 무료로 열어 두었습니다.</p>'
+     +'<p style="margin:0 0 8px;color:var(--text-sub);font-size:.88rem;line-height:1.7;">'+(shared?'1~4월':'1~3월')+'은 무료로 열어 두었습니다.</p>'
      +rows.map(function(x,ix){return open(ix)?fullRow(x[0],x[1],'무료'):lockRow(x[0],x[1]);}).join('')+'</div>'
-     +(shared?'':'<div class="sj-card" style="margin-top:12px;background:#fffdf7;"><b>친구에게 공유하면 4~6월 풀이를 바로 열어 드려요</b><p class="sj-note" style="margin:6px 0 10px;">휴대폰 공유창(카카오톡·인스타·문자 등)으로 공유합니다. PC에서는 링크가 복사됩니다.</p><button type="button" class="sj-btn" onclick="shareUnlock()">공유하고 3개월 더 열기</button></div>');
+     +(shared?'':'<div class="sj-card" style="margin-top:12px;background:#fffdf7;"><b>친구에게 공유하면 4월 풀이를 바로 열어 드려요</b><p class="sj-note" style="margin:6px 0 10px;">휴대폰 공유창(카카오톡·인스타·문자 등)으로 공유합니다. PC에서는 링크가 복사됩니다.</p><button type="button" class="sj-btn" onclick="shareUnlock()">공유하고 4월 열기</button></div>');
     var btn=BUY_URL?'<a class="sj-btn sjp-btn" href="'+BUY_URL+'" target="_blank" rel="noopener" onclick="ev(\'ny27_buy_click\')">'+gzName+' 12개월 직장운 전체 열기 →</a><div class="sjp-trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 후 전용 링크로 바로 열림</span><span>✓ 코드 하나로 3개 도구</span><span>1회 결제 4,900원</span></div>':((function(){try{return localStorage.getItem('ny27-reserved');}catch(e){return null;}})()?'<span class="sj-btn" aria-disabled="true">사전 예약 완료</span>':'<button type="button" class="sj-btn" onclick="reserveOpen()">12개월 전체 달력 사전 예약하기</button>')+'<div id="sjReserve"></div>';
     html+='<div class="sj-buy"><div style="font-weight:900;font-size:1.02rem;margin:0 0 10px;">12개월 전체 달력에 들어 있는 것</div><div class="sjp-grid"><div>📅<b>12개월 직장운</b>달마다 이직·승진·연봉·관계 점수와 할 일</div><div>🧭<b>타이밍 요약</b>이직·승진·연봉 협상에 좋은 달, 조심할 달</div><div>📈<b>힘이 실리는 분기</b>한 해 계획을 세울 기준점</div><div>🎁<b>보너스 2종</b>취업 사주 13개월 합격 달력 · 오늘의 취업운 상세</div></div>'
      +btn

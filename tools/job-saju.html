@@ -171,6 +171,25 @@
 .sj-empty{margin:20px 0 0;padding:18px;border-radius:16px;background:#faf8f3;border:1px dashed #e2d6bf;}
 .sj-empty b{display:block;margin-bottom:8px;}
 @media(max-width:340px){.sjp-grid{grid-template-columns:1fr;}}
+
+.sjh{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#f6efe0;margin-right:8px;font-size:.95rem;vertical-align:-6px;}
+.sjk{color:#a8741f;}
+.sjc-t{margin:14px 0 6px;font-size:.74rem;font-weight:800;color:#f3d9a6;letter-spacing:.04em;}
+.sjc{display:flex;align-items:flex-end;gap:4px;height:132px;padding:20px 4px 0;border-radius:12px;background:rgba(255,255,255,.06);}
+.sjc-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+.sjc-col span{font-size:.62rem;color:rgba(255,255,255,.7);margin:4px 0 2px;}
+.sjc-bar{width:100%;max-width:18px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#f6dfae,#d6a65a);position:relative;}
+.sjc-bar em{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.62rem;color:#f3d9a6;font-weight:800;}
+.sjc-col.lk .sjc-bar{background:rgba(255,255,255,.22);filter:blur(1.5px);}
+.sjc-wrap{background:linear-gradient(135deg,#1c2142 0%,#2d2553 58%,#41294f 100%)!important;border:0!important;}
+.sjg{display:flex;gap:12px;margin:14px 0 0;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fff7e6,#fdeccc);border:1px solid #f0d9a8;}
+.sjg-ic{font-size:1.8rem;line-height:1;}
+.sjg b{display:block;font-size:.95rem;color:#1c2142;}
+.sjg p{margin:4px 0 10px;font-size:.8rem;color:#7a6a4a;line-height:1.6;}
+.sjg button{padding:10px 16px;border:0;border-radius:999px;background:#1c2142;color:#f3d9a6;font-weight:800;cursor:pointer;font-family:inherit;}
+.sjn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;}
+.sjn a,.sjn button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;border:1px solid #ece6da;background:#fff;font-size:.78rem;font-weight:800;color:var(--text);text-decoration:none;cursor:pointer;font-family:inherit;text-align:center;line-height:1.35;}
+.sjn i{font-style:normal;font-size:1.3rem;}
 </style>
 </head>
 <body>
@@ -355,6 +374,7 @@ function axes(t){return '<div style="display:flex;flex-wrap:wrap;gap:2px 14px;fo
 function bars(t,lock){return '<div class="sjm-ax">'+AX.map(function(x,i){var n=TG[t][1][i];return '<span>'+x+'</span><span class="sjm-bar"><i style="width:'+(n*20)+'%"></i></span><b style="color:#a8741f;">'+(lock?'?':n)+'</b>';}).join('')+'</div>';}
 function card(r,t,tag){var g=TG[t];return '<div class="sjm"><div class="sjm-top"><span class="sjm-mon">'+r[0]+'.'+r[1]+'월</span>'+gz(r)+(tag?' <span class="sjm-tag">'+tag+'</span>':'')+'</div><div class="sjm-ttl">'+g[0]+' — '+g[2]+'</div>'+bars(t)+'<div style="font-size:.9rem;line-height:1.75;">'+g[3]+'</div><a href="'+g[4][0]+'" style="display:inline-block;margin-top:8px;font-size:.85rem;color:#a8741f;font-weight:800;text-decoration:none;">'+g[4][1]+' →</a></div>';}
 function lockCard(r,t){return '<div class="sjm-lock"><div style="font-weight:900;font-size:.82rem;color:#1c2142;">'+r[1]+'월</div><div class="mini">'+AX.map(function(x,i){return '<i style="width:'+(TG[t][1][i]*20)+'%"></i>';}).join('')+'</div><div class="lk">🔒</div></div>';}
+function chart(rows,isOpen){var mx=5;return '<div class="sjc">'+rows.map(function(x,ix){var v=TG[x[1]][1][2],op=isOpen(ix);return '<div class="sjc-col'+(op?'':' lk')+'"><div class="sjc-bar" style="height:'+(op?v*18:(14+((ix*7)%5)*10))+'px">'+(op?'<em>'+v+'</em>':'')+'</div><span>'+x[0][1]+'</span></div>';}).join('')+'</div>';}
 function pick(rows,ax,min){return rows.filter(function(x){return TG[x[1]][1][ax]>=min;}).sort(function(a,b){return TG[b[1]][1][ax]-TG[a[1]][1][ax];}).slice(0,3).map(function(x){return x[0][1]+'월';});}
 function nowIdx(){var t=new Date(),y=t.getFullYear(),m=t.getMonth()+1;for(var i=0;i<MONTHS.length;i++){if(MONTHS[i][0]===y&&MONTHS[i][1]===m)return i;}return -1;}
 function target(){
@@ -371,8 +391,8 @@ function calc(){
   var ni=nowIdx(), base=ni<0?0:ni, bestIx=-1; rows.forEach(function(x,ix){if(bestIx<0&&ix>base&&TG[x[1]][1][2]>=4)bestIx=ix;}); var freeIx=[base,bestIx];
   var html=(tg.from==='ilju'?'<div class="sj-card" style="background:#fffdf7;font-size:.9rem;line-height:1.7;"><b>'+gzName+' 기준 결과입니다.</b> 내 일주가 맞는지 위에 생년월일을 넣어 확인해 보세요.</div>':'')
    +'<div class="sj-big"><small>나의 일주</small><b>'+gzName+' · '+HS[st]+HB[br]+'</b><div>'+animal(st,br)+'</div><p>일간 <b>'+dm[0]+'('+dm[1]+')</b> · 오행 '+EL[de]+'</p><p style="margin-top:6px;"><a href="/blog/ilju-'+RS[st]+'-'+RB[br]+'" style="color:#f3d9a6;font-weight:700;text-decoration:none;" onclick="ev(\'saju_to_ilju\')">'+gzName+' 특징·직업 자세히 보기 →</a></p></div>'
-   +'<div class="sj-card"><h3 style="margin:0 0 8px;">일하는 성향</h3><ul style="margin:0;padding-left:18px;line-height:1.8;">'+dm[2].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'
-   +'<div class="sj-card"><h3 style="margin:0 0 8px;">2027 정미년 — '+TG[yt][0]+'의 해</h3><p style="margin:0;line-height:1.8;">'+Y27[yt]+'</p><p style="margin:8px 0 0;font-size:.88rem;"><a href="/blog/'+SL[yt]+'" style="color:var(--gold);font-weight:700;">'+TG[yt][0]+(pp(TG[yt][0])==='이'?'이란':'란')+'? 직업 성향 보기 →</a></p></div>';
+   +'<div class="sj-card"><h3 style="margin:0 0 8px;"><span class="sjh">🧩</span>일하는 성향</h3><ul style="margin:0;padding-left:18px;line-height:1.8;">'+dm[2].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'
+   +'<div class="sj-card"><h3 style="margin:0 0 8px;"><span class="sjh">🔮</span>2027 정미년 — <span class="sjk">'+TG[yt][0]+'</span>의 해</h3><p style="margin:0;line-height:1.8;">'+Y27[yt]+'</p><p style="margin:8px 0 0;font-size:.88rem;"><a href="/blog/'+SL[yt]+'" style="color:var(--gold);font-weight:700;">'+TG[yt][0]+(pp(TG[yt][0])==='이'?'이란':'란')+'? 직업 성향 보기 →</a></p></div>';
   var good=pick(rows,2,4), docs=pick(rows,0,5), itv=pick(rows,1,5);
   if(isUnlocked()){
     var caution=rows.filter(function(x){return x[1]==='geopjae';}).map(function(x){return x[0][1]+'월';});
@@ -381,28 +401,29 @@ function calc(){
      +'<li><b>면접에 강한 달:</b> '+(pick(rows,1,4).join(', ')||'—')+'</li>'
      +'<li><b>합격·입사운이 강한 달:</b> '+(good.join(', ')||'뚜렷한 달 없음 — 서류 개수로 승부')+'</li>'
      +'<li><b>컨디션을 챙길 달:</b> '+(caution.join(', ')||'없음')+'</li></ul></div>'
-     +'<div class="sj-card"><h3 style="margin:0 0 6px;">월별 취업 달력 (2026년 12월~2027년 12월)</h3>'+rows.map(function(x,ix){return card(x[0],x[1],ix===ni?'이번 달':'');}).join('')+'</div>'
+     +'<div class="sj-card sjc-wrap"><h3 style="margin:0 0 4px;color:#fff;">13개월 합격운 흐름</h3><p style="margin:0;font-size:.82rem;color:rgba(255,255,255,.7);">막대가 높을수록 합격·입사운이 강한 달입니다.</p>'+chart(rows,function(){return true;})+'</div>'+'<div class="sj-card"><h3 style="margin:0 0 6px;">월별 취업 달력 (2026년 12월~2027년 12월)</h3>'+rows.map(function(x,ix){return card(x[0],x[1],ix===ni?'이번 달':'');}).join('')+'</div>'
      +'<div class="sj-card"><h3 style="margin:0 0 8px;">면접에서 쓰기 좋은 강점 문장</h3><ul style="margin:0;padding-left:18px;line-height:1.8;">'+dm[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
      +'<h3 style="margin:14px 0 8px;">자소서 소재를 찾는 질문</h3><ul style="margin:0;padding-left:18px;line-height:1.8;">'+dm[4].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
      +'<p style="margin:12px 0 0;"><b>잘 맞는 자리:</b> '+dm[5]+'</p></div>'
      +'<div class="sj-card" style="background:#fffdf7;"><b>보너스</b> — 같은 코드로 <a href="/tools/new-year-job-luck-2027" style="color:var(--gold);font-weight:700;">2027 신년 직장운 12개월</a>(입사 후 이직·승진·연봉운)과 <a href="/tools/job-fortune" style="color:var(--gold);font-weight:700;">오늘의 취업운 상세</a>도 열립니다.</div>';
   } else {
     var shared=(function(){try{return localStorage.getItem('sj-shared')==='1';}catch(e){return false;}})();
-    var open=function(ix){return freeIx.indexOf(ix)>=0||(shared&&ix>base&&ix<=base+3);};
-    html+='<div class="sj-card" id="sjFree"><h3 style="margin:0 0 4px;">'+(ni<0?'다가오는 달':'이번 달')+' 할 일 + 합격운 달 미리보기</h3><p class="sj-note" style="margin:0 0 4px;">무료로 열어 둔 달입니다.</p>'+rows.map(function(x,ix){return open(ix)?card(x[0],x[1],ix===base?(ni<0?'다가오는 달':'이번 달'):(ix===bestIx?'합격운 달 미리보기':'공유 선물')):'';}).join('')+'</div>'
+    var shareIx=-1; for(var k=base+1;k<rows.length;k++){if(freeIx.indexOf(k)<0){shareIx=k;break;}}
+    var open=function(ix){return freeIx.indexOf(ix)>=0||(shared&&ix===shareIx);};
+    html+='<div class="sj-card" id="sjFree"><h3 style="margin:0 0 4px;"><span class="sjh">🗓️</span>'+(ni<0?'다가오는 달':'이번 달')+' 할 일 + 합격운 달 미리보기</h3><p class="sj-note" style="margin:0 0 4px;">무료로 열어 둔 달입니다.</p>'+rows.map(function(x,ix){return open(ix)?card(x[0],x[1],ix===base?(ni<0?'다가오는 달':'이번 달'):(ix===bestIx?'합격운 달 미리보기':'공유 선물')):'';}).join('')+'</div>'
      +'<div class="sj-card sjp" id="sjPay"><div class="sjp-cover"><small>✦ '+gzName+' · 2027 합격 달력</small>'
      +'<h3>'+(good.length>1?'합격·입사운이 강한 달이 '+(good.length-1)+'개 더 있어요':'서류운 달 '+docs.length+'개, 면접운 달 '+itv.length+'개를 찾았어요')+'</h3>'
-     +'<div class="sjp-peek"><div>🏆 합격·입사운 강한 달 <span class="b">'+(good.join(', ')||'0월')+'</span></div><div>📝 서류를 많이 넣을 달 <span class="b">'+(docs.join(', ')||'0월')+'</span></div><div>🎤 면접에 강한 달 <span class="b">'+(itv.join(', ')||'0월')+'</span></div></div></div><div class="sjp-body">'
+     +'<div class="sjp-peek"><div>🏆 합격·입사운 강한 달 <span class="b">'+(good.join(', ')||'0월')+'</span></div><div>📝 서류를 많이 넣을 달 <span class="b">'+(docs.join(', ')||'0월')+'</span></div><div>🎤 면접에 강한 달 <span class="b">'+(itv.join(', ')||'0월')+'</span></div></div><div class="sjc-t">13개월 합격운 흐름</div>'+chart(rows,open)+'</div><div class="sjp-body">'
      +'<div style="font-size:.8rem;font-weight:800;color:var(--text-sub);margin:0 0 8px;">리포트에서 열리는 달</div><div class="sjm-locks">'+rows.map(function(x,ix){return open(ix)?'':lockCard(x[0],x[1]);}).join('')+'</div>'
      +'<div class="sjp-grid"><div>📅<b>13개월 달력</b>2026.12~2027.12 달마다 서류·면접·합격 점수와 할 일</div><div>🎯<b>합격 전략 요약</b>지원을 몰아칠 달·쉬어 갈 달 한눈에</div><div>🗣️<b>면접 강점 문장</b>'+dm[0]+' 일간에 맞춘 답변 소재</div><div>🎁<b>보너스 2종</b>2027 신년 직장운 12개월 · 오늘의 취업운 상세</div></div>'
      +(BUY_URL?'<a class="sjp-btn" href="'+BUY_URL+'" target="_blank" rel="noopener" onclick="ev(\'saju_buy_click\')">'+gzName+' 합격 달력 전체 열기 →</a>':'')
      +'<div class="sjp-trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 후 전용 링크로 바로 열림</span><span>✓ 코드 하나로 3개 도구</span><span>1회 결제 '+PRICE.toLocaleString()+'원</span></div>'
      +'<details style="margin-top:12px;"><summary style="cursor:pointer;font-size:.85rem;color:var(--text-sub);">이미 구매했어요 (이용 코드 입력)</summary><div class="sj-code"><input class="tool-input" id="sjCode" placeholder="이용 코드 입력" /><button class="sj-btn" type="button" onclick="applyCode()">열기</button></div><div id="sjMsg" class="sj-note"></div></details>'
      +'<p class="sj-note">디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있습니다.</p></div></div>'
-     +(shared?'':'<div class="sj-card" style="margin-top:12px;background:#fffdf7;"><b>지금은 괜찮다면 — 친구에게 공유하고 3개월 더 무료로 보기</b><p class="sj-note" style="margin:6px 0 10px;">휴대폰 공유창(카카오톡·인스타·문자 등)으로 공유합니다. PC에서는 링크가 복사됩니다.</p><button type="button" class="sj-btn" onclick="shareUnlock()">공유하고 3개월 더 열기</button></div>');
+     +(shared||shareIx<0?'':'<div class="sjg"><div class="sjg-ic">🎁</div><div><b>친구에게 공유하면 '+rows[shareIx][0][1]+'월 풀이를 바로 열어 드려요</b><p>카카오톡·인스타·문자로 공유하면 한 달이 더 열립니다. PC에서는 링크가 복사됩니다.</p><button type="button" onclick="shareUnlock()">공유하고 '+rows[shareIx][0][1]+'월 열기</button></div></div>');
     ev('saju_paywall_view');
   }
-  html+='<div class="sj-share"><button type="button" onclick="shareUnlock()">공유하기</button><a class="sj-btn" style="background:var(--black);" href="/tools/new-year-job-luck-2027">직장인이면 신년 직장운</a><a class="sj-btn" style="background:var(--white);color:var(--text);border:1.5px solid var(--gray-200);" href="/tools/job-fortune">오늘의 취업운</a></div>'
+  html+='<div class="sjn"><button type="button" onclick="shareUnlock()"><i>📤</i>공유하기</button><a href="/tools/job-fortune"><i>🃏</i>오늘의 카드</a><a href="/tools/new-year-job-luck-2027"><i>💼</i>신년 직장운</a></div>'
    +'<p class="sj-note">전통 명리의 일간과 해·달 천간의 십신 관계를 바탕으로 한 재미 콘텐츠이며 합격 여부를 예측하지 않습니다. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있습니다.</p>';
   out.innerHTML=html;
   var sb=d('sjSticky');
