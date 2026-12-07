@@ -158,6 +158,21 @@ a.sj-btn.sjp-btn{display:block;text-align:center;padding:15px;background:linear-
 .sj-buy{background:#fff!important;border:1px solid #ece6da!important;border-radius:16px!important;box-shadow:0 14px 36px rgba(28,33,66,.12);}
 #sjSticky button{background:linear-gradient(135deg,#f6dfae,#d6a65a)!important;color:#1c2142!important;border-radius:999px!important;}
 @media(max-width:340px){.sjp-grid{grid-template-columns:1fr;}}
+
+/* v3 soft 2026-12-08: fewer boxes */
+#sjOut .sj-card:not(#sjPay):not(.sjc-wrap){border:0;box-shadow:none;background:transparent;border-radius:0;padding:22px 4px 6px;margin:4px 0 0;border-top:1.5px dashed #eadfc8;}
+#sjOut .sj-card:not(#sjPay):not(.sjc-wrap) ul{list-style:none;padding-left:0;}
+#sjOut .sj-card:not(#sjPay):not(.sjc-wrap) ul li{position:relative;padding-left:20px;}
+#sjOut .sj-card:not(#sjPay):not(.sjc-wrap) ul li:before{content:"✦";position:absolute;left:2px;color:#e2b765;font-size:.8em;top:.15em;}
+#sjOut .sjm{border:0;background:#fffaf2;border-radius:18px;padding:16px;}
+#sjOut .sjm-lock{border:0;background:#f6f1e7;}
+#sjOut .sjp-grid div,#sjOut .jf-lk-grid div,.sj-buy .sjp-grid div{border:0;background:#fbf6ec;border-radius:14px;}
+#sjOut .sjn a,#sjOut .sjn button{border:0;background:#f8f3ea;border-radius:16px;}
+#sjOut .sjg{border:0;}
+.sjh{background:#fdecd2;}
+#sjOut .sj-card:nth-of-type(3) .sjh{background:#e6effc;}
+#sjOut .sj-big{border-radius:24px;}
+#sjOut .sj-big:after{content:"⋆｡˚ ☁︎ ˚｡⋆";}
 </style>
 </head>
 <body>
@@ -271,7 +286,7 @@ var CODE_HASHES=['b671dbabaaa17e08d1670a2f09bda015fe2b6a5386b771dab1eb10a4a98c95
 var PRICE=4900, LAST=null;
 var RS=['gap','eul','byeong','jeong','mu','gi','gyeong','sin','im','gye'], RB=['ja','chuk','in','myo','jin','sa','o','mi','sin','yu','sul','hae'];
 var S='갑을병정무기경신임계', B='자축인묘진사오미신유술해', HS='甲乙丙丁戊己庚辛壬癸', HB='子丑寅卯辰巳午未申酉戌亥';
-var ANI=[['🐭','쥐'],['🐮','소'],['🐯','호랑이'],['🐰','토끼'],['🐲','용'],['🐍','뱀'],['🐴','말'],['🐑','양'],['🐵','원숭이'],['🐔','닭'],['🐶','개'],['🐷','돼지']], ACOL=['푸른','붉은','황금','흰','검은'], ACC=['#5fa8d3','#e2694f','#e9c47e','#f4f1ea','#8a8fa8'];
+var ANI=[['🐭','쥐'],['🐮','소'],['🐯','호랑이'],['🐰','토끼'],['🐲','용'],['🐍','뱀'],['🐴','말'],['🐑','양'],['🐵','원숭이'],['🐔','닭'],['🐶','개'],['🐷','돼지']], ACOL=['푸른','붉은','누런','흰','검은'], ACC=['#5fa8d3','#e2694f','#e9c47e','#f4f1ea','#8a8fa8'];
 function animal(st,br){var c=Math.floor(st/2);return '<div style="display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);"><span style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;background:'+ACC[c]+'33;border:2px solid '+ACC[c]+';">'+ANI[br][0]+'</span><span style="font-size:.86rem;"><b style="font-size:.95rem;color:#fff;">'+ACOL[c]+' '+ANI[br][1]+'</b> <span style="opacity:.75;">· 나의 일주 동물</span></span></div>';}
 var DMN=['갑목(큰 나무)','을목(풀과 덩굴)','병화(태양)','정화(촛불)','무토(큰 산)','기토(논밭)','경금(바위와 쇠)','신금(보석)','임수(바다)','계수(비와 이슬)'];
 var SLUGS={bigyeon:'sipsin-bigyeon',geopjae:'sipsin-geopjae',siksin:'sipsin-siksin',sanggwan:'sipsin-sanggwan',pyeonjae:'sipsin-pyeonjae',jeongjae:'sipsin-jeongjae',pyeongwan:'sipsin-pyeongwan',jeonggwan:'sipsin-jeonggwan',pyeonin:'sipsin-pyeonin',jeongin:'sipsin-jeongin'};
