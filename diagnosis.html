@@ -267,6 +267,43 @@ header h1{font-size:1.6rem;}
 .weak-area__links a{display:inline-block;padding:9px 16px;background:#fff;border:1.5px solid #e2d9c6;border-radius:99px;color:#333;font-size:.86rem;font-weight:700;text-decoration:none;}
 .weak-area__links a:hover{border-color:#b8892b;color:#b8892b;}
 .weak-area__gap{font-size:.84rem;color:#8a7a5c;font-weight:400;margin-top:12px;line-height:1.7;}</style>
+<style>
+.dx-wrap{margin:26px 0 8px;border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(28,33,66,.16);text-align:left;}
+.dx-cover{padding:22px 20px;background:linear-gradient(135deg,#1c2142 0%,#2d2553 58%,#41294f 100%);color:#fff;}
+.dx-cover small{color:#f3d9a6;font-weight:800;letter-spacing:.08em;font-size:.74rem;}
+.dx-cover h3{color:#fff;margin:6px 0 14px;font-size:1.2rem;line-height:1.45;}
+.dx-cover p{margin:12px 0 0;font-size:.85rem;color:rgba(255,255,255,.8);}
+.dx-cover p b{color:#f3d9a6;}
+.dx-bar{display:grid;grid-template-columns:62px 1fr 28px;gap:8px;align-items:center;font-size:.8rem;margin:6px 0;color:rgba(255,255,255,.85);}
+.dx-bar i{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;display:block;}
+.dx-bar i b{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.55);}
+.dx-bar.w i b{background:linear-gradient(90deg,#f6dfae,#d6a65a);}
+.dx-bar em{font-style:normal;text-align:right;font-weight:800;}
+.dx-body{padding:18px 18px 20px;background:#fff;}
+.dx-body h4{margin:18px 0 10px;font-size:1rem;color:#1a202c;}
+.dx-body h4:first-child{margin-top:0;}
+.dx-fix{border:1px solid #ece6da;border-radius:14px;padding:14px;margin:0 0 10px;background:#fff;}
+.dx-fix-top{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:6px;}
+.dx-area{padding:3px 9px;border-radius:99px;background:#1c2142;color:#f3d9a6;font-weight:800;}
+.dx-sc{color:#c0563b;font-weight:900;}
+.dx-q{font-size:.85rem;color:#718096;margin-bottom:8px;}
+.dx-do{font-weight:900;font-size:.95rem;margin-bottom:4px;color:#1a202c;}
+.dx-how{font-size:.88rem;line-height:1.7;color:#4a5568;}
+.dx-lk{display:inline-block;margin-top:8px;font-size:.84rem;font-weight:800;color:#a8741f;text-decoration:none;}
+.dx-blur .dx-do,.dx-blur .dx-how{filter:blur(4px);user-select:none;color:#a0aec0;}
+.dx-more{text-align:center;font-size:.85rem;color:#a8741f;font-weight:800;margin:0 0 14px;}
+.dx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px;}
+.dx-grid div{padding:12px;border-radius:12px;background:#faf8f3;border:1px solid #efe6d4;font-size:.8rem;line-height:1.5;color:#718096;}
+.dx-grid b{display:block;font-size:.9rem;color:#1a202c;margin:2px 0;}
+.dx-btn{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:999px;background:linear-gradient(135deg,#f6dfae,#d6a65a);color:#1c2142!important;font-weight:900;font-size:1.02rem;text-decoration:none;box-shadow:0 6px 18px rgba(214,166,90,.4);cursor:pointer;font-family:inherit;}
+.dx-off{background:#e2e8f0;box-shadow:none;color:#718096!important;}
+.dx-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;font-size:.76rem;color:#a0aec0;}
+.dx-note{font-size:.78rem;color:#a0aec0;line-height:1.7;margin:10px 0 0;}
+.dx-week{display:grid;grid-template-columns:92px 1fr;gap:10px;border-left:3px solid #d6a65a;padding:8px 0 8px 12px;margin:0 0 10px;}
+.dx-wk b{display:block;font-size:.88rem;}.dx-wk span{font-size:.75rem;color:#718096;}
+.dx-week ul,.dx-strong{margin:0;padding-left:18px;font-size:.88rem;line-height:1.8;}
+@media(max-width:360px){.dx-grid{grid-template-columns:1fr;}.dx-week{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
     <nav class="site-nav">
@@ -375,6 +412,7 @@ header h1{font-size:1.6rem;}
             </div>
 
             <div class="weak-area" id="weakArea"></div>
+            <div id="dxPaid"></div>
         <div class="action-buttons">
                 <a href="https://open.kakao.com/o/sTpjuoQh" target="_blank" class="action-btn consulting-btn" rel="noopener" onclick="if(typeof gtag!=='undefined')gtag('event','contact_kakao_click',{source:'diagnosis'});">
                     1:1 맞춤 상담 신청하기
@@ -1145,6 +1183,7 @@ function renderWeakArea(sectionScores){
             }
 
             renderWeakArea(sectionScores);
+            try{dxRender({answers:answers,sec:sectionScores});}catch(e){}
 
             // 주관식 답변 수집
             var openAnswers = {};
@@ -1468,5 +1507,52 @@ function renderWeakArea(sectionScores){
   </div>
   <div style="font-size:.8rem;color:#bbb;margin-top:14px;font-weight:300;">&copy; 2026 좋은 취업</div>
 </div>
+
+<script>
+var DX_BUY_URL=''; // 래피드 상품 URL (비면 사전 예약)
+var DX_HASH=['8c666e7d128abd7a36cff0c5803fd1f7ca9d406106c0ba5f2e92e084ab14d5af'];
+var DX_FIX=[["강점·약점을 한 문장씩 써 보세요", "강점 3개·약점 2개를 각각 '근거 경험 1개'와 함께 한 줄로 적습니다. 약점은 고치고 있는 방법까지 붙여야 면접에서 쓸 수 있습니다.", "/blog/personality-strengths-weaknesses", "성격 장단점 쓰는 법"], ["역량마다 증거 경험을 붙이세요", "지원 직무 핵심 역량 3개를 적고, 각각 '상황-내 행동-결과(숫자)'로 증명할 경험을 하나씩 짝지어 표로 만듭니다.", "/blog/cover-letter-experience-question", "경험 문항 쓰는 법"], ["평범한 경험에서 '내가 다르게 한 점'을 찾으세요", "특별한 경험이 없어도 됩니다. 아르바이트·팀플에서 남과 다르게 판단한 순간 하나를 골라 그 이유를 3줄로 씁니다.", "/blog/cover-letter-experience-question", "경험 소재 찾기"], ["3년 뒤 모습을 직무 언어로 적으세요", "'성장하고 싶다' 대신 '3년 안에 ○○ 업무를 혼자 맡는다'처럼 업무 단위로 목표를 한 문장 만듭니다.", "/blog/job-analysis", "직무 분석 4단계"], ["차별화 포인트를 한 줄로 정하세요", "'나를 뽑아야 하는 이유'를 15자 안팎 한 줄로 만들고, 자소서 모든 문항이 이 문장을 받치는지 확인합니다.", "/blog/cover-letter-opening", "자소서 첫 문장"], ["직무를 1~2개로 좁히세요", "관심 직무를 모두 적은 뒤 '경험으로 증명 가능한가'로 걸러 1순위·2순위만 남깁니다.", "/job-test", "직무 추천 테스트"], ["지원 기업 목록을 3단계로 나누세요", "도전 3곳·적정 5곳·안정 3곳으로 나눠 엑셀 한 장에 마감일과 함께 적습니다.", "/blog/company-research-method", "기업 조사 방법"], ["경험을 역량별 카드로 정리하세요", "경험 하나당 카드 한 장(기간·역할·행동·결과·배운 점)을 만들어 최소 8장을 채웁니다. 이후 모든 문항에 재활용됩니다.", "/tools/star", "STAR 정리 도구"], ["돈을 어떻게 버는지 한 줄로 설명하세요", "사업보고서·IR 자료에서 매출 비중 1·2위 사업을 찾아 '무엇을 누구에게 팔아 버는 회사'인지 한 문장으로 씁니다.", "/company-analysis", "기업이해 가이드"], ["산업 뉴스 3건을 요약하세요", "최근 3개월 업계 뉴스 3건을 골라 '변화-회사에 미치는 영향-내 직무와의 연결'로 각각 3줄 요약합니다.", "/blog/company-research-method", "기업 조사 방법"], ["JD에서 핵심 역량 3개를 뽑으세요", "채용 공고의 직무기술서(JD)에서 반복되는 단어를 표시하고, 우대사항까지 포함해 핵심 역량 3개를 고릅니다.", "/blog/company-jd-analysis", "JD 분석법"], ["최근 이슈 1개로 지원동기를 만드세요", "최근 6개월 보도 중 하나를 골라 '이 변화에서 내가 할 수 있는 일'로 지원동기 첫 문단을 씁니다.", "/blog/cover-letter-motivation-examples", "지원동기 예시"], ["경쟁사와 한 가지만 비교하세요", "경쟁사 1곳을 정해 제품·가격·고객 중 한 축만 비교합니다. 면접 '왜 우리 회사인가'의 답이 됩니다.", "/company-analysis", "기업이해 가이드"], ["인재상을 내 경험과 짝지으세요", "인재상 키워드마다 해당하는 내 경험 카드를 하나씩 연결합니다. 연결 안 되는 키워드는 버립니다.", "/blog/cover-letter-values", "가치관 문항 쓰는 법"], ["현직자 하루를 시간표로 그려 보세요", "현직자 인터뷰·유튜브 2개를 보고 그 직무의 하루를 오전·오후 시간표로 적어 봅니다.", "/blog/job-analysis", "직무 분석 4단계"], ["회사의 3년 뒤를 한 문단으로 예상하세요", "신사업·투자 발표를 근거로 회사가 3년 뒤 무엇을 하고 있을지, 그때 내 역할은 무엇일지 씁니다.", "/company-analysis", "기업이해 가이드"], ["문항의 숨은 질문을 먼저 적으세요", "문항마다 '그래서 무엇을 확인하려는가'를 한 줄로 적고 답을 씁니다. 성장과정 = 가치관, 지원동기 = 직무 이해입니다.", "/blog/cover-letter-structure", "자소서 3단계 구조"], ["경험 하나를 끝까지 파세요", "여러 경험을 나열하지 말고 문항당 경험 1개만 쓰고, 행동 묘사에 분량의 절반 이상을 씁니다.", "/blog/cover-letter-structure", "자소서 구조"], ["결과에 숫자를 하나 넣으세요", "인원·기간·비율·횟수 중 하나라도 넣습니다. '많이 늘었다' → '2주 만에 30%'처럼 바꿉니다.", "/blog/cover-letter-experience-question", "경험 문항 쓰는 법"], ["회사 이름을 지워도 되는 문장을 찾으세요", "자소서에서 다른 회사 이름을 넣어도 말이 되는 문장을 표시하고, 그 문장부터 회사 맞춤으로 고칩니다.", "/blog/cover-letter-reuse", "자소서 재활용 기준"], ["모든 문항에 같은 키워드를 심으세요", "차별화 한 줄의 키워드를 문항마다 한 번씩 등장시켜 읽는 사람이 '이런 사람'으로 기억하게 만듭니다.", "/blog/cover-letter-opening", "자소서 첫 문장"], ["첫 문장을 결론으로 바꾸세요", "'저는 어릴 때부터'로 시작하는 문장을 지우고, 그 문항의 결론을 첫 문장에 둡니다.", "/blog/cover-letter-opening", "첫 문장 쓰는 법"], ["문단마다 역할을 정하세요", "결론-근거 경험-행동-결과-입사 후 기여 순으로 문단 역할을 정하고 넘치는 문단을 잘라 냅니다.", "/tools/checklist", "제출 전 자가진단"], ["상투어를 내 단어로 바꾸세요", "'열정', '소통', '성실'을 찾아 그 단어가 드러나는 행동 묘사로 바꿉니다.", "/tools/checklist", "제출 전 자가진단"], ["예상 질문 30개에 키워드 답을 다세요", "빈출 질문 30개를 뽑아 답변 전문이 아니라 키워드 3개씩만 적습니다. 외운 티가 덜 납니다.", "/tools/interview-question-picker", "예상질문 뽑기"], ["1분 자기소개를 녹음하세요", "타이머를 켜고 50~60초에 맞춰 3번 녹음한 뒤 가장 나은 버전을 기준으로 다듬습니다.", "/tools/timer", "1분 타이머"], ["회사별 질문 5개를 따로 준비하세요", "공통 질문과 별개로 그 회사 사업·이슈에 관한 질문 5개를 예상해 답을 준비합니다.", "/blog/interview-strategy", "면접 전략"], ["역질문 2개를 미리 적으세요", "입사 후 업무·평가 방식처럼 답을 들으면 실제로 도움이 되는 질문 2개를 준비합니다.", "/blog/interview-last-question", "면접 역질문 예시"], ["말하는 속도를 녹화로 확인하세요", "모의 답변을 영상으로 찍어 말 빠르기·시선·손동작 세 가지만 점검합니다.", "/blog/interview-nervousness", "면접 긴장 줄이는 법"], ["압박 질문 5개를 연습하세요", "약점·공백기·탈락 경험 같은 압박 질문 5개를 '인정-이유-개선' 순서로 답하는 연습을 합니다.", "/blog/pressure-interview", "압박 질문 대처"], ["모의면접을 1회 잡으세요", "스터디·학교 취업센터·지인 중 한 곳에서 이번 주 안에 모의면접 1회를 잡고 피드백 3개를 받습니다.", "/blog/interview-strategy", "면접 전략"], ["면접 직후 10분 복기를 하세요", "받은 질문과 내 답, 아쉬운 점을 면접 끝나고 10분 안에 메모합니다. 다음 면접의 예상 질문이 됩니다.", "/blog/interview-pass-fail", "면접 합격 신호"], ["스트레스 신호 3개를 적어 두세요", "잠·식사·연락 회피처럼 내가 무너질 때의 신호 3개를 적고, 나타나면 하루 쉬는 규칙을 정합니다.", "/tools/burnout", "번아웃 자가진단"], ["탈락 후 24시간 규칙을 만드세요", "불합격 통보를 받으면 24시간은 쉬고, 다음 날 원인 1개만 적고 다음 지원으로 넘어갑니다.", "/blog/final-rejection-recovery", "최종 탈락 회복법"], ["주간 목표를 '지원 개수'로 바꾸세요", "'열심히 하기' 대신 '이번 주 서류 3개'처럼 셀 수 있는 목표를 정합니다.", "/blog/job-search-routine-2026", "취업 준비 루틴"], ["비교 대상을 어제의 나로 바꾸세요", "SNS 합격 소식 알림을 끄고, 매주 일요일 지난주 대비 한 일만 기록합니다.", "/mind-care", "마음관리 가이드"], ["기상·작업 시간을 고정하세요", "기상 시간과 오전 작업 블록 2시간만 고정합니다. 나머지는 유연하게 둡니다.", "/blog/job-search-routine-2026", "취업 준비 루틴"], ["할 일을 30분 단위로 쪼개세요", "'자소서 쓰기'를 '문항 1 경험 고르기(30분)'처럼 쪼개 끝낸 것을 체크합니다.", "/tools/dday", "D-day 계산기"], ["5년 뒤 커리어를 한 줄로 쓰세요", "어떤 일을 하는 사람이 되고 싶은지 한 줄로 적어 책상 앞에 둡니다. 지원동기와 입사 후 포부의 뿌리가 됩니다.", "/blog/job-analysis", "직무 분석"], ["정보 채널을 3개로 정리하세요", "공고·현직자 정보·스터디 채널을 하나씩만 정해 매일 같은 시간에 확인합니다.", "/blog/job-search-information", "취업 정보 찾는 법"]];
+function dxEv(n,p){try{if(typeof gtag!=='undefined')gtag('event',n,p||{});}catch(e){}}
+async function dxSha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
+function dxUnlocked(){try{return DX_HASH.indexOf(localStorage.getItem('dx-unlock'))>=0;}catch(e){return false;}}
+async function dxApply(c){var h=await dxSha((c||'').trim().toUpperCase());if(DX_HASH.indexOf(h)>=0){try{localStorage.setItem('dx-unlock',h);}catch(e){}dxEv('dx_unlock');if(window.__dxLast)dxRender(window.__dxLast);return true;}var m=document.getElementById('dxMsg');if(m)m.textContent='코드를 다시 확인해 주세요.';return false;}
+(function(){var q=new URLSearchParams(location.search).get('code');if(q)dxApply(q);})();
+var DX_AREA=['자기 이해','기업·직무','자소서','면접','멘탈'];
+function dxRender(o){
+  window.__dxLast=o; var box=document.getElementById('dxPaid'); if(!box)return;
+  var items=[];for(var i=1;i<=40;i++){items.push({n:i,v:o.answers[i]||0,a:Math.floor((i-1)/8)});}
+  var low=items.slice().sort(function(x,y){return x.v-y.v||x.n-y.n;});
+  var weak=low.filter(function(x){return x.v<=3;}); if(weak.length<6) weak=low.slice(0,6);
+  var strong=items.filter(function(x){return x.v>=5;});
+  var pct=o.sec.map(function(s){return Math.round(s/40*100);});
+  var order=pct.map(function(p,i){return [p,i];}).sort(function(a,b){return a[0]-b[0];});
+  var w1=order[0][1],w2=order[1][1];
+  var q=function(n){return (typeof sections!=='undefined')?sections[Math.floor((n-1)/8)].questions[(n-1)%8]:'';};
+  var fixCard=function(x,full){var f=DX_FIX[x.n-1];return '<div class="dx-fix'+(full?'':' dx-blur')+'"><div class="dx-fix-top"><span class="dx-area">'+DX_AREA[x.a]+'</span><span class="dx-sc">'+x.v+'/5</span></div><div class="dx-q">'+q(x.n)+'</div>'+(full?'<div class="dx-do">✅ '+f[0]+'</div><div class="dx-how">'+f[1]+'</div><a class="dx-lk" href="'+f[2]+'" onclick="dxEv(\'dx_fix_click\',{n:'+x.n+'})">'+f[3]+' →</a>':'<div class="dx-do">✅ ████████ ██████</div><div class="dx-how">██████ ███ ████████ ██ █████ ███████ ███ ██████.</div>')+'</div>';};
+  var bars='<div class="dx-bars">'+pct.map(function(p,i){return '<div class="dx-bar'+(i===w1||i===w2?' w':'')+'"><span>'+DX_AREA[i]+'</span><i><b style="width:'+p+'%"></b></i><em>'+p+'</em></div>';}).join('')+'</div>';
+  var html='<div class="dx-wrap"><div class="dx-cover"><small>✦ 취업 준비 정밀 리포트</small><h3>'+(dxUnlocked()?'문항별 처방과 4주 계획입니다':'점수가 낮은 문항 '+weak.length+'개에 처방이 준비됐어요')+'</h3>'+bars+'<p>낮은 2개 영역: <b>'+DX_AREA[w1]+'</b> · <b>'+DX_AREA[w2]+'</b></p></div><div class="dx-body">';
+  if(dxUnlocked()){
+    html+='<h4>1. 문항별 처방 (점수 낮은 순)</h4>'+weak.map(function(x){return fixCard(x,1);}).join('');
+    var plan=[];var pool=weak.slice();
+    var wk=[['1주차 · 정리','가장 낮은 영역의 기초부터'],['2주차 · 채우기','두 번째로 낮은 영역'],['3주차 · 연결','자소서·면접에 녹이기'],['4주차 · 실전','지원·모의면접으로 확인']];
+    var a1=pool.filter(function(x){return x.a===w1;}),a2=pool.filter(function(x){return x.a===w2;}),rest=pool.filter(function(x){return x.a!==w1&&x.a!==w2;});
+    var buckets=[a1.slice(0,3),a2.slice(0,3),rest.slice(0,3).concat(a1.slice(3,4)),[{n:0}]];
+    html+='<h4>2. 4주 실행 계획</h4>'+wk.map(function(w,i){var b=buckets[i];var li=b.length&&b[0].n?b.map(function(x){return '<li>'+DX_FIX[x.n-1][0]+'</li>';}).join(''):'<li>서류 3곳 이상 제출하고 결과를 기록하기</li><li>모의면접 1회 + 녹화 복기</li><li>진단을 다시 해 점수 변화 확인하기</li>';return '<div class="dx-week"><div class="dx-wk"><b>'+w[0]+'</b><span>'+w[1]+'</span></div><ul>'+li+'</ul></div>';}).join('');
+    html+='<h4>3. 이미 강한 것 (면접에서 쓰세요)</h4>'+(strong.length?'<ul class="dx-strong">'+strong.slice(0,6).map(function(x){return '<li>'+q(x.n)+'</li>';}).join('')+'</ul>':'<p class="dx-note">5점 문항이 아직 없습니다. 4주 뒤 다시 진단해 첫 강점을 만들어 보세요.</p>');
+    html+='<p class="dx-note">이 리포트는 이 기기에 저장됩니다. 4주 뒤 다시 진단하면 새 점수로 다시 만들어집니다.</p>';
+  } else {
+    html+='<h4>문항별 처방 미리보기</h4>'+fixCard(weak[0],1)+weak.slice(1,4).map(function(x){return fixCard(x,0);}).join('')+(weak.length>4?'<div class="dx-more">+ 처방 '+(weak.length-4)+'개 더</div>':'');
+    html+='<div class="dx-grid"><div>🩺<b>문항별 처방 '+weak.length+'개</b>낮은 점수 문항마다 이번 주 할 일과 방법</div><div>🗓️<b>4주 실행 계획</b>'+DX_AREA[w1]+'·'+DX_AREA[w2]+' 중심으로 주차별 할 일</div><div>💪<b>강점 문항 정리</b>면접에서 꺼낼 내 강점 목록</div><div>🔁<b>4주 뒤 재진단</b>같은 기기에서 새 점수로 다시 생성</div></div>';
+    var reserved=(function(){try{return localStorage.getItem('dx-reserved');}catch(e){return null;}})();
+    html+=(DX_BUY_URL?'<a class="dx-btn" href="'+DX_BUY_URL+'" target="_blank" rel="noopener" onclick="dxEv(\'dx_buy_click\')">내 정밀 리포트 전체 열기 →</a><div class="dx-trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 후 전용 링크로 바로 열림</span><span>1회 결제 4,900원</span></div>'
+      :(reserved?'<div class="dx-btn dx-off">사전 예약 완료 · 출시되면 안내할게요</div>':'<button class="dx-btn" type="button" onclick="dxReserve()">정밀 리포트 사전 예약하기 →</button><div class="dx-trust"><span>✓ 준비 중인 유료 리포트입니다</span><span>✓ 예약은 무료, 결제 없음</span></div>'));
+    html+='<details style="margin-top:12px;"><summary style="cursor:pointer;font-size:.85rem;color:#718096;">이미 구매했어요 (이용 코드 입력)</summary><div style="display:flex;gap:8px;margin-top:10px;"><input id="dxCode" placeholder="이용 코드" style="flex:1;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;font-size:16px;"/><button type="button" onclick="dxApply(document.getElementById(\'dxCode\').value)" style="padding:10px 14px;border:0;border-radius:10px;background:#1c2142;color:#fff;font-weight:800;">열기</button></div><div id="dxMsg" class="dx-note"></div></details>';
+    html+='<p class="dx-note">디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있습니다.</p>';
+    dxEv('dx_paywall_view',{weak:DX_AREA[w1]});
+  }
+  box.innerHTML=html+'</div></div>';
+}
+function dxReserve(){try{localStorage.setItem('dx-reserved','1');}catch(e){}dxEv('dx_reserve_click');if(window.__dxLast)dxRender(window.__dxLast);}
+</script>
 </body>
 </html>

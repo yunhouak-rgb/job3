@@ -1120,3 +1120,11 @@ cd job3-site && cat OPERATIONS.md
 - tools/job-saju: 일주 카드 밤하늘 톤, 월 카드 점수 막대, 결제 화면=표지형 헤더(흐림 미리보기)+잠긴 달 4칸 타일(흐림 막대)+받는 것 2x2+금색 CTA '{일주} 합격 달력 전체 열기'+신뢰 문구·가격(1회 4,900원, 2단계 화면). 입력 전 '바로 나오는 것' 안내. FAQ 기간 문구 오류 수정
 - tools/new-year-job-luck-2027: 결제 카드에 이직·승진·연봉운 달 개수 통계 표지, 받는 것 2x2, 같은 CTA·신뢰 문구
 - 검증: playwright 420px 렌더, pageerror 0. 재측정 12-22 saju_paywall_view→saju_buy_click, ny27_paywall_view→ny27_buy_click 비율(개편 전후)
+
+## 2026-12-08 (3) 취업 진단 유료 리포트(사전 예약 모드)
+- /diagnosis 결과 아래 '취업 준비 정밀 리포트' 추가. 무료(총점·등급·레이더·최약 영역)는 그대로
+- 유료 내용: 점수 3 이하 문항별 처방(40문항 전부 처방 문구·관련 글 링크 작성, 링크 실존 확인), 낮은 2개 영역 중심 4주 실행 계획, 5점 강점 문항 정리, 4주 뒤 재진단
+- 결제 벽: 영역 막대(낮은 2개 금색), 처방 1개 공개 + 3개 흐림 + '처방 N개 더', 받는 것 2x2
+- DX_BUY_URL 비어 있음 → '사전 예약' 버튼(GA dx_reserve_click). 래피드 상품 만들면 URL 넣으면 결제 버튼·가격(4,900원) 표시
+- 이용 코드: SHA-256 해시만 저장(dx-unlock), ?code= 딥링크 지원. 원문은 운영자 보관(work/dx_code_PRIVATE.txt)
+- GA: dx_paywall_view, dx_reserve_click, dx_buy_click, dx_unlock, dx_fix_click. 재측정 12-22 (paywall_view 대비 reserve_click)
