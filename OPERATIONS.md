@@ -1130,3 +1130,10 @@ cd job3-site && cat OPERATIONS.md
 - GA: dx_paywall_view, dx_reserve_click, dx_buy_click, dx_unlock, dx_fix_click. 재측정 12-22 (paywall_view 대비 reserve_click)
 - 2026-12-08 (4) 사전 예약 → 실제 예약자 수집으로 변경: 이메일 + [필수] 수집·이용 동의(항목·목적·보유기간 명시) → 기존 진단 구글 시트(backupToGoogleSheets)로 전송. 행 식별: type=dx_reserve, personalInfo.jobPeriod='[정밀리포트 사전예약]', openAnswers 41에 동의 시각. 출시 안내 1회 후 파기, 미출시 시 6개월 후 파기
 - 개인정보처리방침 개정(시행일 12-08): '진단 입력값은 서버로 가지 않는다'던 기존 문구가 실제(진단 응답·선택 이메일 구글 시트 저장)와 달라 1-1 예외 조항 추가. diagnosis 안내 문구 2곳도 정정
+
+## 2026-12-08 (5) 운세 재미·디자인 2차 + 사전 예약 확인 경로
+- 사전 예약 확인: 구글 드라이브 '취업진단 응답 데이터'(10pIbqGxqp3TEeh6y2W8zKcR9hqV_Bz2AS9QOOoxwFYs). 예약 행 = jobPeriod '[정밀리포트 사전예약]', openAnswer1에 동의 시각. Claude가 드라이브 커넥터로 읽기 가능(이메일은 보고에 노출 금지, 개수만)
+- tools/job-fortune: 밤하늘 카드, 점수 원형 게이지, '오늘의 카드' 뒤집기(12종, GA job_fortune_card_flip), 행운의 색 색칩·집중 시간·행운의 숫자·가방 속 부적, '오늘 써먹을 한 문장', 스레드 공유 문구에 카드 포함
+  - 낡은 내용 정리: 결제 박스 '하반기 10~12월' → j7D20 묶음(취업 사주+신년 직장운+이번 겨울 12~2월 풀이+4주 계획), 프리미엄 월 풀이 12·1·2월로 교체, 삼성 9월 일정 문구 → 2026 상반기 실제 일정(3월 접수·4월 GSAT·5월 면접)+삼성 채용 절차 글 링크, FAQ 스키마·본문 정정, 깨진 문장(' 막막하다면도 참고하세요.') 제거
+- tools/job-saju, new-year-job-luck-2027: 일주 동물 배지(천간 색 5×지지 동물 12, 예: 신해=흰 돼지)
+- 재측정 12-22: job_fortune_buy_click, card_flip 비율

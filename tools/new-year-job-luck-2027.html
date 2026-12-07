@@ -141,6 +141,7 @@
 .sj-big:after{content:"✦  ·  ✧   ·    ✦";position:absolute;right:18px;top:14px;color:rgba(246,223,174,.55);font-size:.8rem;letter-spacing:.2em;}
 .sj-big small{color:#f3d9a6;opacity:1;letter-spacing:.08em;font-weight:800;}
 .sj-big b{font-size:1.7rem;}
+.sj-big p b{font-size:1rem;}
 .sj-card{border-radius:16px;border:1px solid #ece6da;background:#fff;box-shadow:0 2px 10px rgba(28,33,66,.05);}
 .sj-btn{border-radius:999px!important;}
 .sjp-cover{margin:-18px -20px 14px;padding:22px 20px;background:linear-gradient(135deg,#1c2142 0%,#2d2553 58%,#41294f 100%);color:#fff;border-radius:16px 16px 0 0;}
@@ -270,6 +271,8 @@ var CODE_HASHES=['b671dbabaaa17e08d1670a2f09bda015fe2b6a5386b771dab1eb10a4a98c95
 var PRICE=4900, LAST=null;
 var RS=['gap','eul','byeong','jeong','mu','gi','gyeong','sin','im','gye'], RB=['ja','chuk','in','myo','jin','sa','o','mi','sin','yu','sul','hae'];
 var S='갑을병정무기경신임계', B='자축인묘진사오미신유술해', HS='甲乙丙丁戊己庚辛壬癸', HB='子丑寅卯辰巳午未申酉戌亥';
+var ANI=[['🐭','쥐'],['🐮','소'],['🐯','호랑이'],['🐰','토끼'],['🐲','용'],['🐍','뱀'],['🐴','말'],['🐑','양'],['🐵','원숭이'],['🐔','닭'],['🐶','개'],['🐷','돼지']], ACOL=['푸른','붉은','황금','흰','검은'], ACC=['#5fa8d3','#e2694f','#e9c47e','#f4f1ea','#8a8fa8'];
+function animal(st,br){var c=Math.floor(st/2);return '<div style="display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);"><span style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;background:'+ACC[c]+'33;border:2px solid '+ACC[c]+';">'+ANI[br][0]+'</span><span style="font-size:.86rem;"><b style="font-size:.95rem;color:#fff;">'+ACOL[c]+' '+ANI[br][1]+'</b> <span style="opacity:.75;">· 나의 일주 동물</span></span></div>';}
 var DMN=['갑목(큰 나무)','을목(풀과 덩굴)','병화(태양)','정화(촛불)','무토(큰 산)','기토(논밭)','경금(바위와 쇠)','신금(보석)','임수(바다)','계수(비와 이슬)'];
 var SLUGS={bigyeon:'sipsin-bigyeon',geopjae:'sipsin-geopjae',siksin:'sipsin-siksin',sanggwan:'sipsin-sanggwan',pyeonjae:'sipsin-pyeonjae',jeongjae:'sipsin-jeongjae',pyeongwan:'sipsin-pyeongwan',jeonggwan:'sipsin-jeonggwan',pyeonin:'sipsin-pyeonin',jeongin:'sipsin-jeongin'};
 // [이름, [이직,승진,연봉,관계], 제목, 풀이, [링크,링크문구]]
@@ -328,7 +331,7 @@ function calc(){
   LAST=st;
   var yt=ten(st,3), rows=MONTHS.map(function(r){return [r,ten(st,r[1])];});
   var gzName=S[st]+B[br]+'일주';
-  var html=(from==='ilju'?'<div class="sj-card" style="background:#fffdf7;font-size:.9rem;line-height:1.7;"><b>'+gzName+' 기준 결과입니다.</b> 내 일주가 맞는지 위에 생년월일을 넣어 확인해 보세요.</div>':'')+'<div class="sj-big"><small>나의 일주</small><b>'+gzName+' · '+HS[st]+HB[br]+'</b><p>일간 <b>'+DMN[st]+'</b></p><p style="margin-top:6px;"><a href="/blog/ilju-'+RS[st]+'-'+RB[br]+'" style="color:#f3d9a6;font-weight:700;text-decoration:none;" onclick="ev(\'ny27_to_ilju\')">'+gzName+' 특징·직업 자세히 보기 →</a></p></div>'
+  var html=(from==='ilju'?'<div class="sj-card" style="background:#fffdf7;font-size:.9rem;line-height:1.7;"><b>'+gzName+' 기준 결과입니다.</b> 내 일주가 맞는지 위에 생년월일을 넣어 확인해 보세요.</div>':'')+'<div class="sj-big"><small>나의 일주</small><b>'+gzName+' · '+HS[st]+HB[br]+'</b><div>'+animal(st,br)+'</div><p>일간 <b>'+DMN[st]+'</b></p><p style="margin-top:6px;"><a href="/blog/ilju-'+RS[st]+'-'+RB[br]+'" style="color:#f3d9a6;font-weight:700;text-decoration:none;" onclick="ev(\'ny27_to_ilju\')">'+gzName+' 특징·직업 자세히 보기 →</a></p></div>'
    +'<div class="sj-card"><h3 style="margin:0 0 8px;">2027 정미년 — '+TG[yt][0]+'의 해</h3><p style="margin:0;line-height:1.8;">'+YEAR[yt]+'</p><p style="margin:8px 0 0;font-size:.88rem;"><a href="/blog/'+SLUGS[yt]+'" style="color:var(--gold);font-weight:700;">'+TG[yt][0]+'이란? 직업 성향 보기 →</a></p></div>';
   var shared=(function(){try{return localStorage.getItem('ny27-shared')==='1';}catch(e){return false;}})();
   if(isUnlocked()){
