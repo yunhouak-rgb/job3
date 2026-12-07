@@ -1114,3 +1114,9 @@ cd job3-site && cat OPERATIONS.md
   - 기존 CTA 있어 제외: document-result-notification, final-interview-pass-rate, public-intern-conversion-2026, interview-notice-days, reapply-after-rejection
 - 재측정 12-22: GA post_to_saju_luck / post_to_ny27_luck 클릭 → saju_calc → saju_paywall_view → saju_buy_click. 클릭이 적으면 위치·문구 조정
 - 열린 항목(운영자): 래피드 j7D20 상품명·설명 묶음 구성으로 수정, GA 퍼널 수치 확인
+
+## 2026-12-08 (2) 운세 판매 디자인 개편 (취업 사주·신년 직장운·블로그 CTA 102개)
+- 블로그 saju-inline CTA 102개: 베이지 박스 → 남색 그라디언트 카드 + '✦ 2027 정미년 · 재미로 보기' 라벨 + 받는 것 칩(취업 사주: 서류·면접·합격·13개월 / 신년 직장운: 이직·승진·연봉·12개월) + 금색 알약 버튼. ph.py cta()도 같은 디자인으로 교체
+- tools/job-saju: 일주 카드 밤하늘 톤, 월 카드 점수 막대, 결제 화면=표지형 헤더(흐림 미리보기)+잠긴 달 4칸 타일(흐림 막대)+받는 것 2x2+금색 CTA '{일주} 합격 달력 전체 열기'+신뢰 문구·가격(1회 4,900원, 2단계 화면). 입력 전 '바로 나오는 것' 안내. FAQ 기간 문구 오류 수정
+- tools/new-year-job-luck-2027: 결제 카드에 이직·승진·연봉운 달 개수 통계 표지, 받는 것 2x2, 같은 CTA·신뢰 문구
+- 검증: playwright 420px 렌더, pageerror 0. 재측정 12-22 saju_paywall_view→saju_buy_click, ny27_paywall_view→ny27_buy_click 비율(개편 전후)
