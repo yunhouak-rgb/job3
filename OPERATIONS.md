@@ -1128,3 +1128,5 @@ cd job3-site && cat OPERATIONS.md
 - DX_BUY_URL 비어 있음 → '사전 예약' 버튼(GA dx_reserve_click). 래피드 상품 만들면 URL 넣으면 결제 버튼·가격(4,900원) 표시
 - 이용 코드: SHA-256 해시만 저장(dx-unlock), ?code= 딥링크 지원. 원문은 운영자 보관(work/dx_code_PRIVATE.txt)
 - GA: dx_paywall_view, dx_reserve_click, dx_buy_click, dx_unlock, dx_fix_click. 재측정 12-22 (paywall_view 대비 reserve_click)
+- 2026-12-08 (4) 사전 예약 → 실제 예약자 수집으로 변경: 이메일 + [필수] 수집·이용 동의(항목·목적·보유기간 명시) → 기존 진단 구글 시트(backupToGoogleSheets)로 전송. 행 식별: type=dx_reserve, personalInfo.jobPeriod='[정밀리포트 사전예약]', openAnswers 41에 동의 시각. 출시 안내 1회 후 파기, 미출시 시 6개월 후 파기
+- 개인정보처리방침 개정(시행일 12-08): '진단 입력값은 서버로 가지 않는다'던 기존 문구가 실제(진단 응답·선택 이메일 구글 시트 저장)와 달라 1-1 예외 조항 추가. diagnosis 안내 문구 2곳도 정정

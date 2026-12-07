@@ -303,6 +303,10 @@ header h1{font-size:1.6rem;}
 .dx-wk b{display:block;font-size:.88rem;}.dx-wk span{font-size:.75rem;color:#718096;}
 .dx-week ul,.dx-strong{margin:0;padding-left:18px;font-size:.88rem;line-height:1.8;}
 @media(max-width:360px){.dx-grid{grid-template-columns:1fr;}.dx-week{grid-template-columns:1fr;}}
+.dx-res input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;font-size:16px;margin:0 0 8px;}
+.dx-agree{display:flex;gap:8px;align-items:flex-start;font-size:.74rem;line-height:1.6;color:#718096;margin:0 0 12px;text-align:left;}
+.dx-agree input{margin-top:3px;flex:none;}
+.dx-agree a{color:#a8741f;}
 </style>
 </head>
 <body>
@@ -321,7 +325,7 @@ header h1{font-size:1.6rem;}
             <!-- 스크린 리더를 위한 추가 정보 -->
             <div class="sr-only">
                 <p>이 테스트는 5개 핵심 영역, 40문항으로 구성되어 있으며 약 5-10분 소요됩니다.</p>
-                <p>회원가입 없이 무료로 이용 가능하며, 개인정보는 수집하지 않습니다.</p>
+                <p>회원가입 없이 무료로 이용할 수 있습니다. 진단 응답은 콘텐츠 개선을 위해 저장되며 자세한 내용은 개인정보처리방침에 있습니다.</p>
             </div>
         </header>
         
@@ -1487,7 +1491,7 @@ function renderWeakArea(sectionScores){
 
 <h2>자주 묻는 질문</h2>
 <h3>Q. 무료인가요? 회원가입이 필요한가요?</h3>
-<p>완전 무료이고 회원가입이나 로그인이 필요 없습니다. 개인정보도 수집하지 않습니다. 이메일 입력란이 있지만 선택 사항입니다.</p>
+<p>완전 무료이고 회원가입이나 로그인이 필요 없습니다. 진단 응답은 콘텐츠 개선을 위해 저장되며, 이메일 입력란은 선택 사항입니다. 자세한 내용은 <a href="/privacy#pv-diagnosis">개인정보처리방침</a>에 있습니다.</p>
 <h3>Q. 몇 분 걸리나요?</h3>
 <p>40문항 기준 5~10분입니다. 오래 고민하지 말고 첫 반응대로 답하는 편이 결과가 더 정확합니다.</p>
 <h3>Q. 이 점수가 실제 합격 가능성인가요?</h3>
@@ -1545,14 +1549,23 @@ function dxRender(o){
     html+='<div class="dx-grid"><div>🩺<b>문항별 처방 '+weak.length+'개</b>낮은 점수 문항마다 이번 주 할 일과 방법</div><div>🗓️<b>4주 실행 계획</b>'+DX_AREA[w1]+'·'+DX_AREA[w2]+' 중심으로 주차별 할 일</div><div>💪<b>강점 문항 정리</b>면접에서 꺼낼 내 강점 목록</div><div>🔁<b>4주 뒤 재진단</b>같은 기기에서 새 점수로 다시 생성</div></div>';
     var reserved=(function(){try{return localStorage.getItem('dx-reserved');}catch(e){return null;}})();
     html+=(DX_BUY_URL?'<a class="dx-btn" href="'+DX_BUY_URL+'" target="_blank" rel="noopener" onclick="dxEv(\'dx_buy_click\')">내 정밀 리포트 전체 열기 →</a><div class="dx-trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 후 전용 링크로 바로 열림</span><span>1회 결제 4,900원</span></div>'
-      :(reserved?'<div class="dx-btn dx-off">사전 예약 완료 · 출시되면 안내할게요</div>':'<button class="dx-btn" type="button" onclick="dxReserve()">정밀 리포트 사전 예약하기 →</button><div class="dx-trust"><span>✓ 준비 중인 유료 리포트입니다</span><span>✓ 예약은 무료, 결제 없음</span></div>'));
+      :(reserved?'<div class="dx-btn dx-off">사전 예약 완료 · 출시되면 메일로 한 번 안내합니다</div>':'<div class="dx-res"><div style="font-weight:900;margin:0 0 4px;">준비 중인 유료 리포트예요</div><div class="dx-note" style="margin:0 0 10px;">이메일을 남기면 출시될 때 한 번 안내합니다. 예약은 무료이고 결제가 없습니다.</div><input id="dxMail" type="email" placeholder="이메일 주소" autocomplete="email"/><label class="dx-agree"><input type="checkbox" id="dxAgree"/> <span>[필수] 개인정보 수집·이용 동의 — 항목: 이메일, 진단 점수·등급 / 목적: 정밀 리포트 출시 안내 1회 / 보유: 안내 후 즉시 파기(출시하지 않으면 6개월 후 파기). 동의하지 않을 수 있으며, 이 경우 예약만 할 수 없습니다. <a href="/privacy#pv-diagnosis" target="_blank">자세히</a></span></label><button class="dx-btn" type="button" onclick="dxReserve()">정밀 리포트 사전 예약하기 →</button><div id="dxResMsg" class="dx-note"></div></div>'));
     html+='<details style="margin-top:12px;"><summary style="cursor:pointer;font-size:.85rem;color:#718096;">이미 구매했어요 (이용 코드 입력)</summary><div style="display:flex;gap:8px;margin-top:10px;"><input id="dxCode" placeholder="이용 코드" style="flex:1;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;font-size:16px;"/><button type="button" onclick="dxApply(document.getElementById(\'dxCode\').value)" style="padding:10px 14px;border:0;border-radius:10px;background:#1c2142;color:#fff;font-weight:800;">열기</button></div><div id="dxMsg" class="dx-note"></div></details>';
     html+='<p class="dx-note">디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있습니다.</p>';
     dxEv('dx_paywall_view',{weak:DX_AREA[w1]});
   }
   box.innerHTML=html+'</div></div>';
 }
-function dxReserve(){try{localStorage.setItem('dx-reserved','1');}catch(e){}dxEv('dx_reserve_click');if(window.__dxLast)dxRender(window.__dxLast);}
+function dxReserve(){
+  var m=document.getElementById('dxResMsg'),e=(document.getElementById('dxMail')||{}).value||'';e=e.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){if(m)m.textContent='이메일 주소를 확인해 주세요.';return;}
+  if(!document.getElementById('dxAgree').checked){if(m)m.textContent='개인정보 수집·이용에 동의해야 예약할 수 있습니다.';return;}
+  var o=window.__dxLast||{answers:{},sec:[]},t=0;for(var k in o.answers)t+=o.answers[k];
+  var g=t>=160?'A':t>=130?'B':t>=100?'C':t>=70?'D':'E';
+  try{backupToGoogleSheets({timestamp:new Date().toISOString(),type:'dx_reserve',personalInfo:{email:e,jobPeriod:'[정밀리포트 사전예약]',consent:'Y'},totalScore:t,grade:g,sectionScores:o.sec,sectionNames:DX_AREA,answers:{},openAnswers:{41:'[정밀리포트 사전예약] 동의 '+new Date().toISOString()},userAgent:navigator.userAgent,referrer:'dx_reserve'});}catch(x){}
+  try{localStorage.setItem('dx-reserved','1');}catch(x){}
+  dxEv('dx_reserve_click');if(window.__dxLast)dxRender(window.__dxLast);
+}
 </script>
 </body>
 </html>
