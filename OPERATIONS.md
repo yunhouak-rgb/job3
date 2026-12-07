@@ -1105,3 +1105,12 @@ cd job3-site && cat OPERATIONS.md
 - 검증: 삼성 뉴스룸 2건(상·하반기)+한경·SBS Biz 2건+연합·잡플래닛·링커리어 교차. 제외: GSAT 커트라인·발표일, 사업부별 전형, 연도별 채용 인원, 문항 수·시간
 - 쿠팡 링크 없음(GSAT 2027판 미확인)
 - 재측정: 12-20 GSC '삼성전자 채용' 노출·순위, 2027-03 상반기 공고 시 갱신
+
+## 2026-12-08 취업·이직운 판매 유입 보강 (운세 도구 CTA 7편)
+- 진단: GA 접근 불가(Chrome 미연결)라 퍼널 수치 미확인. GSC(11/13)·네이버 기준 운세 도구 직접 유입이 작음(Google 3개월 job-saju 클릭 6·job-fortune 3, 네이버 취업운세 26클릭/784노출). 누적 결제 1건(11/23 기준). 병목은 퍼널보다 유입으로 판단하되 GA 확인 전까지 가설
+- 조치: 트래픽 큰 글 중 운세 연결이 없던 글에 문맥형 CTA 삽입(data-luck-cta, 3번째 h2 앞). '재미로 보기' 표기, 무료 범위만 명시(취업 사주=이번 달+합격운 달 1개, 신년 직장운=일주·올해 흐름·1~3월)
+  - 신년 직장운(post_to_ny27_luck): after-final-offer-guide, desired-salary-writing, job-change-salary-raise, job-performance-plan
+  - 취업 사주(post_to_saju_luck): cover-letter-reuse, civil-servant-cover-letter, cover-letter-semiconductor, job-search-period
+  - 기존 CTA 있어 제외: document-result-notification, final-interview-pass-rate, public-intern-conversion-2026, interview-notice-days, reapply-after-rejection
+- 재측정 12-22: GA post_to_saju_luck / post_to_ny27_luck 클릭 → saju_calc → saju_paywall_view → saju_buy_click. 클릭이 적으면 위치·문구 조정
+- 열린 항목(운영자): 래피드 j7D20 상품명·설명 묶음 구성으로 수정, GA 퍼널 수치 확인
