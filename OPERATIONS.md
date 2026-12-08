@@ -1157,3 +1157,10 @@ cd job3-site && cat OPERATIONS.md
   - 링크 문구 '2026·2027 취업운 사주 총정리' → '2027 …' 전체 교체(mind-care, samjae-2027 등 11곳, rss)
 - tools/job-fortune 제목 '취업운세 무료 · 오늘의 취업운세 (합격운·면접운·오늘의 카드)', 설명 교체
 - 재측정 2026-12-22·2027-01-05 GSC: 취업운세(기존 순위 48), 2026 취업운(27.5), 취업 운 사주 무료(29), job-luck-2026-2027(15.6)
+
+## 2026-12-08 (9) 네이버 서치어드바이저 상위 페이지 쿠팡 인라인 링크
+- 네이버 웹문서 TOP10(클릭/노출): aptitude 876/6,067 · final-interview-pass-rate 353/5,360 · separation-certificate-guide 319/20,116 · interview-atmosphere-signal 301/8,007 · document-result-notification 289/4,825 · employment-certificate-guide 246/15,346 · seoul-free-study-space 234/3,676 · job-fortune 228/3,907 · after-final-offer-guide 199/5,312 · interview-arrival-time 157/4,356. 10개 모두 쿠팡 0개였음 → 9개에 문맥형 인라인(data-cp-top, 기존 딥링크 재사용, 상단 DISC)
+  - 면접 복장(정장·셔츠·구두·가방): final-interview, interview-atmosphere, interview-arrival / 인적성 교재(GSAT·SKCT·NCS): aptitude, document-result / 컴활 2027·한능검 2027: separation-certificate / 스캐너: employment-certificate / 노트북·가방·텀블러: seoul-free-study-space, after-final-offer
+  - job-fortune은 맞는 상품 없어 제외
+- 주의: 네이버 유입이 구글보다 훨씬 큼(이직확인서·재직증명서 노출 2만·1.5만, CTR 1.6% → 제목·설명 개선 후보)
+- 재측정 12-22 GA cp_click pos=inline, page별
