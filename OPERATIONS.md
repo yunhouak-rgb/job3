@@ -1187,3 +1187,9 @@ cd job3-site && cat OPERATIONS.md
 - 기존 인라인 22곳도 같은 칩 디자인으로 통일(빨간 글씨 링크 → 흰 알약 버튼+빨간 ›)
 - div 균형 194개 파일 변화 0 확인, playwright 렌더 확인
 - 재측정 12-22: cp_click pos=chip(그룹별), 클릭 0인 그룹은 상품·문구 교체
+
+## 2026-12-09 (3) 고단가 상품 배치
+- 자소서·이력서 묶음 82편 '작업 환경' 블록: 거치대·키보드·손목받침 → 27인치 모니터(주연 V27FX)·메쉬 의자(체어클럽 M2)·노트북 거치대
+- 취준 일반 글 9편(beginner·after-graduation·routine-2026·checklist·working-while·tips-final·focus-energy·self-understanding·scope-strategy)에 '취준용 노트북' 블록(가벼운·사무용 노트북·모니터 + 취준생 노트북 가이드 링크), laptop-wifi-fix에 '고쳐도 안 되면' 노트북 3종
+- 취업 축하 선물 글에 가벼운 노트북 추가
+- 고단가 칩 있는 글 101편. 주의: laptop-office/light/dev 링크는 개별 상품 딥링크가 아닐 수 있음(라벨 '…보기') → 쿠팡 파트너스 로그인 가능할 때 리뷰 많은 개별 모델로 교체 예정
