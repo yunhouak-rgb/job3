@@ -1246,7 +1246,7 @@ cd job3-site && cat OPERATIONS.md
 - 띠 유입(나이·띠계산)은 직장운 상품과 의도 불일치 → 일반 신년운세 상품 신설(신년운세 월 38.4만·생년월일운세 2.4만·2027운세 9,010)
 - 구조: new-year-job-luck-2027 복제. 축=직장·재물·연애·대인관계, 띠×未 관계·삼재 카드(입춘 기준 2/2 이전 앞 해, 2/3~5 경계 안내). 무료 1~3월(+공유 4월), 12개월·타이밍 요약 잠김
 - 별도 상품·별도 코드(localStorage nf27-unlock, CODE_HASHES 1개). 코드 원문은 저장소 밖(work/nf27_code_PRIVATE.txt)
-- 가격 4,900원(기존 운세 상품과 동일, 한 번에 한 변수). BUY_URL 비어 있음 → 래피드 등록 후 입력
+- 가격 4,900원(기존 운세 상품과 동일, 한 번에 한 변수). 래피드 등록 완료 https://www.latpeed.com/products/Ux_cu (취업 사주 상품 복제 후 수정, 2026-12-12) → BUY_URL 연결
 - 래피드 이미지: latpeed-assets/nf27-thumb.png, nf27-preview.png
 - 유입 연결: 띠 계산기 결과, 띠 나이 12편, 띠별 운세·삼재·신년 직장운
 - GA: nf27_calc, nf27_paywall_view, nf27_buy_click, nf27_unlock, nf27_share_unlock
