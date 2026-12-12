@@ -1250,3 +1250,5 @@ cd job3-site && cat OPERATIONS.md
 - 래피드 이미지: latpeed-assets/nf27-thumb.png, nf27-preview.png
 - 유입 연결: 띠 계산기 결과, 띠 나이 12편, 띠별 운세·삼재·신년 직장운
 - GA: nf27_calc, nf27_paywall_view, nf27_buy_click, nf27_unlock, nf27_share_unlock
+- 2026-12-12 판매 동선 보강: 일주 62·십신 11·띠/삼재/운세 24편 등 97개 글 두 번째 소제목 앞에 신년운세 CTA 카드(가격 없음, GA nf27_cta_click). 결제 신뢰 문구에 '가족 생일도 넣어 볼 수 있음' 추가. 당글 블로그 07 원고(2027 신년운세 무료) 드라이브 등록, 12/14 12:00 예약 지시
+- 재측정 2026-12-26: nf27_cta_click → nf27_calc → nf27_paywall_view → nf27_buy_click, 래피드 Ux_cu 결제 수
