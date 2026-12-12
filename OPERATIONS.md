@@ -1241,3 +1241,12 @@ cd job3-site && cat OPERATIONS.md
 - blog/zodiac-{rat…pig}-age 12편: 출생연도·간지·2027 만/연 나이 표, 입춘 기준, 2027 관계(기존 띠별 직장운 글과 동일 규칙), 삼재(기존 삼재 글 규칙), 삼합·육합·충
 - 만 나이 통일(2023.6.28) 법무부·이투데이, 띠 기준 입춘 베이비뉴스·DateDB 교차
 - 역링크 4곳(띠별 직장운·삼재·일주 계산기·신년 직장운), GA: zodiac_calc, zodiac_next. 재측정 2026-12-26
+
+## 2026-12-12 새 상품: 2027 신년운세 12개월 리포트 (tools/new-year-fortune-2027)
+- 띠 유입(나이·띠계산)은 직장운 상품과 의도 불일치 → 일반 신년운세 상품 신설(신년운세 월 38.4만·생년월일운세 2.4만·2027운세 9,010)
+- 구조: new-year-job-luck-2027 복제. 축=직장·재물·연애·대인관계, 띠×未 관계·삼재 카드(입춘 기준 2/2 이전 앞 해, 2/3~5 경계 안내). 무료 1~3월(+공유 4월), 12개월·타이밍 요약 잠김
+- 별도 상품·별도 코드(localStorage nf27-unlock, CODE_HASHES 1개). 코드 원문은 저장소 밖(work/nf27_code_PRIVATE.txt)
+- 가격 4,900원(기존 운세 상품과 동일, 한 번에 한 변수). BUY_URL 비어 있음 → 래피드 등록 후 입력
+- 래피드 이미지: latpeed-assets/nf27-thumb.png, nf27-preview.png
+- 유입 연결: 띠 계산기 결과, 띠 나이 12편, 띠별 운세·삼재·신년 직장운
+- GA: nf27_calc, nf27_paywall_view, nf27_buy_click, nf27_unlock, nf27_share_unlock
