@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="naver-site-verification" content="9e0215ae1a26338579b67c5418e1dff9900bee22" /><meta name="DaumWebMasterTool" content="8427b4610df99965053903bc9a181f21c91b4f4d0fc4f8114dc1c1bf98fad22a:lz95XezL/vZ7uH8/mt6pWg==" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>퇴직소득세 계산기 (퇴직금·근속연수만 넣으면 세금·세후 수령액·IRP 비교) | 좋은 취업</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="description" content="퇴직소득세 계산기: 퇴직금과 입사일·퇴사일을 넣으면 근속연수공제·환산급여공제를 거쳐 퇴직소득세와 지방소득세, 세후 수령액을 계산합니다. IRP 연금 수령 시 세금도 비교." />
+  <meta name="keywords" content="퇴직소득세 계산기, 퇴직소득세, 퇴직금 세금 계산, 근속연수공제, 환산급여공제, 퇴직금 세후, 퇴직소득세 IRP" />
+  <link rel="canonical" href="https://jobok.co.kr/tools/retirement-income-tax-calculator" />
+  <meta property="og:title" content="퇴직소득세 계산기 (퇴직금·근속연수만 넣으면 세금·세후 수령액·IRP 비교) | 좋은 취업" /><meta property="og:description" content="퇴직소득세 계산기: 퇴직금과 입사일·퇴사일을 넣으면 근속연수공제·환산급여공제를 거쳐 퇴직소득세와 지방소득세, 세후 수령액을 계산합니다. IRP 연금 수령 시 세금도 비교." /><meta property="og:url" content="https://jobok.co.kr/tools/retirement-income-tax-calculator" />
+<meta property="og:image" content="https://jobok.co.kr/og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jobok.co.kr/og-default.png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "퇴직소득세 계산기", "description": "퇴직금과 근속기간으로 퇴직소득세·지방소득세·세후 수령액 계산", "url": "https://jobok.co.kr/tools/retirement-income-tax-calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://jobok.co.kr/tools"}, {"@type": "ListItem", "position": 3, "name": "퇴직소득세 계산기", "item": "https://jobok.co.kr/tools/retirement-income-tax-calculator"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퇴직소득세는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금에서 근속연수공제를 빼고, 1년치로 바꾼 환산급여(÷근속연수×12)에서 환산급여공제를 뺀 과세표준에 기본세율(6~45%)을 적용합니다. 그 세액을 다시 ÷12×근속연수 하면 퇴직소득세이고, 10%를 지방소득세로 더 냅니다."}}, {"@type": "Question", "name": "근속연수 1년 미만은 어떻게 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 미만의 기간은 1년으로 봅니다. 그래서 5년 2개월 근무하면 근속연수는 6년입니다."}}, {"@type": "Question", "name": "IRP로 받으면 세금이 얼마나 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금을 IRP로 옮겨 55세 이후 연금으로 받으면 연금 수령 10년차까지는 퇴직소득세의 70%, 11년차부터는 60%만 냅니다. 연금 한도를 넘겨 꺼내거나 중도 해지하면 감면이 없습니다."}}, {"@type": "Question", "name": "이미 세금을 떼고 받았는데 돌려받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금을 받은 날부터 60일 안에 IRP(또는 연금저축) 계좌에 입금하면 원천징수된 퇴직소득세를 돌려받고 과세를 미룰 수 있습니다."}}]}</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8590540653325105"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/site.4842808e.css" />
+  <style>.tool-hero { padding: calc(var(--header-h) + 56px) 0 36px; border-bottom:1px solid var(--gray-100); }
+.tool-hero__label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
+.tool-hero__title { font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.035em;margin-bottom:12px;line-height:1.15; }
+.tool-hero__desc { font-size:.92rem;color:var(--text-sub);max-width:520px;line-height:1.8;font-weight:300; }
+.tab-bar { display:flex;gap:8px;margin:32px 0 0; }
+.tab-btn { flex:1;padding:14px;border-radius:var(--radius);border:1.5px solid var(--gray-200);background:var(--white);font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--text-sub);transition:all .15s; }
+.tab-btn.active { border-color:var(--gold);background:var(--gold);color:var(--white); }
+.tool-box { background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:32px;margin:16px 0 24px; }
+.tool-label { font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:8px;display:block; }
+.tool-input { width:100%;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:1rem;font-family:inherit;margin-bottom:14px;box-sizing:border-box; }
+.tool-input:focus { outline:none;border-color:var(--gold); }
+.result-card { background:var(--black);color:var(--white);padding:28px;border-radius:var(--radius-lg);margin-top:8px; }
+.result-card__big { font-size:2.4rem;font-weight:900;color:var(--gold);margin-bottom:4px; }
+.result-card__sub { font-size:.85rem;color:rgba(255,255,255,.6); }
+.result-row { display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem; }
+.result-row span:first-child { color:rgba(255,255,255,.6); }
+.result-row span:last-child { font-weight:700; }
+.tool-seo { margin: 48px 0 0; padding-top: 32px; border-top: 1px solid var(--gray-100); }
+.tool-seo h2 { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.02em; margin: 28px 0 12px; color: var(--black); }
+.tool-seo h2:first-child { margin-top: 0; }
+.tool-seo h3 { font-size: 1rem; font-weight: 700; margin: 20px 0 8px; color: var(--black); }
+.tool-seo p { font-size: 0.92rem; color: var(--text-sub); line-height: 1.85; margin-bottom: 14px; font-weight: 300; }
+.tool-seo strong { color: var(--text); font-weight: 700; }
+.tool-seo ul, .tool-seo ol { margin: 10px 0 16px; list-style: none; padding: 0; }
+.tool-seo li { font-size: 0.9rem; color: var(--text-sub); font-weight: 300; line-height: 1.75; padding: 4px 0 4px 14px; border-left: 2px solid var(--gray-200); margin-bottom: 5px; }
+.tool-seo li strong { color: var(--text); font-weight: 700; }
+.tool-seo table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.86rem; }
+.tool-seo th { text-align: left; padding: 9px 0; font-weight: 700; border-bottom: 2px solid var(--black); }
+.tool-seo td { padding: 9px 0; color: var(--text-sub); border-bottom: 1px solid var(--gray-100); font-weight: 300; }
+.tool-seo a { color: var(--gold); font-weight: 700; }
+.nx{margin:22px 0 0;padding:22px 20px;background:#faf8f3;border:1px solid #eadfc8;border-radius:14px;}
+.nx__label{font-size:.74rem;font-weight:900;letter-spacing:.05em;color:var(--gold);margin-bottom:7px;}
+.nx__title{font-size:1.02rem;font-weight:900;color:var(--black);margin-bottom:9px;letter-spacing:-.02em;line-height:1.5;}
+.nx__desc{font-size:.91rem;color:var(--text-sub);line-height:1.85;font-weight:300;margin-bottom:13px;}
+.nx__desc b{color:var(--text);font-weight:700;}
+.nx__links{display:flex;gap:8px;flex-wrap:wrap;}
+.nx__links a{display:inline-block;padding:8px 15px;background:var(--white);border:1.5px solid #e2d9c6;border-radius:99px;color:var(--text);font-size:.85rem;font-weight:700;text-decoration:none;}
+.nx--warn{background:#fffbeb;border-color:#fde68a;}
+.nx--warn .nx__label{color:#b45309;}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-logo">좋은 취업</a>
+    <nav class="site-nav">
+      <a href="/diagnosis">무료진단</a>
+      <a href="/interview">면접</a>
+      <a href="/cover-letter">자소서</a>
+      <a href="/company-analysis">기업이해</a>
+      <a href="/mind-care">마음관리</a>
+      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    </nav>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/diagnosis">무료진단</a>
+  <a href="/interview">면접</a>
+  <a href="/cover-letter">자소서</a>
+  <a href="/company-analysis">기업이해</a>
+  <a href="/mind-care">마음관리</a>
+</div>
+<main>
+  <div class="container">
+    <nav class="breadcrumb" style="padding-top:calc(var(--header-h) + 16px);"><a href="/">홈</a><span>›</span><a href="/tools">취업도구</a><span>›</span>퇴직소득세 계산기</nav>
+    <div class="tool-hero">
+      <div class="tool-hero__label">퇴직금 세금</div>
+      <h1 class="tool-hero__title">퇴직소득세 계산기</h1>
+      <p class="tool-hero__desc">퇴직금과 입사일·퇴사일만 넣으면 근속연수공제·환산급여공제를 거쳐 퇴직소득세, 지방소득세, 세후 수령액을 계산합니다. IRP 연금으로 받을 때 세금도 함께 보여 줍니다.</p>
+    </div>
+    <div class="tool-box">
+      <label class="tool-label">퇴직금 (퇴직급여 총액, 원)</label>
+      <input type="text" inputmode="numeric" class="tool-input" id="rtPay" placeholder="예: 60,000,000" oninput="fmt(this);rtCalc()" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+        <div><label class="tool-label">입사일</label><input type="date" class="tool-input" id="rtStart" oninput="rtCalc()" /></div>
+        <div><label class="tool-label">퇴사일 (마지막 근무일)</label><input type="date" class="tool-input" id="rtEnd" oninput="rtCalc()" /></div>
+      </div>
+      <p style="font-size:.8rem;color:var(--text-sub);margin:8px 0 0;">퇴직금 자체가 궁금하면 <a href="/tools/severance" style="color:var(--gold);font-weight:700;">퇴직금 계산기</a>에서 먼저 계산하세요.</p>
+      <div id="rtRes" style="margin-top:14px;"></div>
+    </div>
+    <div style="margin:40px 0 72px;"><div class="tool-seo">
+<h2>퇴직소득세는 어떻게 계산하나요?</h2>
+<p><strong>퇴직금에서 근속연수공제를 빼고, 1년치로 환산해 환산급여공제를 뺀 뒤 기본세율을 적용합니다.</strong> 일반 월급과 합치지 않고 따로 계산하는 분류과세이며, 1년치로 바꿔 세율을 매긴 뒤 다시 근속연수만큼 곱하기 때문에 오래 일할수록 세 부담이 낮아집니다.</p>
+<ol style="line-height:1.9;"><li>퇴직소득금액 − 근속연수공제</li><li>÷ 근속연수 × 12 = 환산급여</li><li>환산급여 − 환산급여공제 = 과세표준</li><li>과세표준 × 기본세율(6~45%) ÷ 12 × 근속연수 = 퇴직소득세, 여기에 10%를 지방소득세로 더함</li></ol>
+<h2>근속연수공제는 얼마인가요?</h2>
+<p><strong>2023년 1월 이후 퇴직자부터 아래 공제가 적용됩니다.</strong> 1년 미만의 기간은 1년으로 셉니다.</p>
+<table style="border-collapse:collapse;font-size:.88rem;width:100%;margin:12px 0;"><tr style="background:var(--gray-50);"><th style="padding:8px;text-align:left;">근속연수</th><th style="padding:8px;text-align:left;">공제액</th></tr>
+<tr><td style="padding:8px;">5년 이하</td><td>100만 원 × 근속연수</td></tr><tr><td style="padding:8px;">5년 초과~10년 이하</td><td>500만 원 + 200만 원 × (근속연수 − 5년)</td></tr>
+<tr><td style="padding:8px;">10년 초과~20년 이하</td><td>1,500만 원 + 250만 원 × (근속연수 − 10년)</td></tr><tr><td style="padding:8px;">20년 초과</td><td>4,000만 원 + 300만 원 × (근속연수 − 20년)</td></tr></table>
+<h2>환산급여공제는 얼마인가요?</h2>
+<table style="border-collapse:collapse;font-size:.88rem;width:100%;margin:12px 0;"><tr style="background:var(--gray-50);"><th style="padding:8px;text-align:left;">환산급여</th><th style="padding:8px;text-align:left;">공제액</th></tr>
+<tr><td style="padding:8px;">800만 원 이하</td><td>전액</td></tr><tr><td style="padding:8px;">800만 원 초과~7,000만 원 이하</td><td>800만 원 + 초과분의 60%</td></tr>
+<tr><td style="padding:8px;">7,000만 원 초과~1억 원 이하</td><td>4,520만 원 + 초과분의 55%</td></tr><tr><td style="padding:8px;">1억 원 초과~3억 원 이하</td><td>6,170만 원 + 초과분의 45%</td></tr><tr><td style="padding:8px;">3억 원 초과</td><td>1억 5,170만 원 + 초과분의 35%</td></tr></table>
+<h2>퇴직금별 세금 예시</h2>
+<p>위 계산기와 같은 규칙으로 계산한 예시입니다(지방소득세 포함, 비과세·중간정산 이력 없음 가정).</p>
+<table style="border-collapse:collapse;font-size:.88rem;width:100%;margin:12px 0;"><tr style="background:var(--gray-50);"><th style="padding:8px;text-align:left;">퇴직금</th><th style="padding:8px;text-align:left;">근속연수</th><th style="padding:8px;text-align:left;">세금 합계</th><th style="padding:8px;text-align:left;">실효세율</th></tr><tr><td style="padding:8px;">3,000만 원</td><td style="padding:8px;">3년</td><td style="padding:8px;">1,414,870원</td><td style="padding:8px;">4.72%</td></tr><tr><td style="padding:8px;">5,000만 원</td><td style="padding:8px;">5년</td><td style="padding:8px;">2,358,120원</td><td style="padding:8px;">4.72%</td></tr><tr><td style="padding:8px;">5,000만 원</td><td style="padding:8px;">10년</td><td style="padding:8px;">748,000원</td><td style="padding:8px;">1.50%</td></tr><tr><td style="padding:8px;">5,000만 원</td><td style="padding:8px;">20년</td><td style="padding:8px;">0원</td><td style="padding:8px;">0.00%</td></tr><tr><td style="padding:8px;">10,000만 원</td><td style="padding:8px;">10년</td><td style="padding:8px;">4,262,500원</td><td style="padding:8px;">4.26%</td></tr><tr><td style="padding:8px;">10,000만 원</td><td style="padding:8px;">20년</td><td style="padding:8px;">1,232,000원</td><td style="padding:8px;">1.23%</td></tr></table>
+<p>같은 5,000만 원이라도 5년 근속이면 세금이 200만 원대, 20년 근속이면 0원입니다. 근속연수공제가 그만큼 크게 작용합니다.</p>
+<h2>IRP로 받으면 세금이 얼마나 줄어드나요?</h2>
+<p><strong>IRP로 옮겨 55세 이후 연금으로 받으면 연금 수령 10년차까지는 퇴직소득세의 70%, 11년차부터는 60%만 냅니다.</strong> 일시금으로 이미 받았더라도 받은 날부터 60일 안에 IRP에 넣으면 떼인 세금을 돌려받고 과세를 미룰 수 있습니다. 연금 한도를 넘겨 꺼내거나 55세 전에 해지하면 감면이 없습니다. 자세한 방법은 <a href="/blog/retirement-income-tax" style="color:var(--gold);font-weight:600;">퇴직금 세금 줄이는 법</a>에 정리했습니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>Q. 퇴직소득세는 어떻게 계산하나요?</h3><p>퇴직금에서 근속연수공제를 빼고, 1년치로 바꾼 환산급여(÷근속연수×12)에서 환산급여공제를 뺀 과세표준에 기본세율(6~45%)을 적용합니다. 그 세액을 다시 ÷12×근속연수 하면 퇴직소득세이고, 10%를 지방소득세로 더 냅니다.</p><h3>Q. 근속연수 1년 미만은 어떻게 세나요?</h3><p>1년 미만의 기간은 1년으로 봅니다. 그래서 5년 2개월 근무하면 근속연수는 6년입니다.</p><h3>Q. IRP로 받으면 세금이 얼마나 줄어드나요?</h3><p>퇴직금을 IRP로 옮겨 55세 이후 연금으로 받으면 연금 수령 10년차까지는 퇴직소득세의 70%, 11년차부터는 60%만 냅니다. 연금 한도를 넘겨 꺼내거나 중도 해지하면 감면이 없습니다.</p><h3>Q. 이미 세금을 떼고 받았는데 돌려받을 수 있나요?</h3><p>퇴직금을 받은 날부터 60일 안에 IRP(또는 연금저축) 계좌에 입금하면 원천징수된 퇴직소득세를 돌려받고 과세를 미룰 수 있습니다.</p>
+<p style="margin-top:18px;">함께 보면 좋은 도구: <a href="/tools/severance" style="color:var(--gold);font-weight:600;">퇴직금 계산기</a> · <a href="/tools/unemployment-benefit" style="color:var(--gold);font-weight:600;">실업급여 계산기</a> · <a href="/tools/resignation-letter" style="color:var(--gold);font-weight:600;">사직서 양식</a> · <a href="/blog/separation-certificate-guide" style="color:var(--gold);font-weight:600;">이직확인서</a></p>
+<p style="font-size:.8rem;color:var(--text-muted,#999);">근거: 소득세법 제48조(근속연수공제·환산급여공제)·제55조(기본세율), 2023년 근속연수공제 개정(비즈워치·비즈폼 보도), IRP 연금 수령 감면(미래에셋투자와연금센터·삼일PwC). 비과세 퇴직급여·중간정산·임원 한도는 반영하지 않은 예상치이며 정확한 금액은 국세청 홈택스 모의계산으로 확인하세요. 최종 업데이트 2026-12-13.</p>
+</div></div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand">좋은 취업</div>
+        <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
+      </div>
+      <nav class="footer__nav">
+        <a href="/">홈</a><a href="/diagnosis">무료진단</a><a href="/interview">면접</a>
+        <a href="/cover-letter">자소서</a><a href="/company-analysis">기업이해</a>
+        <a href="/mind-care">마음관리</a><a href="/labor">근로·서류</a><a href="/fortune">운세</a><a href="/contact">상담문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      </nav>
+    </div>
+    <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>
+  </div>
+</footer>
+<script>
+function toggleMenu(){const m=document.getElementById('mobileMenu');const b=document.getElementById('menuBtn');m.classList.toggle('open');b.textContent=m.classList.contains('open')?'✕ 닫기':'☰ 메뉴';}
+document.addEventListener('click',function(e){const m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!document.getElementById('menuBtn').contains(e.target)){m.classList.remove('open');document.getElementById('menuBtn').textContent='☰ 메뉴';}});
+function svcDeduct(y){if(y<=5)return 1000000*y;if(y<=10)return 5000000+2000000*(y-5);if(y<=20)return 15000000+2500000*(y-10);return 40000000+3000000*(y-20);}
+function convDeduct(c){if(c<=8000000)return c;if(c<=70000000)return 8000000+(c-8000000)*0.6;if(c<=100000000)return 45200000+(c-70000000)*0.55;if(c<=300000000)return 61700000+(c-100000000)*0.45;return 151700000+(c-300000000)*0.35;}
+function baseTaxAmt(t){var B=[[14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],[150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.40,25940000],[1000000000,0.42,35940000],[Infinity,0.45,65940000]];for(var i=0;i<B.length;i++){if(t<=B[i][0])return t*B[i][1]-B[i][2];}return 0;}
+function rt(pay,y){var sd=svcDeduct(y);var inc=Math.max(pay-sd,0);if(inc<=0)return{tax:0,sd:sd,conv:0,cd:0,base:0};var conv=inc/y*12;var cd=convDeduct(conv);var base=Math.max(conv-cd,0);var t=Math.max(baseTaxAmt(base)/12*y,0);t=Math.floor(t/10)*10;return{tax:t,local:Math.floor(t*0.1/10)*10,sd:sd,conv:conv,cd:cd,base:base};}
+
+
+function fmt(el){var v=el.value.replace(/[^0-9]/g,'');el.value=v?Number(v).toLocaleString('ko-KR'):'';}
+function w(n){return Math.round(n).toLocaleString('ko-KR');}
+function rtYears(a,b){var end=new Date(b.getTime()+86400000);var y=end.getFullYear()-a.getFullYear();var t=new Date(a);t.setFullYear(a.getFullYear()+y);if(t>end){y--;t.setFullYear(a.getFullYear()+y);}if(t<end)y++;return y;}
+function rtCalc(){var p=Number((document.getElementById('rtPay').value||'').replace(/,/g,''));var s=document.getElementById('rtStart').value,e=document.getElementById('rtEnd').value;var o=document.getElementById('rtRes');
+ if(!p||!s||!e){o.innerHTML='';return;}var a=new Date(s),b=new Date(e);if(b<a){o.innerHTML='<p style="color:#c0392b">퇴사일이 입사일보다 빠릅니다.</p>';return;}
+ var y=rtYears(a,b);var r=rt(p,y);var tot=(r.tax||0)+(r.local||0);
+ var row=function(k,v){return '<tr><td style="padding:7px 0;color:var(--text-sub)">'+k+'</td><td style="padding:7px 0;text-align:right;font-weight:700">'+v+'</td></tr>';};
+ var h='<div style="background:var(--gray-50);border-radius:14px;padding:18px;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin-bottom:12px;"><div><div style="font-size:.8rem;color:var(--text-sub)">세금 합계</div><div style="font-size:1.4rem;font-weight:900">'+w(tot)+'원</div></div><div><div style="font-size:.8rem;color:var(--text-sub)">세후 수령액</div><div style="font-size:1.4rem;font-weight:900;color:var(--gold)">'+w(p-tot)+'원</div></div></div>';
+ h+='<table style="width:100%;font-size:.9rem;border-collapse:collapse">'+row('근속연수 (1년 미만 올림)',y+'년')+row('근속연수공제',w(r.sd)+'원')+row('환산급여',w(r.conv)+'원')+row('환산급여공제',w(r.cd)+'원')+row('과세표준',w(r.base)+'원')+row('퇴직소득세',w(r.tax||0)+'원')+row('지방소득세 (10%)',w(r.local||0)+'원')+row('실효세율',(tot/p*100).toFixed(2)+'%')+'</table>';
+ if(tot>0) h+='<div style="margin-top:12px;padding:12px 14px;background:#fff7e6;border-radius:10px;font-size:.88rem;line-height:1.7"><b>IRP 연금으로 받으면</b><br>연금 1~10년차 수령분 기준: 약 '+w(tot*0.7)+'원 (퇴직소득세의 70%)<br>11년차 이후 수령분 기준: 약 '+w(tot*0.6)+'원 (60%)</div>';
+ h+='<p style="font-size:.78rem;color:var(--text-muted);margin:10px 0 0">비과세·중간정산 이력은 반영하지 않은 예상치입니다.</p></div>';
+ o.innerHTML=h; if(typeof gtag!=='undefined')gtag('event','tool_calc',{tool:'retirement-income-tax'});}
+</script>
+<!-- 카카오 문의 플로팅 버튼 -->
+<a href="https://open.kakao.com/o/sTpjuoQh" target="_blank" rel="noopener" id="kakaoFloat" onclick="gtag&&gtag('event','contact_kakao_click',{'location':'float'});" aria-label="카카오톡 문의">
+  <span class="kf-icon">💬</span>
+  <span class="kf-text">자소서·취업 상담</span>
+</a>
+</body>
+</html>
