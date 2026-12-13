@@ -160,7 +160,7 @@ var file=null;bindDrop(function(fl){if(fl[0]){file=fl[0];msg(file.name+' ('+kb(f
 var LV={s:[1.0,0.5],m:[1.5,0.65],l:[2.0,0.8]};
 document.getElementById('go').addEventListener('click',async function(){if(!file){msg('PDF를 먼저 고르세요.');return;}if(!pdfjsReady()||!window.PDFLib){msg('도구를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');return;}
  var lv=LV[document.getElementById('lv').value];
- try{var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;}catch(e){msg('PDF를 열 수 없습니다. 암호가 걸렸거나 손상된 파일일 수 있습니다.');return;}
+ try{var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;}catch(e){msg('PDF를 열 수 없습니다. 암호가 걸렸거나 손상된 파일일 수 있습니다.');return;}
  try{var d=await PDFLib.PDFDocument.create();
  for(var i=1;i<=pdf.numPages;i++){msg('압축 중… '+i+'/'+pdf.numPages);var p=await pdf.getPage(i),v1=p.getViewport({scale:1}),vp=p.getViewport({scale:lv[0]}),c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:vp}).promise;
   var jb=await new Promise(function(r){c.toBlob(r,'image/jpeg',lv[1]);});var im=await d.embedJpg(await jb.arrayBuffer());var pg=d.addPage([v1.width,v1.height]);pg.drawImage(im,{x:0,y:0,width:v1.width,height:v1.height});c.width=c.height=0;}

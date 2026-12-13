@@ -1318,3 +1318,10 @@ cd job3-site && cat OPERATIONS.md
   - 압축은 페이지를 이미지로 다시 저장 → 글자 선택 불가를 본문·FAQ에 명시. 결과가 더 크면 저장하지 않고 원본 사용 안내
   - 도구 목록·ItemList 스키마·사이트맵, pdf-merge·관련 글 2편에서 연결. GA: jpg_to_pdf·pdf_to_jpg·pdf_split·pdf_page_edit·pdf_compress
 - 재측정 12-27(GA 이벤트), 1-10(네이버·구글 순위)
+
+### 2026-12-13 (6) — pdf.js 보안 조치 (CVE-2024-4367, GHSA-wgrm-67xf-hhpq)
+
+- 운영자 제보: pdfjs-dist ≤4.1.392는 악성 PDF로 임의 JS 실행 가능. 우리 3.11.174 해당. 패치 4.2.67, 공식 우회책 `isEvalSupported:false`
+- pdf.js를 쓰는 3개 도구(pdf-compress·pdf-to-jpg·pdf-page-edit)의 getDocument에 `isEvalSupported:false` 적용. pdf-split·jpg-to-pdf·pdf-merge는 pdf-lib만 써서 해당 없음. 빌더(build_pdftools.py)도 반영
+- 검증(로컬 Playwright, 정상 PDF): 이미지 PDF·표준 글꼴·내장 TrueType 글꼴 PDF 모두 렌더링·저장 정상, 콘솔 오류 0
+- 남은 일: pdfjs-dist 4.2.67 이상으로 교체(4.x는 ES 모듈 로딩으로 바꿔야 함). 새 도구에 pdf.js 쓸 때 isEvalSupported:false 필수

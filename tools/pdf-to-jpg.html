@@ -160,7 +160,7 @@ function parseRange(t,max){var out=[];t.replace(/\s/g,'').split(',').forEach(fun
 var file=null;bindDrop(function(fl){if(fl[0]){file=fl[0];msg(file.name+' ('+kb(file.size)+') 선택됨');}});
 document.getElementById('go').addEventListener('click',async function(){if(!file){msg('PDF를 먼저 고르세요.');return;}if(!pdfjsReady()||!window.JSZip){msg('도구를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');return;}
 var fmt=document.getElementById('fmt').value,sc=+document.getElementById('sc').value,out=document.getElementById('out');out.innerHTML='';
-try{var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;}catch(e){msg('PDF를 열 수 없습니다. 암호가 걸렸거나 손상된 파일일 수 있습니다.');return;}
+try{var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;}catch(e){msg('PDF를 열 수 없습니다. 암호가 걸렸거나 손상된 파일일 수 있습니다.');return;}
 var rg=document.getElementById('rg').value.trim(),idx;try{idx=rg?parseRange(rg,pdf.numPages):Array.from({length:pdf.numPages},function(_,i){return i;});}catch(e){msg(e.message);return;}
 var zip=new JSZip(),ext=fmt==='png'?'png':'jpg',blobs=[];
 for(var k=0;k<idx.length;k++){msg('변환 중… '+(k+1)+'/'+idx.length);var p=await pdf.getPage(idx[k]+1),vp=p.getViewport({scale:sc}),c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:vp}).promise;
