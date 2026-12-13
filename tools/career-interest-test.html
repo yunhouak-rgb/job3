@@ -275,9 +275,14 @@ function finish(){var sc={};HEX.split('').forEach(function(k){sc[k]=0;});ITEMS.f
  h+='<div class="rc-h">1순위 · '+TYPES[a][0]+' ('+a+')</div><div class="rc-type"><b>'+TYPES[a][1]+'에서 힘이 납니다</b><div class="rc-jobs">'+TYPES[a][2].split(', ').map(function(j){return '<span>'+j+'</span>';}).join('')+'</div></div>';
  h+='<div class="rc-h">2순위 · '+TYPES[b][0]+' ('+b+')</div><div class="rc-type"><b>'+TYPES[b][1]+'도 잘 맞습니다</b><div class="rc-jobs">'+TYPES[b][2].split(', ').map(function(j){return '<span>'+j+'</span>';}).join('')+'</div></div>';
  h+='<div class="rc-h">두 유형의 거리</div><p style="font-size:.9rem;line-height:1.8;color:var(--text-sub)">'+(dist===1?'두 유형이 육각형에서 <b>이웃</b>해 있습니다. 비슷한 성격의 흥미라 두 유형을 함께 쓰는 직업을 찾기 쉽습니다.':dist===2?'두 유형이 육각형에서 <b>한 칸 떨어져</b> 있습니다. 두 흥미를 함께 쓰는 직무를 고르면 강점이 됩니다.':'두 유형이 육각형에서 <b>반대편</b>에 있습니다. 흥미가 넓게 퍼져 있어 한쪽을 주력으로 정하고 다른 쪽은 취미나 보조 역할로 살리는 방법도 있습니다.')+'</p>';
- h+='<p style="font-size:.84rem;line-height:1.75;color:var(--text-muted);margin-top:16px">이 결과는 홀랜드의 직업흥미 이론을 바탕으로 만든 <b>간이 진단</b>입니다. 공인 심리검사가 아니며 직업 적합도를 보장하지 않습니다. 회사 안의 어떤 직무가 맞는지 보려면 <a href="/job-test" style="color:var(--gold);font-weight:700">직무 추천 테스트</a>로 이어서 확인하세요.</p><button class="btn btn--gold btn--lg" style="margin-top:8px" onclick="ptStart()">다시 해 보기</button>';
+ h+='<p style="font-size:.84rem;line-height:1.75;color:var(--text-muted);margin-top:16px">이 결과는 홀랜드의 직업흥미 이론을 바탕으로 만든 <b>간이 진단</b>입니다. 공인 심리검사가 아니며 직업 적합도를 보장하지 않습니다. 회사 안의 어떤 직무가 맞는지 보려면 <a href="/job-test" style="color:var(--gold);font-weight:700">직무 추천 테스트</a>로 이어서 확인하세요.</p><button class="btn btn--gold btn--lg" style="margin-top:8px" onclick="ptStart()">다시 해 보기</button><button class="btn btn--lg" style="margin-top:8px;margin-left:6px;background:#fee500;color:#191919;font-weight:800;border:none" onclick="jbShare(\'나의 직업흥미 코드는 '+a+b+' ('+TYPES[a][0]+' + '+TYPES[b][0]+'). 36문항 무료 직업적성테스트로 확인해 보세요.\',null,\'career-interest-test\')">결과 공유하기</button>';
  d('ptRes').innerHTML=h;d('ptRes').style.display='block';d('ptQuiz').style.display='none';d('ptRes').scrollIntoView({behavior:'smooth',block:'start'});
  if(typeof gtag!=='undefined')gtag('event','tool_complete',{tool:'career-interest-test',code:a+b});}
+
+function jbShare(text,url,tool){var u=url||location.origin+location.pathname;try{if(typeof gtag!=='undefined')gtag('event','share_click',{tool:tool});}catch(e){}
+ if(navigator.share){navigator.share({title:document.title,text:text,url:u}).catch(function(){});return;}
+ var t=text+'\n'+u;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alertBox('결과 문구와 링크를 복사했습니다. 카톡·스레드에 붙여 넣으세요.');},function(){prompt('아래 내용을 복사하세요',t);});}
+function alertBox(m){var b=document.createElement('div');b.textContent=m;b.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2a44;color:#fff;padding:12px 18px;border-radius:10px;font-size:.88rem;z-index:9999;max-width:90%';document.body.appendChild(b);setTimeout(function(){b.remove();},2600);}
 </script>
 </body>
 </html>
