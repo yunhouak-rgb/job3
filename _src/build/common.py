@@ -48,7 +48,7 @@ def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_titl
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff8f1">
-<!-- NAVER_VERIFY -->
+<!-- NAVER_VERIFY --><meta name="google-site-verification" content="tyzMlyTqUZjNMoar2ssAm8Mp-3mXF2uvJRkgolnlAYs">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/style.css">
 {ldh}
