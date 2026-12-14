@@ -151,3 +151,9 @@ footer a{text-decoration:none;margin:0 6px}
 .gtable{width:100%;border-collapse:collapse;font-size:.72rem;text-align:center}
 .gtable th,.gtable td{border:1px solid var(--line);padding:4px 2px}
 .gtable td.g{background:#ffe1ea}.gtable td.b{background:#eef0f4;color:#7b8191}.gtable td.c{background:#fff1d6}
+/* intl */
+.langsel{margin-left:auto;border:1px solid #f0d9e2;border-radius:999px;padding:5px 10px;background:#fff;color:var(--ink);font-size:.82rem;max-width:120px}
+.flang{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:6px 0}
+.grid.g4{grid-template-columns:repeat(4,1fr);gap:8px}
+.grid.g4 .tile{padding:8px 2px}.grid.g4 .tile-img{width:56px;height:56px}.grid.g4 b{font-size:.8rem}
+.tag{background:#f3eefc;color:#6b5a8a;display:inline-block;margin:2px 0}
