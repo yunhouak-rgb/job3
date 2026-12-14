@@ -1325,3 +1325,11 @@ cd job3-site && cat OPERATIONS.md
 - pdf.js를 쓰는 3개 도구(pdf-compress·pdf-to-jpg·pdf-page-edit)의 getDocument에 `isEvalSupported:false` 적용. pdf-split·jpg-to-pdf·pdf-merge는 pdf-lib만 써서 해당 없음. 빌더(build_pdftools.py)도 반영
 - 검증(로컬 Playwright, 정상 PDF): 이미지 PDF·표준 글꼴·내장 TrueType 글꼴 PDF 모두 렌더링·저장 정상, 콘솔 오류 0
 - 남은 일: pdfjs-dist 4.2.67 이상으로 교체(4.x는 ES 모듈 로딩으로 바꿔야 함). 새 도구에 pdf.js 쓸 때 isEvalSupported:false 필수
+
+### 2026-12-14 — 운세 유입글 사이트 직접 발행 (운영자 지시: 네이버 블로그 말고 홈피)
+
+- 기존 사이트 글과 중복 확인: 삼재(samjae-2027)·띠별 합충(zodiac-2027-career-luck)·띠 계산기는 이미 있음 → 공백 2개만 신규
+- `blog/jeongmi-year-2027` 2027년 무슨 띠·정미년·붉은 양의 해(검색광고 월간: 정미년 36,800·2027정미년 16,110·붉은양의해 9,740·2027년무슨띠 4,330). 입춘 2/4 10:46(한국천문연구원 월력요항 txt·일본 국립천문대 일치), 설날 2/7(KASI 음양력)
+- `blog/tojeong-2027` 토정비결(2027토정비결 10,240·토정비결 6,290). 144괘·6,480구(한국민족문화대백과), 19세기 중반 등장·월별 운은 해방 이후(주간경향 2009). 작괘 계산식은 2곳 교차 실패라 미기재
+- 운세 허브 카드·ItemList, 사이트맵, RSS, 역링크 4편. nf27 CTA 포함
+- 드라이브 원고 17~20은 '[보류·사이트 게재]'로 이름 변경(블로그 발행 안 함)
