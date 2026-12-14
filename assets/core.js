@@ -71,9 +71,9 @@ document.addEventListener('DOMContentLoaded',function(){
 /* ===== 판매 시스템 ===== */
 MG.P={
  ny27:{n:'2027 신년운세 12개월 리포트',s:'2027 신년운세',img:'p-ny27',price:4900,url:'https://www.latpeed.com/products/Ux_cu',h:['236694ae69a89b01a41960dd8402aa8f71b22fbe442836e7012d16775a888d86'],page:'/2027'},
- love27:{n:'2027 연애·결혼운 리포트',s:'연애·결혼운',img:'p-love',price:4900,url:'',h:['2725c621e2dc61614be9e7e6ecc5333aff11eb6dbe49eea6d7aaec1cb51c1d50'],page:'/love'},
- gh:{n:'궁합 상세 리포트',s:'궁합 상세',img:'p-gh',price:4900,url:'',h:['ef8015010043b6a748e5e7159a693c36a42eb9d5d6c6771119d8af465bb2e83e'],page:'/gunghap'},
- pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
+ love27:{n:'2027 연애·결혼운 리포트',s:'연애·결혼운',img:'p-love',price:4900,url:'https://www.latpeed.com/products/Bi2UF',h:['2725c621e2dc61614be9e7e6ecc5333aff11eb6dbe49eea6d7aaec1cb51c1d50'],page:'/love'},
+ gh:{n:'궁합 상세 리포트',s:'궁합 상세',img:'p-gh',price:4900,url:'https://www.latpeed.com/products/A5j7S',h:['ef8015010043b6a748e5e7159a693c36a42eb9d5d6c6771119d8af465bb2e83e'],page:'/gunghap'},
+ pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
 };
 MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
 MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||MG.P.pkg.h.indexOf(v)>=0))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;return false;};
