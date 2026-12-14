@@ -138,3 +138,8 @@ footer a{text-decoration:none;margin:0 6px}
 .mrow .m{font-family:Jua;font-size:1.05rem;text-align:center}
 .mrow .tag{font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .tag.good{background:#ffe1ea;color:#d4567a}.tag.warn{background:#fff1d6;color:#b8741a}.tag.soso{background:#eef0f4;color:#7b8191}
+.bj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bj-pick{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 4px;cursor:pointer;font-family:Jua;font-size:.95rem;color:var(--ink)}
+.bj-pick img{width:70%;display:block;margin:0 auto 4px}
+.bj-pick.on{border-color:var(--pink);background:#fff5f8;box-shadow:0 0 0 3px #ffe1ea}
+.ztable td:first-child{white-space:nowrap}

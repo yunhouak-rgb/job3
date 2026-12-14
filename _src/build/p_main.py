@@ -28,7 +28,7 @@ def index():
 <a class="tile t-lav" href="/tarot">{IMG('mg-tarot')}<b>무료 타로</b><small>카드 한 장으로 오늘의 메시지</small></a>
 <a class="tile t-pink" href="/test/love-animal">{IMG('fox')}<b>연애 동물 테스트</b><small>연애할 때 나는 어떤 동물?</small></a>
 <a class="tile t-mint" href="/shop">{IMG('p-pkg')}<b>몽글 상점</b><small>리포트 3종 한 번에 보기</small></a>
-<a class="tile t-yel" href="/saju">{IMG('mg-bok')}<b>12지 띠 동물</b><small>내 일주 동물 찾기</small></a>
+<a class="tile t-yel" href="/bujeok">{IMG('mg-bok')}<b>부적 만들기 <span class="badge">NEW</span></b><small>행운 부적 배경화면</small></a>
 </div></section>
 <section class="card prose"><h2 class="mt0">몽글운세는 이렇게 봐요</h2>
 <p>사주는 태어난 날의 천간과 지지(일주)를 중심으로 풀어요. 일주는 60가지가 있어서 같은 띠라도 사람마다 결과가 달라져요. 몽글운세는 생년월일로 일주를 계산하고, 그 일주와 2027년(정미년)·이달·오늘의 기운이 어떤 관계인지 십신으로 읽어 쉬운 말로 풀어 드려요.</p>

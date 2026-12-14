@@ -70,9 +70,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
 /* ===== 판매 시스템 ===== */
 MG.P={
- ny27:{n:'2027 신년운세 12개월 리포트',s:'2027 신년운세',img:'p-ny27',price:4900,url:'https://www.latpeed.com/products/Ux_cu',h:['236694ae69a89b01a41960dd8402aa8f71b22fbe442836e7012d16775a888d86'],page:'/2027'},
+ ny27:{n:'2027 신년운세 12개월 리포트',s:'2027 신년운세',img:'p-ny27',price:4900,url:'https://www.latpeed.com/products/LmLXq',h:['236694ae69a89b01a41960dd8402aa8f71b22fbe442836e7012d16775a888d86','a03d37f6b920a15ac847a468d17584aad3535cb60c5ce03aaf1dc8b6e4acd0af'],page:'/2027'},
  love27:{n:'2027 연애·결혼운 리포트',s:'연애·결혼운',img:'p-love',price:4900,url:'https://www.latpeed.com/products/Bi2UF',h:['2725c621e2dc61614be9e7e6ecc5333aff11eb6dbe49eea6d7aaec1cb51c1d50'],page:'/love'},
  gh:{n:'궁합 상세 리포트',s:'궁합 상세',img:'p-gh',price:4900,url:'https://www.latpeed.com/products/A5j7S',h:['ef8015010043b6a748e5e7159a693c36a42eb9d5d6c6771119d8af465bb2e83e'],page:'/gunghap'},
+ bj:{n:'사주 맞춤 행운 부적 (고화질)',s:'맞춤 부적',img:'mg-bok',price:2900,url:'https://www.latpeed.com/products/OLiRk',h:['0f6195d04ac4866fcb91f36a266470cf0179ce457207558545b2b086c8f0e427'],page:'/bujeok'},
  pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
 };
 MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
@@ -111,3 +112,7 @@ MG.pair=function(L,a,b){return L.some(function(x){return(x[0]===a&&x[1]===b)||(x
 MG.brRel=function(a,b){if(a===b)return'same';if(MG.pair(MG.LIUHE,a,b))return'liuhe';if((a+6)%12===b)return'chung';if(MG.pair(MG.WONJIN,a,b))return'wonjin';if(MG.SANHE.some(function(g){return g.indexOf(a)>=0&&g.indexOf(b)>=0;}))return'sanhe';return'none';};
 MG.M27=[[1,7,1],[2,8,2],[3,9,3],[4,0,4],[5,1,5],[6,2,6],[7,3,7],[8,4,8],[9,5,9],[10,6,10],[11,7,11],[12,8,0]];
 MG.stars=function(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);};
+
+/* 2027 월별 축 점수 [직장,재물,연애,대인] (신년운세와 같은 기준) */
+MG.TGS={jeonggwan:[5,3,4,4],pyeongwan:[3,2,3,2],jeongjae:[3,5,3,3],pyeonjae:[4,5,4,4],siksin:[4,4,4,4],sanggwan:[3,3,4,2],jeongin:[3,3,3,5],pyeonin:[2,2,2,3],bigyeon:[3,2,3,4],geopjae:[2,1,2,2]};
+MG.goodMonths=function(st,ax){var r=MG.M27.map(function(m){var v=MG.TGS[MG.ten(st,m[1])];return[m[0],ax<0?v.reduce(function(a,b){return a+b;},0):v[ax]];});var th=ax<0?16:4;return r.filter(function(x){return x[1]>=th;}).sort(function(a,b){return b[1]-a[1];}).slice(0,3).map(function(x){return x[0];}).sort(function(a,b){return a-b;});};
