@@ -143,3 +143,11 @@ footer a{text-decoration:none;margin:0 6px}
 .bj-pick img{width:70%;display:block;margin:0 auto 4px}
 .bj-pick.on{border-color:var(--pink);background:#fff5f8;box-shadow:0 0 0 3px #ffe1ea}
 .ztable td:first-child{white-space:nowrap}
+.toast{position:fixed;left:12px;right:12px;top:70px;z-index:40;max-width:520px;margin:0 auto;background:#fff;border:2px solid #ffd1df;border-radius:18px;padding:12px 14px;font-size:.9rem;box-shadow:0 10px 30px rgba(200,120,160,.25)}
+.toast a{color:#d4567a;font-weight:800;text-decoration:none}
+.btn.share{background:linear-gradient(135deg,#ffb36b,#ff7fa0)}
+.pyr{font-family:Jua;text-align:center;line-height:1.5;letter-spacing:.3em;color:#8a7b91;font-size:.95rem;margin:10px 0}
+.pyr b{color:#d4567a}
+.gtable{width:100%;border-collapse:collapse;font-size:.72rem;text-align:center}
+.gtable th,.gtable td{border:1px solid var(--line);padding:4px 2px}
+.gtable td.g{background:#ffe1ea}.gtable td.b{background:#eef0f4;color:#7b8191}.gtable td.c{background:#fff1d6}

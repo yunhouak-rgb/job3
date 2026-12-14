@@ -116,3 +116,27 @@ MG.stars=function(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice
 /* 2027 월별 축 점수 [직장,재물,연애,대인] (신년운세와 같은 기준) */
 MG.TGS={jeonggwan:[5,3,4,4],pyeongwan:[3,2,3,2],jeongjae:[3,5,3,3],pyeonjae:[4,5,4,4],siksin:[4,4,4,4],sanggwan:[3,3,4,2],jeongin:[3,3,3,5],pyeonin:[2,2,2,3],bigyeon:[3,2,3,4],geopjae:[2,1,2,2]};
 MG.goodMonths=function(st,ax){var r=MG.M27.map(function(m){var v=MG.TGS[MG.ten(st,m[1])];return[m[0],ax<0?v.reduce(function(a,b){return a+b;},0):v[ax]];});var th=ax<0?16:4;return r.filter(function(x){return x[1]>=th;}).sort(function(a,b){return b[1]-a[1];}).slice(0,3).map(function(x){return x[0];}).sort(function(a,b){return a-b;});};
+/* ===== 레퍼럴: 결과 카드 이미지(스토리용 1080×1920) + 초대 선물 ===== */
+MG.card=async function(o){/* o={img, kicker, title, sub, lines:[], path} */
+ var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+ try{await document.fonts.load('80px Jua');}catch(e){}
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff0f5');g.addColorStop(.55,'#f1ecff');g.addColorStop(1,'#e6faf3');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.6)';for(var i=0;i<30;i++){c.beginPath();c.arc((i*397)%W,(i*613)%H,6+(i*7)%16,0,7);c.fill();}
+ c.fillStyle='#fff';c.shadowColor='rgba(200,140,180,.25)';c.shadowBlur=40;var x=80,y=260,w=W-160,h=1300,r=60;
+ c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill();c.shadowColor='transparent';
+ c.textAlign='center';c.fillStyle='#d4567a';c.font='44px Jua';c.fillText(o.kicker||'몽글운세',W/2,200);
+ if(o.img){try{var im=await new Promise(function(r,j){var a=new Image();a.onload=function(){r(a);};a.onerror=j;a.src=o.img;});c.drawImage(im,W/2-230,300,460,460);}catch(e){}}
+ c.fillStyle='#4a3b52';c.font='92px Jua';c.fillText(o.title,W/2,880);
+ c.fillStyle='#8a7b91';c.font='48px Jua';if(o.sub)c.fillText(o.sub,W/2,960);
+ c.fillStyle='#4a3b52';c.font='44px Jua';(o.lines||[]).slice(0,5).forEach(function(t,i){c.fillText(t,W/2,1080+i*78);});
+ c.fillStyle='#ff6f91';c.font='52px Jua';c.fillText('너도 해 봐! 👉',W/2,1690);
+ c.fillStyle='#4a3b52';c.font='46px Jua';c.fillText('mongle-fortune.pages.dev'+(o.path||''),W/2,1770);
+ return cv;};
+MG.shareCard=async function(o,text,url){MG.ev('mg_card',{k:o.path||''});var cv=await MG.card(o);
+ cv.toBlob(function(b){var f=new File([b],'mongle-result.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:o.title,text:text+' '+url}).catch(function(){});}
+  else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();alert('결과 카드를 저장했어요. 인스타 스토리·카톡에 올려 보세요!');}},'image/png');};
+MG.inviteToast=function(){var q=new URLSearchParams(location.search);if(!(q.get('i')||q.get('gift')||q.get('from')||q.get('r')))return;
+ if(MG.load('mg-invited'))return;MG.save('mg-invited','1');MG.save('nf27-shared','1');MG.ev('mg_invited_arrive',{p:location.pathname});
+ var t=document.createElement('div');t.className='toast fade';t.innerHTML='🎁 <b>친구 초대 선물</b> — 2027 신년운세 <b>4월 풀이</b>가 무료로 열렸어요! <a href="/2027">보러 가기 →</a>';document.body.appendChild(t);setTimeout(function(){t.remove();},9000);};
+document.addEventListener('DOMContentLoaded',function(){try{MG.inviteToast();}catch(e){}});
