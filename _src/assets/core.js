@@ -67,3 +67,47 @@ document.addEventListener('DOMContentLoaded',function(){
  var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
  document.querySelectorAll('nav.menu a,.tabbar a').forEach(function(a){var h=a.getAttribute('href').replace(/\/$/,'')||'/';if(h===p||(h!=='/'&&p.indexOf(h)===0))a.classList.add('on');});
 });
+
+/* ===== 판매 시스템 ===== */
+MG.P={
+ ny27:{n:'2027 신년운세 12개월 리포트',s:'2027 신년운세',img:'p-ny27',price:4900,url:'https://www.latpeed.com/products/Ux_cu',h:['236694ae69a89b01a41960dd8402aa8f71b22fbe442836e7012d16775a888d86'],page:'/2027'},
+ love27:{n:'2027 연애·결혼운 리포트',s:'연애·결혼운',img:'p-love',price:4900,url:'',h:['2725c621e2dc61614be9e7e6ecc5333aff11eb6dbe49eea6d7aaec1cb51c1d50'],page:'/love'},
+ gh:{n:'궁합 상세 리포트',s:'궁합 상세',img:'p-gh',price:4900,url:'',h:['ef8015010043b6a748e5e7159a693c36a42eb9d5d6c6771119d8af465bb2e83e'],page:'/gunghap'},
+ pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
+};
+MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
+MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||MG.P.pkg.h.indexOf(v)>=0))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;return false;};
+MG.applyCode=async function(raw){var c=(raw||'').trim().toUpperCase();if(!c)return[];var h=await MG.hash(c),got=[];
+ if(MG.P.pkg.h.indexOf(h)>=0){['ny27','love27','gh','pkg'].forEach(function(k){MG.save('mg-u-'+k,h);});got=['pkg'];}
+ else Object.keys(MG.P).forEach(function(k){if(MG.P[k].h.indexOf(h)>=0){MG.save('mg-u-'+k,h);got.push(k);if(k==='ny27')MG.save('nf27-unlock',h);}});
+ if(got.length)MG.ev('mg_unlock',{p:got.join(',')});return got;};
+MG.codeFromUrl=async function(){var q=new URLSearchParams(location.search).get('code');if(q){var g=await MG.applyCode(q);if(g.length){history.replaceState(null,'',location.pathname);return true;}}return false;};
+MG.img=function(n,cls,alt){return '<img src="/img/'+n+'.webp" alt="'+(alt||'')+'" class="'+(cls||'')+'" loading="lazy" decoding="async">';};
+// 결제 박스: k=상품키, o={title, items:[...], note, seasonal}
+MG.payBox=function(k,o){var p=MG.P[k],others=['ny27','love27','gh'].filter(function(x){return x!==k;}),reserved=MG.load('mg-res-'+k);
+ var btn=p.url?'<a class="btn gold w" href="'+p.url+'" target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\''+k+'\'})">'+(o.cta||'전체 열기')+' →</a><div class="trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 즉시 전용 링크 전달</span><span>1회 결제 '+MG.won(p.price)+'</span></div>'
+  :(reserved?'<div class="btn ghost w" aria-disabled="true">출시 알림 신청 완료 💌</div>':'<button class="btn gold w" onclick="MG.reserve(\''+k+'\')">'+(o.cta||'전체 열기')+' — 사전 예약</button><div class="trust"><span>곧 출시 · 출시가 '+MG.won(p.price)+'</span><span>지금은 결제 없이 예약만 받아요</span></div>');
+ var pk=MG.P.pkg,sum=MG.P.ny27.price+MG.P.love27.price+MG.P.gh.price;
+ return '<div class="pay" id="pay"><div class="pay-top">'+MG.img(p.img,'pay-img',p.n)+'<div><small class="pay-kicker">'+(o.kicker||'몽글 리포트')+'</small><h3>'+o.title+'</h3></div></div>'
+  +'<ul class="pay-list">'+o.items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'
+  +(o.seasonal?'<p class="pay-season">⏰ '+o.seasonal+'</p>':'')
+  +btn+'<div id="res-'+k+'"></div>'
+  +'<a class="bundle" href="/shop" onclick="MG.ev(\'mg_bundle_click\',{from:\''+k+'\'})">'+MG.img('p-pkg','',' ')+'<span><b>3종 한 번에 '+MG.won(pk.price)+'</b><small>신년운세+연애·결혼운+궁합 상세 · 따로 사면 '+MG.won(sum)+'</small></span><i>›</i></a>'
+  +'<details class="codebox"><summary>이미 구매했어요 (이용 코드 입력)</summary><div class="row"><input class="in" id="code-'+k+'" placeholder="이용 코드" style="flex:1"><button class="btn" onclick="MG.codeBtn(\''+k+'\')">열기</button></div><div class="note" id="cmsg-'+k+'"></div></details>'
+  +'<p class="note">재미로 보는 콘텐츠예요. 디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있어요.</p></div>';};
+MG.codeBtn=async function(k){var g=await MG.applyCode(MG.$('code-'+k).value);if(g.length){location.reload();}else MG.$('cmsg-'+k).textContent='코드를 다시 확인해 주세요.';};
+MG.reserve=function(k){var p=MG.P[k];MG.ev('mg_reserve_open',{p:k});MG.$('res-'+k).innerHTML='<div class="fade" style="margin-top:10px;text-align:left"><p class="note" style="font-size:.88rem">'+p.n+'는 곧 출시돼요. 출시 가격은 <b>'+MG.won(p.price)+'</b>으로 준비 중이에요. 지금은 결제 없이 예약 의사만 받아요.</p><div class="row"><button class="btn" style="flex:1" onclick="MG.resY(\''+k+'\')">이 가격이면 볼래요</button><button class="btn ghost" style="flex:1" onclick="MG.resN(\''+k+'\')">지금은 괜찮아요</button></div></div>';};
+MG.resY=function(k){MG.save('mg-res-'+k,'1');MG.ev('mg_reserve_yes',{p:k});MG.$('res-'+k).innerHTML='<p class="center note"><b>예약 고마워요!</b> 요금은 나가지 않았어요. 출시되면 이 화면에서 바로 열 수 있어요 💌</p>';};
+MG.resN=function(k){MG.ev('mg_reserve_no',{p:k});MG.$('res-'+k).innerHTML='<p class="note">이유를 하나만 골라 주세요.</p><div class="row">'+['가격이 부담돼요','내용이 더 궁금해요','운세를 안 믿어요'].map(function(t,i){return '<button class="btn ghost" style="font-size:.9rem;padding:10px 14px" onclick="MG.ev(\'mg_reserve_reason\',{p:\''+k+'\',r:'+i+'});this.parentNode.innerHTML=\'<p class=note>의견 고마워요!</p>\'">'+t+'</button>';}).join('')+'</div>';};
+// 구매 후 교차 판매
+MG.crossSell=function(k){var rest=['ny27','love27','gh'].filter(function(x){return x!==k&&!MG.unlocked(x);});if(!rest.length)return '';
+ return '<div class="card"><h3>💝 같이 보면 좋은 리포트</h3><div class="grid">'+rest.map(function(x){var p=MG.P[x];return '<a class="tile t-lav" href="'+p.page+'" onclick="MG.ev(\'mg_cross\',{from:\''+k+'\',to:\''+x+'\'})">'+MG.img(p.img,'tile-img')+'<b>'+p.s+'</b><small>'+MG.won(p.price)+'</small></a>';}).join('')+'</div></div>';};
+MG.sticky=function(label){var s=MG.$('sticky');if(!s){s=document.createElement('div');s.id='sticky';document.body.appendChild(s);}s.innerHTML='<a class="btn gold" href="#pay" onclick="MG.ev(\'mg_sticky\')">'+label+'</a>';s.style.display='block';};
+MG.unsticky=function(){var s=MG.$('sticky');if(s)s.style.display='none';};
+/* 연애·관계 공통 규칙 */
+MG.PEACH=function(b){return [9,6,3,0][[[8,0,4],[5,9,1],[2,6,10],[11,3,7]].findIndex(function(g){return g.indexOf(b)>=0;})];};
+MG.LIUHE=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];MG.WONJIN=[[0,7],[1,6],[2,9],[3,8],[4,11],[5,10]];MG.SANHE=[[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
+MG.pair=function(L,a,b){return L.some(function(x){return(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a);});};
+MG.brRel=function(a,b){if(a===b)return'same';if(MG.pair(MG.LIUHE,a,b))return'liuhe';if((a+6)%12===b)return'chung';if(MG.pair(MG.WONJIN,a,b))return'wonjin';if(MG.SANHE.some(function(g){return g.indexOf(a)>=0&&g.indexOf(b)>=0;}))return'sanhe';return'none';};
+MG.M27=[[1,7,1],[2,8,2],[3,9,3],[4,0,4],[5,1,5],[6,2,6],[7,3,7],[8,4,8],[9,5,9],[10,6,10],[11,7,11],[12,8,0]];
+MG.stars=function(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);};

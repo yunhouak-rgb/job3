@@ -6,7 +6,8 @@ TODAY = '2026-12-15'
 
 MASCOT = '''<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="mgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe9f1"/></linearGradient></defs><path d="M28 78c-14 0-22-9-22-20 0-10 8-18 18-19 2-15 14-26 30-26 12 0 22 6 27 16 3-1 6-2 9-2 13 0 24 11 24 25s-11 26-25 26z" fill="url(#mgg)" stroke="#f3b7c9" stroke-width="3"/><circle cx="46" cy="54" r="5" fill="#4a3b52"/><circle cx="74" cy="54" r="5" fill="#4a3b52"/><circle cx="47.5" cy="52.3" r="1.6" fill="#fff"/><circle cx="75.5" cy="52.3" r="1.6" fill="#fff"/><path d="M54 62q6 6 12 0" stroke="#4a3b52" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="64" rx="6" ry="3.5" fill="#ffb3c7" opacity=".8"/><ellipse cx="84" cy="64" rx="6" ry="3.5" fill="#ffb3c7" opacity=".8"/><path d="M96 20l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#ffd66b"/></svg>'''
 
-NAV = [('/', '홈', '🏠'), ('/2027', '신년운세', '🧧'), ('/saju', '사주', '🌙'), ('/gunghap', '궁합', '💞'), ('/today', '오늘운세', '☀️'), ('/tarot', '타로', '🔮'), ('/test/love-animal', '테스트', '🐾')]
+NAV = [('/', '홈', '🏠'), ('/2027', '신년운세', '🧧'), ('/love', '연애운', '💘'), ('/gunghap', '궁합', '💞'), ('/saju', '사주', '🌙'), ('/today', '오늘운세', '☀️'), ('/tarot', '타로', '🔮'), ('/test/love-animal', '테스트', '🐾'), ('/shop', '상점', '🎁')]
+TAB = ['/', '/2027', '/love', '/gunghap', '/saju', '/shop']
 
 
 def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_title=None, app=True, kw=''):
@@ -28,7 +29,7 @@ def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_titl
         ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + '/', "inLanguage": "ko"})
     ldh = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)
     nav = ''.join(f'<a href="{h}">{n}</a>' for h, n, _ in NAV)
-    tab = ''.join(f'<a href="{h}"><span>{e}</span>{n}</a>' for h, n, e in NAV if h != '/test/love-animal')
+    tab = ''.join(f'<a href="{h}"><span>{e}</span>{n}</a>' for h, n, e in NAV if h in TAB)
     crumb = ''
     if crumbs:
         crumb = '<div class="crumb"><a href="/">홈</a>' + ''.join(f' › <a href="{p}">{n}</a>' for n, p in crumbs) + '</div>'
@@ -44,11 +45,11 @@ def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_titl
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{og_title or title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff8f1">
 <!-- NAVER_VERIFY -->
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/style.css">
 {ldh}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
