@@ -31,12 +31,12 @@ NM.score=function(o){/* o:{s,a,b strokes, sur,n1,n2 syllables, weak:[el]} */
  var bp=5;if(o.weak.indexOf(e1)>=0||o.weak.indexOf(e2)>=0)bp=25;else if(o.weak.some(function(w){return(e1+1)%5===w||(e2+1)%5===w;}))bp=12;parts.bal=bp;
  return{total:Math.round(sp+fp+bp),parts:parts,g:g,e:[e0,e1,e2]};};
 NM.weak=function(c){var mn=Math.min.apply(null,c);return c.map(function(v,i){return v===mn?i:-1;}).filter(function(i){return i>=0;});};
-NM.F1='가건경규나다도동라민서선성세소수승시아연예우유윤은이재정주준지진채태하한해현호희로온';
-NM.F2='결경나담도람린민빈서솔수아연영온우원윤율은인재준진찬하현호후훈희혁이주유겸';
+NM.F1='가건경규기나다도동라려명미민보서선성세소수승시아여연예우유윤은이재정제주준지진채초태하한해현호희로온';
+NM.F2='결겸경규나담도람랑린민별빈서솔수아안연영온우원윤율은인재정준지진찬채하한해현호후훈희혁이주유';
 // 한 음절에서 뜻 있는 BMP 한자 상위 n개
 NM.POSW=new RegExp("^(밝|빛|아름|맑|착할|어질|지혜|슬기|상서|복$|기쁠|편안|구슬|옥|꽃|향기|높을|넓을|뛰어날|은혜|사랑|고울|빼어날|영화|화목|바를|곧을|굳셀|의로울|윤택|비단|보배|하늘|봄|노래|클|훌륭|순할|온화|따뜻|즐거울|넉넉|이룰|펼|진실|참|성할|도울|날개|별|해|물맑|빛날|어여쁠|총명|재주|학문|글|준걸|영특|평화|평안|기를|베풀)");
 NM.POS={test:function(m){return m.split(/\s+/).some(function(w){return NM.POSW.test(w);});}};
-NM.NEGW=/^(죽을|병|병들|앓을|쥐|도둑|원망할|근심|슬플|미칠|썩을|벌레|똥|주검|상할|해칠|망할|거짓|어지러울|울|탐할|음란할|미워할|나쁠|가난할|흉할|괴로울|다툴|싸울|천할|더러울|게으를|어리석을|무덤|귀신|피|독|범할|간사할|사나울|두려울|부끄러울|헐|깨질|망령될|잃을|굽을|막힐|어두울|부스럼|종기|여윌|버릴|성낼|걱정|고달플|외로울|홀아비|과부|형벌|감옥|종|첩|술|오랑캐|꾸짖을|헤어질|벨|칼|가시|쓸개|돼지|개|뱀|여우|원숭이|파리|모기|소|고기|아플|늙을|게|두꺼비|올빼미|까마귀|구더기|지렁이|노할|미혹할|흐릴|병이름|약이름|풀이름|벌레이름|물고기이름|새이름)$/;
+NM.NEGW=/^(죽을|병|병들|앓을|쥐|도둑|원망할|근심|슬플|미칠|썩을|벌레|똥|주검|상할|해칠|망할|거짓|어지러울|울|탐할|음란할|미워할|나쁠|가난할|흉할|괴로울|다툴|싸울|천할|더러울|게으를|어리석을|무덤|귀신|피|독|범할|간사할|사나울|두려울|부끄러울|헐|깨질|망령될|잃을|굽을|막힐|어두울|부스럼|종기|여윌|버릴|성낼|걱정|고달플|외로울|홀아비|과부|형벌|감옥|종|첩|술|오랑캐|꾸짖을|헤어질|진흙|벨|칼|가시|쓸개|돼지|개|뱀|여우|원숭이|파리|모기|소|고기|아플|늙을|게|두꺼비|올빼미|까마귀|구더기|지렁이|노할|미혹할|흐릴|병이름|약이름|풀이름|벌레이름|물고기이름|새이름)$/;
 NM.NEG={test:function(m){return m.split(/\s+/).some(function(w){return NM.NEGW.test(w);});}};
 NM.good=function(x){return x[2]&&x[1]>0&&x[0].codePointAt(0)<=0xFFFF&&!NM.NEG.test(x[2]);};
 NM.top=function(syl,n){var L=(NM.H[syl]||[]).filter(function(x){return NM.good(x)&&x[3]>=1;});var r=function(x){return(x[3]===2?0:2)+(NM.POS.test(x[2])?0:1);};L.sort(function(a,b){return r(a)-r(b);});return L.slice(0,n||6);};
@@ -44,7 +44,8 @@ NM.recommend=function(sur,sHan,weak,limit){var s=sHan[1],out=[];
  for(var i=0;i<NM.F1.length;i++)for(var j=0;j<NM.F2.length;j++){var a=NM.F1[i],b=NM.F2[j];if(a===b||a===sur||b===sur)continue;
   var e0=NM.sound(sur),e1=NM.sound(a),e2=NM.sound(b);if(NM.rel(e0,e1)[1]==='bad'||NM.rel(e1,e2)[1]==='bad')continue;
   if(!(weak.indexOf(e1)>=0||weak.indexOf(e2)>=0))continue;
-  var pf=function(x){return NM.POS.test(x[2]);},A=NM.top(a,12).filter(pf),B=NM.top(b,12).filter(pf),best=null;
-  for(var p=0;p<A.length&&!best;p++)for(var q=0;q<B.length;q++){var g=NM.gyeok(s,A[p][1],B[q][1]);if(['won','hyeong','i','jeong'].every(function(k){return NM.suri(g[k])==='g';})){best=[A[p],B[q]];break;}}
-  if(best){var sc=NM.score({s:s,a:best[0][1],b:best[1][1],sur:sur,n1:a,n2:b,weak:weak});out.push({ko:a+b,h:best,sc:sc});}}
- out.sort(function(x,y){return y.sc.total-x.sc.total||(NM.F1.indexOf(x.ko[0])+NM.F2.indexOf(x.ko[1]))-(NM.F1.indexOf(y.ko[0])+NM.F2.indexOf(y.ko[1]));});var c1={},c2={},res=[];out.forEach(function(x){if((c1[x.ko[0]]||0)>=2||(c2[x.ko[1]]||0)>=2)return;c1[x.ko[0]]=(c1[x.ko[0]]||0)+1;c2[x.ko[1]]=(c2[x.ko[1]]||0)+1;res.push(x);});return res.slice(0,limit||30);};
+  var A=NM.top(a,12),B=NM.top(b,12),best=null,bq=-1;
+  for(var p=0;p<A.length;p++)for(var q=0;q<B.length;q++){var g=NM.gyeok(s,A[p][1],B[q][1]);if(['won','hyeong','i','jeong'].every(function(k){return NM.suri(g[k])==='g';})){var qq=(NM.POS.test(A[p][2])?2:0)+(NM.POS.test(B[q][2])?2:0)+(A[p][3]===2?1:0)+(B[q][3]===2?1:0);if(qq>bq){bq=qq;best=[A[p],B[q]];}}}
+  if(best&&bq<2)best=null;
+  if(best){var sc=NM.score({s:s,a:best[0][1],b:best[1][1],sur:sur,n1:a,n2:b,weak:weak});out.push({ko:a+b,h:best,sc:sc,q:bq});}}
+ out.sort(function(x,y){return y.sc.total-x.sc.total||y.q-x.q||(NM.F1.indexOf(x.ko[0])+NM.F2.indexOf(x.ko[1]))-(NM.F1.indexOf(y.ko[0])+NM.F2.indexOf(y.ko[1]));});var c1={},c2={},res=[];out.forEach(function(x){if((c1[x.ko[0]]||0)>=3||(c2[x.ko[1]]||0)>=3)return;c1[x.ko[0]]=(c1[x.ko[0]]||0)+1;c2[x.ko[1]]=(c2[x.ko[1]]||0)+1;res.push(x);});return res.slice(0,limit||30);};
