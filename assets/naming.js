@@ -48,18 +48,19 @@ NM.POP={m:'도윤 이준 하준 시우 도현 이안 태오 서준 선우 은우
 NM.SYL=function(g){var p=g==='a'?NM.POP.m.concat(NM.POP.f):NM.POP[g],f1={},f2={};p.forEach(function(n){f1[n[0]]=1;f2[n[1]]=1;});
  var ex1=g==='m'?'건경민승재정태현규':g==='f'?'다소예채하은수':'',ex2=g==='m'?'준현우호윤진원빈결겸율후훈혁재':g==='f'?'아윤린서유은연하희원주빈솔담온':'준윤우린서원빈결';
  ex1.split('').forEach(function(c){f1[c]=1;});ex2.split('').forEach(function(c){f2[c]=1;});return[Object.keys(f1),Object.keys(f2),p];};
-NM.pick=function(s,a,b){var A=NM.top(a,12),B=NM.top(b,12),best=null,bq=-1;
- for(var p=0;p<A.length;p++)for(var q=0;q<B.length;q++){var g=NM.gyeok(s,A[p][1],B[q][1]);if(['won','hyeong','i','jeong'].every(function(k){return NM.suri(g[k])==='g';})){var qq=(NM.POS.test(A[p][2])?2:0)+(NM.POS.test(B[q][2])?2:0)+(A[p][3]===2?1:0)+(B[q][3]===2?1:0)+(NM.PREF.indexOf(A[p][0])>=0?3:0)+(NM.PREF.indexOf(B[q][0])>=0?3:0);if(qq>bq){bq=qq;best=[A[p],B[q]];}}}
- return(best&&bq>=2)?{h:best,q:bq}:null;};
+NM.pick=function(s,a,b){var A=NM.top(a,12),B=NM.top(b,12),best=null,bq=-1,all=[];
+ for(var p=0;p<A.length;p++)for(var q=0;q<B.length;q++){var g=NM.gyeok(s,A[p][1],B[q][1]);if(['won','hyeong','i','jeong'].every(function(k){return NM.suri(g[k])==='g';})){var qq=(NM.POS.test(A[p][2])?2:0)+(NM.POS.test(B[q][2])?2:0)+(A[p][3]===2?1:0)+(B[q][3]===2?1:0)+(NM.PREF.indexOf(A[p][0])>=0?3:0)+(NM.PREF.indexOf(B[q][0])>=0?3:0);all.push([qq,A[p],B[q]]);if(qq>bq){bq=qq;best=[A[p],B[q]];}}}
+ if(!best||bq<2)return null;all.sort(function(x,y){return y[0]-x[0];});var alt=[];all.forEach(function(z){if(alt.length<3&&z[0]>=2&&!(z[1][0]===best[0][0]&&z[2][0]===best[1][0]))alt.push([z[1],z[2]]);});
+ return{h:best,q:bq,alt:alt};};
 NM.recommend=function(sur,sHan,weak,limit,gender){var s=sHan[1],G=NM.SYL(gender||'a'),seen={},pop=[],gen=[];
  var e0=NM.sound(sur),ok=function(a,b){var e1=NM.sound(a),e2=NM.sound(b);return NM.rel(e0,e1)[1]!=='bad'&&NM.rel(e1,e2)[1]!=='bad';};
  G[2].forEach(function(n){if(seen[n]||n[0]===sur||n[1]===sur||!ok(n[0],n[1]))return;seen[n]=1;var r=NM.pick(s,n[0],n[1]);if(!r)return;
-  pop.push({ko:n,h:r.h,q:r.q,pop:1,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:n[0],n2:n[1],weak:weak})});});
+  pop.push({ko:n,h:r.h,q:r.q,alt:r.alt,pop:1,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:n[0],n2:n[1],weak:weak})});});
  G[0].forEach(function(a){G[1].forEach(function(b){var n=a+b;if(seen[n]||a===b||a===sur||b===sur||!ok(a,b))return;var e1=NM.sound(a),e2=NM.sound(b);if(!(weak.indexOf(e1)>=0||weak.indexOf(e2)>=0))return;seen[n]=1;
-  var r=NM.pick(s,a,b);if(!r)return;gen.push({ko:n,h:r.h,q:r.q,pop:0,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:a,n2:b,weak:weak})});});});
+  var r=NM.pick(s,a,b);if(!r)return;gen.push({ko:n,h:r.h,q:r.q,alt:r.alt,pop:0,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:a,n2:b,weak:weak})});});});
 
  if(pop.length+gen.length<12){G[0].forEach(function(a){G[1].forEach(function(b){var n=a+b;if(seen[n]||a===b||a===sur||b===sur||!ok(a,b))return;seen[n]=1;
-  var r=NM.pick(s,a,b);if(!r)return;gen.push({ko:n,h:r.h,q:r.q,pop:0,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:a,n2:b,weak:weak})});});});}
+  var r=NM.pick(s,a,b);if(!r)return;gen.push({ko:n,h:r.h,q:r.q,alt:r.alt,pop:0,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:a,n2:b,weak:weak})});});});}
  var srt=function(x,y){return y.sc.total-x.sc.total||y.q-x.q;};pop.sort(srt);gen.sort(srt);
  var c1={},c2={},res=pop.slice();gen.forEach(function(x){if((c1[x.ko[0]]||0)>=3||(c2[x.ko[1]]||0)>=3)return;c1[x.ko[0]]=(c1[x.ko[0]]||0)+1;c2[x.ko[1]]=(c2[x.ko[1]]||0)+1;res.push(x);});
  return res.slice(0,limit||30);};
