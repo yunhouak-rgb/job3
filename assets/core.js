@@ -74,7 +74,7 @@ MG.P={
  love27:{n:'2027 연애·결혼운 리포트',s:'연애·결혼운',img:'p-love',price:4900,url:'https://www.latpeed.com/products/Bi2UF',h:['2725c621e2dc61614be9e7e6ecc5333aff11eb6dbe49eea6d7aaec1cb51c1d50'],page:'/love'},
  gh:{n:'궁합 상세 리포트',s:'궁합 상세',img:'p-gh',price:4900,url:'https://www.latpeed.com/products/A5j7S',h:['ef8015010043b6a748e5e7159a693c36a42eb9d5d6c6771119d8af465bb2e83e'],page:'/gunghap'},
  bj:{n:'사주 맞춤 행운 부적 (고화질)',s:'맞춤 부적',img:'mg-bok',price:2900,url:'https://www.latpeed.com/products/OLiRk',h:['0f6195d04ac4866fcb91f36a266470cf0179ce457207558545b2b086c8f0e427'],page:'/bujeok'},
- nm:{n:'사주 맞춤 아기 이름 후보 리포트',s:'아기 이름 후보',img:'mg-love',price:9900,url:'',h:['fac217301d18893a253cbd40cbec0b43f5ae828d30604848e9aa4fc45a078510'],page:'/naming'},
+ nm:{n:'사주 맞춤 아기 이름 후보 리포트',s:'아기 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/BhH_V',h:['fac217301d18893a253cbd40cbec0b43f5ae828d30604848e9aa4fc45a078510'],page:'/naming'},
  pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
 };
 MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
