@@ -157,3 +157,5 @@ footer a{text-decoration:none;margin:0 6px}
 .grid.g4{grid-template-columns:repeat(4,1fr);gap:8px}
 .grid.g4 .tile{padding:8px 2px}.grid.g4 .tile-img{width:56px;height:56px}.grid.g4 b{font-size:.8rem}
 .tag{background:#f3eefc;color:#6b5a8a;display:inline-block;margin:2px 0}
+.answer{background:#fffaf0;border:2px solid #ffe3b0}
+.col-list{padding-left:18px;margin:0}.col-list li{margin:10px 0}
