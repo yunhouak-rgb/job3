@@ -36,16 +36,30 @@ NM.F2='결겸경규나담도람랑린민별빈서솔수아안연영온우원윤�
 // 한 음절에서 뜻 있는 BMP 한자 상위 n개
 NM.POSW=new RegExp("^(밝|빛|아름|맑|착할|어질|지혜|슬기|상서|복$|기쁠|편안|구슬|옥|꽃|향기|높을|넓을|뛰어날|은혜|사랑|고울|빼어날|영화|화목|바를|곧을|굳셀|의로울|윤택|비단|보배|하늘|봄|노래|클|훌륭|순할|온화|따뜻|즐거울|넉넉|이룰|펼|진실|참|성할|도울|날개|별|해|물맑|빛날|어여쁠|총명|재주|학문|글|준걸|영특|평화|평안|기를|베풀)");
 NM.POS={test:function(m){return m.split(/\s+/).some(function(w){return NM.POSW.test(w);});}};
-NM.NEGW=/^(죽을|병|병들|앓을|쥐|도둑|원망할|근심|슬플|미칠|썩을|벌레|똥|주검|상할|해칠|망할|거짓|어지러울|울|탐할|음란할|미워할|나쁠|가난할|흉할|괴로울|다툴|싸울|천할|더러울|게으를|어리석을|무덤|귀신|피|독|범할|간사할|사나울|두려울|부끄러울|헐|깨질|망령될|잃을|굽을|막힐|어두울|부스럼|종기|여윌|버릴|성낼|걱정|고달플|외로울|홀아비|과부|형벌|감옥|종|첩|술|오랑캐|꾸짖을|헤어질|진흙|벨|칼|가시|쓸개|돼지|개|뱀|여우|원숭이|파리|모기|소|고기|아플|늙을|게|두꺼비|올빼미|까마귀|구더기|지렁이|노할|미혹할|흐릴|병이름|약이름|풀이름|벌레이름|물고기이름|새이름)$/;
+NM.NEGW=/^(죽을|병|병들|앓을|쥐|도둑|원망할|근심|슬플|미칠|썩을|벌레|똥|주검|상할|해칠|망할|거짓|어지러울|울|탐할|음란할|미워할|나쁠|가난할|흉할|괴로울|다툴|싸울|천할|더러울|게으를|어리석을|무덤|귀신|피|독|범할|간사할|사나울|두려울|부끄러울|헐|깨질|망령될|잃을|굽을|막힐|어두울|부스럼|종기|여윌|버릴|성낼|걱정|고달플|외로울|홀아비|과부|형벌|감옥|종|첩|술|오랑캐|꾸짖을|헤어질|진흙|술통|더위|추울|벨|칼|가시|쓸개|돼지|개|뱀|여우|원숭이|파리|모기|소|고기|아플|늙을|게|두꺼비|올빼미|까마귀|구더기|지렁이|노할|미혹할|흐릴|병이름|약이름|풀이름|벌레이름|물고기이름|새이름)$/;
 NM.NEG={test:function(m){return m.split(/\s+/).some(function(w){return NM.NEGW.test(w);});}};
 NM.good=function(x){return x[2]&&x[1]>0&&x[0].codePointAt(0)<=0xFFFF&&!NM.NEG.test(x[2]);};
-NM.top=function(syl,n){var L=(NM.H[syl]||[]).filter(function(x){return NM.good(x)&&x[3]>=1;});var r=function(x){return(x[3]===2?0:2)+(NM.POS.test(x[2])?0:1);};L.sort(function(a,b){return r(a)-r(b);});return L.slice(0,n||6);};
-NM.recommend=function(sur,sHan,weak,limit){var s=sHan[1],out=[];
- for(var i=0;i<NM.F1.length;i++)for(var j=0;j<NM.F2.length;j++){var a=NM.F1[i],b=NM.F2[j];if(a===b||a===sur||b===sur)continue;
-  var e0=NM.sound(sur),e1=NM.sound(a),e2=NM.sound(b);if(NM.rel(e0,e1)[1]==='bad'||NM.rel(e1,e2)[1]==='bad')continue;
-  if(!(weak.indexOf(e1)>=0||weak.indexOf(e2)>=0))continue;
-  var A=NM.top(a,12),B=NM.top(b,12),best=null,bq=-1;
-  for(var p=0;p<A.length;p++)for(var q=0;q<B.length;q++){var g=NM.gyeok(s,A[p][1],B[q][1]);if(['won','hyeong','i','jeong'].every(function(k){return NM.suri(g[k])==='g';})){var qq=(NM.POS.test(A[p][2])?2:0)+(NM.POS.test(B[q][2])?2:0)+(A[p][3]===2?1:0)+(B[q][3]===2?1:0);if(qq>bq){bq=qq;best=[A[p],B[q]];}}}
-  if(best&&bq<2)best=null;
-  if(best){var sc=NM.score({s:s,a:best[0][1],b:best[1][1],sur:sur,n1:a,n2:b,weak:weak});out.push({ko:a+b,h:best,sc:sc,q:bq});}}
- out.sort(function(x,y){return y.sc.total-x.sc.total||y.q-x.q||(NM.F1.indexOf(x.ko[0])+NM.F2.indexOf(x.ko[1]))-(NM.F1.indexOf(y.ko[0])+NM.F2.indexOf(y.ko[1]));});var c1={},c2={},res=[];out.forEach(function(x){if((c1[x.ko[0]]||0)>=3||(c2[x.ko[1]]||0)>=3)return;c1[x.ko[0]]=(c1[x.ko[0]]||0)+1;c2[x.ko[1]]=(c2[x.ko[1]]||0)+1;res.push(x);});return res.slice(0,limit||30);};
+// 이름에 흔히 쓰는 한자(우선 후보)
+NM.PREF='潤允胤瑞舒書序雅娥俊準峻浚宇佑祐雨賢炫鉉玄夏河賀廈潾璘麟智知志地道度渡是時始施利伊怡梨安晏周柱珠株浩昊鎬晧恩銀垠殷辰眞珍振娟姸淵延娜羅裕柔由侑秀洙守修壽彩采埰泰太五悟旿路魯雲運善宣瑄禮藝叡睿元媛苑沅玟旼敏珉潔結律栗溫穩彬斌率潭談素昭炤多景炅承昇在宰正定晶庭建健奎圭璃里熙希喜禧厚后勳熏榮英映瑛衡亨勇昱煜昶燦讚贊鉉炯熹昕瀅彦唯維瑜允倫胤芝至池朱宙州潤主優右友羽祐有遊'
+NM.BAD='逝何耳樽遂死亡哀悲殃苦病疾鬼喪葬墓屍尸刑獄奴婢妾寡孤貧賤';NM.top=function(syl,n){var L=(NM.H[syl]||[]).filter(function(x){return NM.good(x)&&x[3]>=1&&NM.BAD.indexOf(x[0])<0;});var r=function(x){return(NM.PREF.indexOf(x[0])>=0?0:4)+(x[3]===2?0:2)+(NM.POS.test(x[2])?0:1);};L.sort(function(a,b){return r(a)-r(b);});return L.slice(0,n||6);};
+// 최근 대법원 출생신고 상위 이름 목록(2022·2025·2026 공개 자료)에 오른 이름
+NM.POP={m:'도윤 이준 하준 시우 도현 이안 태오 서준 선우 은우 수호 이현 도하 지호 우주 유준 은호 윤우 주원 시윤 우진 예준 로운 연우'.split(' '),
+ f:'서아 서윤 하린 이서 하윤 아린 지안 지유 아윤 시아 윤서 지아 지우 유나 채이 수아 채아 도아 예린 유하 유주 채원 하은 나은 서연 리아'.split(' ')};
+NM.SYL=function(g){var p=g==='a'?NM.POP.m.concat(NM.POP.f):NM.POP[g],f1={},f2={};p.forEach(function(n){f1[n[0]]=1;f2[n[1]]=1;});
+ var ex1=g==='m'?'건경민승재정태현규':g==='f'?'다소예채하은수':'',ex2=g==='m'?'준현우호윤진원빈결겸율후훈혁재':g==='f'?'아윤린서유은연하희원주빈솔담온':'준윤우린서원빈결';
+ ex1.split('').forEach(function(c){f1[c]=1;});ex2.split('').forEach(function(c){f2[c]=1;});return[Object.keys(f1),Object.keys(f2),p];};
+NM.pick=function(s,a,b){var A=NM.top(a,12),B=NM.top(b,12),best=null,bq=-1;
+ for(var p=0;p<A.length;p++)for(var q=0;q<B.length;q++){var g=NM.gyeok(s,A[p][1],B[q][1]);if(['won','hyeong','i','jeong'].every(function(k){return NM.suri(g[k])==='g';})){var qq=(NM.POS.test(A[p][2])?2:0)+(NM.POS.test(B[q][2])?2:0)+(A[p][3]===2?1:0)+(B[q][3]===2?1:0)+(NM.PREF.indexOf(A[p][0])>=0?3:0)+(NM.PREF.indexOf(B[q][0])>=0?3:0);if(qq>bq){bq=qq;best=[A[p],B[q]];}}}
+ return(best&&bq>=2)?{h:best,q:bq}:null;};
+NM.recommend=function(sur,sHan,weak,limit,gender){var s=sHan[1],G=NM.SYL(gender||'a'),seen={},pop=[],gen=[];
+ var e0=NM.sound(sur),ok=function(a,b){var e1=NM.sound(a),e2=NM.sound(b);return NM.rel(e0,e1)[1]!=='bad'&&NM.rel(e1,e2)[1]!=='bad';};
+ G[2].forEach(function(n){if(seen[n]||n[0]===sur||n[1]===sur||!ok(n[0],n[1]))return;seen[n]=1;var r=NM.pick(s,n[0],n[1]);if(!r)return;
+  pop.push({ko:n,h:r.h,q:r.q,pop:1,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:n[0],n2:n[1],weak:weak})});});
+ G[0].forEach(function(a){G[1].forEach(function(b){var n=a+b;if(seen[n]||a===b||a===sur||b===sur||!ok(a,b))return;var e1=NM.sound(a),e2=NM.sound(b);if(!(weak.indexOf(e1)>=0||weak.indexOf(e2)>=0))return;seen[n]=1;
+  var r=NM.pick(s,a,b);if(!r)return;gen.push({ko:n,h:r.h,q:r.q,pop:0,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:a,n2:b,weak:weak})});});});
+
+ if(pop.length+gen.length<12){G[0].forEach(function(a){G[1].forEach(function(b){var n=a+b;if(seen[n]||a===b||a===sur||b===sur||!ok(a,b))return;seen[n]=1;
+  var r=NM.pick(s,a,b);if(!r)return;gen.push({ko:n,h:r.h,q:r.q,pop:0,sc:NM.score({s:s,a:r.h[0][1],b:r.h[1][1],sur:sur,n1:a,n2:b,weak:weak})});});});}
+ var srt=function(x,y){return y.sc.total-x.sc.total||y.q-x.q;};pop.sort(srt);gen.sort(srt);
+ var c1={},c2={},res=pop.slice();gen.forEach(function(x){if((c1[x.ko[0]]||0)>=3||(c2[x.ko[1]]||0)>=3)return;c1[x.ko[0]]=(c1[x.ko[0]]||0)+1;c2[x.ko[1]]=(c2[x.ko[1]]||0)+1;res.push(x);});
+ return res.slice(0,limit||30);};
