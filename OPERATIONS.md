@@ -1344,3 +1344,15 @@ cd job3-site && cat OPERATIONS.md
   - 1월 1일에 남는 수동 작업: 각 페이지 본문·FAQ의 "2026년 최저임금은 10,320원" 문구를 2027 기준으로 갱신(labor-contract, weekly-holiday-pay, minimum-wage SEO 본문)
 - 신규 `blog/probation-period` 수습기간 급여·해고·퇴사(검색광고 월간: 수습기간급여 4,100·수습기간해고 3,010·수습기간 2,250·수습기간퇴사 1,220·수습기간연차 490 → 사이트 공백). 네이버 상위는 블로그·카페·인플루언서라 구글 위주 기대. 사실: 최저임금법 5조·시행령 3조(데일리안·비즈폼·잡플래닛·KBR 교차), 해고예고 3개월 미만 예외·5인 미만 23·27조 미적용(비즈폼·잡플래닛)
   - 역링크 4(최저임금 2027·주휴수당·권고사직·최저임금 계산기), 근로·서류 허브, 사이트맵, RSS
+
+## 2026-12-17 (2) 사이트 글 정비
+- 근거: GSC 실적(12/8 내보내기, 페이지 87개 노출) × 전체 블로그 393편 분석. 노출 0 글 117편, 본문 1,500자 미만 206편, 제목 거의 같은 쌍 다수
+- 카니발리즘 6쌍 301 통합(약한 쪽 고유 섹션·FAQ를 강한 쪽에 이식, 허브 카드·ItemList·sitemap·rss·내부링크·이전/다음 글 정리):
+  interview-last-question→interview-reverse-question-examples / company-analysis-framework→company-research-method / cover-letter-skill-based→cover-letter-job-competency / job-search-portfolio→portfolio-guide / cover-letter-growth-process-example→cover-letter-growth-process-guide / cover-letter-character-strength→personality-strengths-weaknesses
+- 숫자 약속 위반 수정: 역질문 "예시 20개"(실제 14→20), 면접 질문 "50개"(실제 23→50, 직무·상황·인성·이직·마무리 27개 추가), 강점 "예시 10개"(8→10)
+- 기간 지난 표현 정리: gsat-2026-h2-roadmap 제목 "GSAT 한 달 공부법 (4주 계획·시험 구성 · 2027 상반기 대비)", job-trend-2026-second-half 제목 "하반기 공채 끝난 뒤 할 일 (2026 일정 정리 · 2027 상반기 준비)" + 12~2월 할 일 섹션, public-company "지금(8월)" 소제목
+- 얇은 글 보강(노출 있는 글): job-interview-pass-fail(복기표·최종면접 탈락), interview-early-exit(유형별·인사담당자 관점), cover-letter-reuse(지원동기 틀·AI 수정 주의)
+- 출처 없는 통계 삭제: "첫 2분이 인상 70%", "55·38·7"(적용 범위 설명으로 교체), "72시간 인상"
+- articleSection 누락 202편에 카테고리 라벨 반영(자소서 75·기업이해 56·면접 49·마음관리 22)
+- 자기 자신으로 가는 잘못된 내부링크 3건 → unemployment-benefit-job-search
+- 재측정: 2027-01-14 GSC(통합 6개 URL 노출 합산 비교, 보강 3편 순위)
