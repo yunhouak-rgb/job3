@@ -213,11 +213,11 @@ function nxBox(ev,g,warn){
 
 function salNext(annual, monthly, netMonthly){
   var g, warn=false;
-  var minYear = 10320*209*12; // 2026 최저임금 연 환산
+  var MWY=(Date.now()>=Date.parse('2027-01-01T00:00:00+09:00'))?2027:2026, MWN=MWY===2027?10700:10320; var minYear = MWN*209*12; // 해당 연도 최저임금 연 환산
   if(annual < minYear){
     warn=true;
     g={t:'최저임금 연 환산액보다 낮습니다',
-       d:'2026년 최저임금(시급 10,320원, 월 209시간) 기준 <b>연 '+Math.round(minYear/10000).toLocaleString()+'만 원</b>입니다. 입력한 연봉이 이보다 낮습니다. 다만 <b>퇴직금 포함</b> 조건이거나 근무시간이 주 40시간 미만이면 정상일 수 있으니 계약 조건을 확인하세요.',
+       d:MWY+'년 최저임금(시급 '+MWN.toLocaleString('ko-KR')+'원, 월 209시간) 기준 <b>연 '+Math.round(minYear/10000).toLocaleString()+'만 원</b>입니다. 입력한 연봉이 이보다 낮습니다. 다만 <b>퇴직금 포함</b> 조건이거나 근무시간이 주 40시간 미만이면 정상일 수 있으니 계약 조건을 확인하세요.',
        l:[['/tools/minimum-wage','최저임금 계산기'],['/tools/weekly-holiday-pay','주휴수당 확인']]};
   } else if(annual >= 100000000){
     g={t:'고연봉일수록 실수령 차이가 커집니다',

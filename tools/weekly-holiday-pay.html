@@ -121,7 +121,7 @@
       <div class="sev-hint">근로계약서에 정한 주당 근로시간. 연장근로는 제외합니다.</div>
       <label class="tool-label">시급 (원)</label>
       <input type="number" class="tool-input" id="hourWage" placeholder="예: 10320" oninput="calcHoli()" />
-      <div class="sev-hint">2026년 최저임금은 시간당 10,320원입니다. <a href="javascript:useMin()" style="color:var(--gold);font-weight:700;">최저임금으로 입력</a></div>
+      <div class="sev-hint">2026년 최저임금은 시간당 10,320원, 2027년(1월 1일부터)은 10,700원입니다. <a href="javascript:useMin()" style="color:var(--gold);font-weight:700;">최저임금으로 입력</a></div>
       <div id="resHoli"></div>
     </div>
 
@@ -209,7 +209,8 @@
   <a href="/blog/employment-insurance-2026-reform" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:99px;color:#b45309;font-size:.85rem;font-weight:600;text-decoration:none;">📢 2026 고용보험 개편</a>
 </div>
 </footer>
-<script>function toggleMenu(){const m=document.getElementById('mobileMenu');const b=document.getElementById('menuBtn');m.classList.toggle('open');b.textContent=m.classList.contains('open')?'✕ 닫기':'☰ 메뉴';}
+<script>
+var MWNOW=(Date.now()>=Date.parse('2027-01-01T00:00:00+09:00'))?10700:10320, MWY=(Date.now()>=Date.parse('2027-01-01T00:00:00+09:00'))?'2027':'2026';function toggleMenu(){const m=document.getElementById('mobileMenu');const b=document.getElementById('menuBtn');m.classList.toggle('open');b.textContent=m.classList.contains('open')?'✕ 닫기':'☰ 메뉴';}
 document.addEventListener('click',function(e){const m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!document.getElementById('menuBtn').contains(e.target)){m.classList.remove('open');document.getElementById('menuBtn').textContent='☰ 메뉴';}});
 
 function d(id){return document.getElementById(id);}
@@ -233,10 +234,10 @@ function holiNext(hours, wage, under15){
     g={t:'주 15시간을 넘기면 주휴수당이 생깁니다',
        d:'계약상 주 15시간 미만이라 주휴수당 대상이 아닙니다. 다만 <b>실제 근무가 4주 평균 15시간을 넘겼다면</b> 대상이 될 수 있습니다. 근무 기록을 남겨두세요. 근로시간을 14시간대로 맞추는 이른바 <b>쪼개기 계약</b>이 있다면 실제 근무시간을 기준으로 다툴 여지가 있습니다.',
        l:[['/tools/minimum-wage','최저임금 확인'],['/tools/overtime-pay','초과근무 수당']]};
-  } else if(wage>0 && wage<10320){
+  } else if(wage>0 && wage<MWNOW){
     warn=true;
     g={t:'최저임금에 미달합니다',
-       d:'입력한 시급이 <b>2026년 최저임금 10,320원</b>보다 낮습니다. 최저임금에 미달하는 부분은 무효이고 <b>미달분을 소급 청구</b>할 수 있습니다. 임금채권 소멸시효는 <b>3년</b>이라 이미 퇴사한 곳이어도 청구 가능합니다.',
+       d:'입력한 시급이 <b>'+MWY+'년 최저임금 '+MWNOW.toLocaleString('ko-KR')+'원</b>보다 낮습니다. 최저임금에 미달하는 부분은 무효이고 <b>미달분을 소급 청구</b>할 수 있습니다. 임금채권 소멸시효는 <b>3년</b>이라 이미 퇴사한 곳이어도 청구 가능합니다.',
        l:[['/tools/minimum-wage','최저임금 계산기'],['/tools/severance','퇴직금 확인']]};
   } else if(hours>=40){
     g={t:'40시간을 넘겨 일했다면 가산수당도 확인하세요',
@@ -266,7 +267,7 @@ function calcHoli(){
   var monthly = weekly*(365/7/12);
   var monthlyBase = basePay*(365/7/12);
 
-  var MIN2026=10320;
+  var MIN2026=MWNOW;
   var warn = wage<MIN2026 ? '<div class="sev-warn">입력한 시급이 2026년 최저임금 '+won(MIN2026)+'원보다 낮습니다. 최저임금 미만 지급은 위법일 수 있습니다.</div>' : '';
 
   out.innerHTML=warn+
@@ -283,7 +284,7 @@ function calcHoli(){
    '월 환산은 1개월을 평균 4.345주로 계산한 값이며, 세전 기준입니다.</div>'+
    holiNext(hours,wage,false);
 }
-function useMin(){d('hourWage').value=10320;calcHoli();}
+function useMin(){d('hourWage').value=MWNOW;calcHoli();}
 </script>
 </body>
 </html>

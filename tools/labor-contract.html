@@ -256,7 +256,7 @@ function doWord(){
 }
 function resetAll(){if(!confirm('입력한 내용을 모두 지웁니다. 계속할까요?'))return;location.reload();}
 
-var T='A',MW=10320;
+var T='A',MW=(Date.now()>=Date.parse('2027-01-01T00:00:00+09:00'))?10700:10320;
 function setT(t){T=t;d('tabA').classList.toggle('active',t==='A');d('tabB').classList.toggle('active',t==='B');d('endBox').style.display=t==='B'?'block':'none';render();}
 function won(s){var n=+(s||'').replace(/[^0-9]/g,'');return n?n.toLocaleString()+'원':'';}
 function render(){
