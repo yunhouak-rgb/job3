@@ -1356,3 +1356,10 @@ cd job3-site && cat OPERATIONS.md
 - articleSection 누락 202편에 카테고리 라벨 반영(자소서 75·기업이해 56·면접 49·마음관리 22)
 - 자기 자신으로 가는 잘못된 내부링크 3건 → unemployment-benefit-job-search
 - 재측정: 2027-01-14 GSC(통합 6개 URL 노출 합산 비교, 보강 3편 순위)
+
+## 2026-12-17 (3) 노출 0 글 정리 + CTR 개선
+- 기준: 구글 3개월 노출 0 + 9/10 이전 발행(3개월 이상 지남) + 운세·근로서류·공무원·도구 연결 운세글 제외 → 39편. 네이버 검색(serp_naver)으로 각 주 검색어 확인해 순위 잡힌 11편과 정장 대여·포트폴리오는 유지
+- 25편 삭제 후 가장 가까운 글로 301(체인 없이): 경험 소재 3편→cover-letter-experience-question, 직업별 지원동기 3편→cover-letter-motivation-examples, 유치원→daycare, 취업 준비 일반 3편→job-search-strategy-beginner, 방학 활용→job-trend-2026-second-half, ncs-guide→/ncs, 신입 자소서→/cover-letter 등. 허브 카드·ItemList·sitemap·rss·내부링크·이전/다음 글 정리. 블로그 387→362편
+- 유지(네이버 순위 확인): cover-letter-hr-strategy(1위), second-newbie-omit-career(1위), cover-letter-planning-position(3위), interview-job-fit(5위), cover-letter-no-experience-strategy(7위), nutritionist(9위), interview-strategy(11위), salary-negotiation(13위), cover-letter-structure(13위), routine-2026(14위), it-developer(17위)
+- 제목(GSC 검색어 기준): after-final-offer-guide "최종합격 후 입사일 조정·처우협의…"(검색어 '최종합격 후 입사일 조정' 노출 139·4.8위), interview-notice-days "면접 일정 조율 연락 언제 올까?…"(조율 계열 노출 27), interview-result-notification에 '중소기업' 추가(28위), high-school-grad-employment "고졸이 할 수 있는 직업" 섹션·제목 추가
+- 재측정 2027-01-14: 301 대상 글 노출 변화, 제목 4편 CTR
