@@ -1387,3 +1387,10 @@ cd job3-site && cat OPERATIONS.md
 - 4차 14편(2026-12-18): hyundai-rotem, ai-interview-guide, samsung-cover-letter, hyundai-motor-production-guide, job-trend-2026-precise-hiring, job-search-financial-cert, job-trend-2026-ai-talent, job-trend-2026-direct-sourcing, aptitude-test-guide, public-job-2026-hiring-plan, job-trend-2026-ai-literacy, job-trend-2026, resume-photo-guide, job-trend-2026-bank-hiring — 전부 2,000자 이상. 새 수치 없이 점검표·준비 순서·표현 가이드만 추가
 - 5차 13편(2026-12-18): physical-therapist, interview-questions-answer, interview-future-plan, job-trend-2026-skill-hiring, interview-technical-question, interview-pass-fail, job-retake-strategy, cover-letter-customer-service, passing-cover-letter-traits, job-search-sns-strategy, interview-dualkualsik-answer, career-description-guide, interview-difficult-person — 전부 2,000자 이상. 누적 55편. 남은 얇은 글(노출 있음) 약 47편, 뉴스·시장 동향 글은 수치 재검증 필요
 - 6차(마무리, 2026-12-18): 노출 있는 얇은 글 나머지 47편 + 노출 0이지만 네이버 순위 있는 9편(aptitude-book-guide, cover-letter-hr-strategy, cover-letter-no-experience-strategy, cover-letter-planning-position, cover-letter-structure, interview-job-fit, interview-salary-negotiation, interview-strategy, second-newbie-omit-career) 보강 → 운세 제외 전 글 2,000자 이상 달성(누적 111편). 뉴스·정책 글은 새 수치 없이 "공고 원문 확인·신청 전 체크" 중심. 일부 글 말미에 공통 실천 문장 4종 사용(중복 최소화 위해 순환)
+
+## 2026-12-18 (4) 운세 글 100편 정비 (사이트 유지 결정: 취업운 관점이라 몽글운세와 각도 다름, 노출 693·클릭 63)
+- 일주 60편: 페이지별 고유 데이터 2섹션 추가 — ①2026 병오·2027 정미와의 천간합·충, 지지 육합·충·삼합·형·해·원진 표(규칙 계산) ②납음오행·공망(60갑자 납음표·순공망, 다음카페 동의명학·datedb 만세력 표기와 대조). 전부 2,000자 이상
+- 십신 10편: 일간별 해당 글자표(천간·지지 정기 기준, 계산) + 자소서·면접 활용 문단. 조사 오류(겁재은→겁재는 등) 수정
+- ilju-job-guide(순·공망 표), sipsin-job-guide(10×10 십신 조견표), jeongmi-year-2027(띠별 未 합·충표), tojeong-2027(준비물·읽는 법), job-saju-prompt(검증 질문)
+- 기존 템플릿 조사 오류 일괄 수정: 받침 없는 일간(임수·계수·병화·정화·무토·기토) 뒤 이/을/은/과·이라 → 가/를/는/와·라 (약 330곳)
+- 운세 100편 이미지 3장씩(300장) 추가 → 사이트 전 글 이미지 적용 완료
