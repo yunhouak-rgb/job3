@@ -161,3 +161,4 @@ footer a{text-decoration:none;margin:0 6px}
 .col-list{padding-left:18px;margin:0}.col-list li{margin:10px 0}
 .dlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dcard{display:block;background:#fff8fb;border:1.5px solid #f6dbe6;border-radius:16px;padding:10px 12px;color:inherit;text-decoration:none;line-height:1.45}.dcard small{display:block;color:var(--sub);font-size:12.5px;margin-top:3px}.dcard .tag{font-size:11px;vertical-align:1px}.tag.bad{background:#eef0f7;color:#5b6287}@media(max-width:420px){.dlist{grid-template-columns:1fr}}
 .t.gz td{text-align:center;font-size:13px;padding:6px 4px;white-space:nowrap}
+.logo{white-space:nowrap;flex-shrink:0}
