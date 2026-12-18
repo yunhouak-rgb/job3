@@ -1363,3 +1363,9 @@ cd job3-site && cat OPERATIONS.md
 - 유지(네이버 순위 확인): cover-letter-hr-strategy(1위), second-newbie-omit-career(1위), cover-letter-planning-position(3위), interview-job-fit(5위), cover-letter-no-experience-strategy(7위), nutritionist(9위), interview-strategy(11위), salary-negotiation(13위), cover-letter-structure(13위), routine-2026(14위), it-developer(17위)
 - 제목(GSC 검색어 기준): after-final-offer-guide "최종합격 후 입사일 조정·처우협의…"(검색어 '최종합격 후 입사일 조정' 노출 139·4.8위), interview-notice-days "면접 일정 조율 연락 언제 올까?…"(조율 계열 노출 27), interview-result-notification에 '중소기업' 추가(28위), high-school-grad-employment "고졸이 할 수 있는 직업" 섹션·제목 추가
 - 재측정 2027-01-14: 301 대상 글 노출 변화, 제목 4편 CTR
+
+## 2026-12-18 신규: 근로장려금 2027 (블로그 규칙 적용 테스트)
+- 근거: 네이버 검색광고 월간 검색수 근로장려금 195,400(경쟁 낮음) — 사이트 공백(기존 글 0편). 비교: 퇴직금계산기 272,500(도구 있음), 건강보험자격득실확인서 156,500(글 있음)
+- 규칙(사용자 지정 네이버 블로그 규칙): 키워드 제목 맨 앞, 첫 문단 결론, 소제목 5개 중 2개 이상 키워드, 표 2개, 파스텔 이미지 5장(캡션에 키워드), FAQ 3개
+- 검증: 소득·최대액(세정신문 3/2·잡가이버·세계일보), 재산 1.7억/2.4억 50%(국세청·세계일보·세정신문), 12/17 지급 예정·5/1~5/31(국세청 9/1·SBS Biz), 개편 국회 통과·2028년 5월 정기신청분부터(헤럴드경제 12/2·코리아헤럴드 12/3). 2027년 9월 반기 적용설은 출처 엇갈려 제외
+- 재측정: 2027-01-14 GSC·네이버 서치어드바이저 노출
