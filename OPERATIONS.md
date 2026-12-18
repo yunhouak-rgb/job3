@@ -1375,4 +1375,5 @@ cd job3-site && cat OPERATIONS.md
 - GSC 노출 상위 60편에 이미지 3장씩 추가(총 180장, webp 6.3MB): ①제목 카드(키워드 크게) ②핵심 답변 요약 카드 ③본문 표·목록 인포그래픽. 새 사실 없이 기존 검증 본문에서만 생성, 캡션·alt에 키워드. 기존 도표 포함 글당 4장 → 생성기 /home/claude/work/autoimg (apply.py 슬러그…)
 - cover-letter-opening: 중복 소제목 2개 삭제, "직무별 예시 15개" 실제 11개 → 15개, 출처 없는 "하루 수백 개" 표현 수정, FAQ 0 → 3(+FAQPage 스키마)
 - FAQ 2 → 3: job-trend-2026-second-half, cover-letter-cover-letter-tips
-- 다음: 나머지 노출 있는 150편 이미지 적용, 2,000자 미만 111편 중 노출 순 보강
+- 같은 날 확대: 운세 제외 전체 263편 적용(이미지 777장, webp 25MB). 생성기 개선(괄호 중첩 제목·✓ 기호 제거·목록 5개 제한). 이미지에서 드러난 출처 없는 통계 수정: interview-questions-prep "질문의 80% 이상 예측" → "상당수를 미리 짐작". job-trend-2026-second-half 3번 이미지는 12~2월 할 일로 교체
+- 다음: 2,000자 미만 111편 중 노출 순 보강, 운세 글은 별도 판단
