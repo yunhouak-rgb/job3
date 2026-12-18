@@ -1377,3 +1377,8 @@ cd job3-site && cat OPERATIONS.md
 - FAQ 2 → 3: job-trend-2026-second-half, cover-letter-cover-letter-tips
 - 같은 날 확대: 운세 제외 전체 263편 적용(이미지 777장, webp 25MB). 생성기 개선(괄호 중첩 제목·✓ 기호 제거·목록 5개 제한). 이미지에서 드러난 출처 없는 통계 수정: interview-questions-prep "질문의 80% 이상 예측" → "상당수를 미리 짐작". job-trend-2026-second-half 3번 이미지는 12~2월 할 일로 교체
 - 다음: 2,000자 미만 111편 중 노출 순 보강, 운세 글은 별도 판단
+
+## 2026-12-18 (3) 얇은 글 보강 (2,000자 미만 + 노출 있는 글, 노출 순)
+- 1차 7편: toeic-score-for-job(지원서 기재 확인 4가지), job-trend-2026-hiring-schedule(2027 상반기 월별 준비표), resignation-notice-guide(민법 660조 효력 날짜 예시 — 노동OK·korea.legal·bznav 일치), job-congratulation-gift(예산별·카드 문구), cover-letter-military(보직별 역량표), cover-letter-experience-question(글자수별 배분), cover-letter-writing-style(문체 비교표)
+- 2차 7편: cover-letter-correction, cover-letter-deadline-time, job-search-network, job-search-comparison, interview-weakness-answer, interview-answer-star, intern-cover-letter
+- 남은 얇은 글: 노출 있는 약 88편. 사실 확인이 필요한 글(ai-interview-guide, samsung·hyundai 자소서, 4대보험 확인서, 금융 자격증 등)은 출처 검증 후 따로 진행
