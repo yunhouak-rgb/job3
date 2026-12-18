@@ -1383,3 +1383,4 @@ cd job3-site && cat OPERATIONS.md
 - 2차 7편: cover-letter-correction, cover-letter-deadline-time, job-search-network, job-search-comparison, interview-weakness-answer, interview-answer-star, intern-cover-letter
 - 남은 얇은 글: 노출 있는 약 88편. 사실 확인이 필요한 글(ai-interview-guide, samsung·hyundai 자소서, 4대보험 확인서, 금융 자격증 등)은 출처 검증 후 따로 진행
 - 3차 13편(2026-12-18): interview-early-exit, interview-result-notification, summer-interview-outfit, cover-letter-conflict-resolution, cover-letter-500-guide, cover-letter-volunteer, interview-thank-you-email, interview-failure-experience, cover-letter-sales-position, cover-letter-hobby, cover-letter-creativity, cover-letter-communication, interview-mindset — 전부 2,000자 이상. 외부 사실 없는 실무 가이드·예시·점검표만 추가
+- 4대보험 가입내역 확인서: 제출처 확인 4가지·내용 다를 때 대응 추가 (2,084자)
