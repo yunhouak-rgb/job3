@@ -74,7 +74,7 @@
   </div></div>
   <div class="container"><div class="post-body"><p style="font-size:.78rem;color:var(--text-muted,#999);margin:0 0 14px;">이 글에는 쿠팡 파트너스 링크가 있으며, 이를 통해 구매하면 일정액의 수수료를 받습니다.</p>
 <div class="answer-box"><b>핵심 답변</b>VLOOKUP은 <strong>=VLOOKUP(찾을 값, 범위, 열 번호, FALSE)</strong>로 씁니다. 범위의 <strong>맨 왼쪽 열</strong>에서 찾을 값을 찾고, 같은 행의 지정한 열 값을 가져옵니다. 마지막 인수는 거의 항상 <strong>FALSE(정확히 일치)</strong>를 넣어야 하고, 안 될 때는 <strong>공백·숫자/텍스트 형식·범위 고정($)</strong>부터 확인합니다.</div>
-<figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-excel-vlookup-1.webp" alt="엑셀 VLOOKUP 사용법" loading="lazy" width="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">엑셀 VLOOKUP 사용법 — #N/A 오류 해결·다른 시트·안될 때 체크리스트</figcaption></figure>
+<figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-excel-vlookup-1.webp" alt="엑셀 VLOOKUP 사용법" loading="eager" fetchpriority="high" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">엑셀 VLOOKUP 사용법 — #N/A 오류 해결·다른 시트·안될 때 체크리스트</figcaption></figure>
 
 <p>사번으로 이름 찾기, 상품코드로 단가 붙이기처럼 두 표를 합칠 때 가장 많이 쓰는 함수입니다. 예제와 함께 오류가 나는 이유까지 정리했습니다.</p>
 <div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">
@@ -99,7 +99,7 @@
 </table></div>
 
 
-<figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-excel-vlookup-2.webp" alt="엑셀 VLOOKUP 사용법 핵심 정리" loading="lazy" width="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">엑셀 VLOOKUP 사용법 핵심 정리</figcaption></figure>
+<figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-excel-vlookup-2.webp" alt="엑셀 VLOOKUP 사용법 핵심 정리" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">엑셀 VLOOKUP 사용법 핵심 정리</figcaption></figure>
 <h2>2. 예제: 사번으로 부서 가져오기</h2>
 <p>'직원' 시트 A열에 사번, B열에 이름, C열에 부서가 있다고 하겠습니다. 다른 표의 A2에 있는 사번으로 부서를 가져오려면:</p>
 <p><code>=VLOOKUP(A2, 직원!$A$2:$C$200, 3, FALSE)</code></p>
