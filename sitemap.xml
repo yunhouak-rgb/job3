@@ -734,7 +734,7 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/tools/salary</loc>
-    <lastmod>2026-08-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -2714,6 +2714,18 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/blog/kpass-modu-card</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jobok.co.kr/blog/salary-net-table-2027</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jobok.co.kr/blog/social-insurance-rate-2027</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
