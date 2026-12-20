@@ -76,10 +76,11 @@ MG.P={
  bj:{n:'사주 맞춤 행운 부적 (고화질)',s:'맞춤 부적',img:'mg-bok',price:2900,url:'https://www.latpeed.com/products/OLiRk',h:['0f6195d04ac4866fcb91f36a266470cf0179ce457207558545b2b086c8f0e427'],page:'/bujeok'},
  gm:{n:'사주 맞춤 개명 이름 후보 리포트',s:'개명 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/pN3Zb',h:['8ca43f36c5e4281d4694b838ce860803a4c43b30744e7df2373eb1147aba46a8'],page:'/gaemyeong'},
  nm:{n:'사주 맞춤 아기 이름 후보 리포트',s:'아기 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/BhH_V',h:['fac217301d18893a253cbd40cbec0b43f5ae828d30604848e9aa4fc45a078510'],page:'/naming'},
+ ny27s:{n:'2027 내 운 한 장 요약 카드',s:'2027 요약 카드',img:'p-ny27',price:1900,url:'https://www.latpeed.com/products/312Qe',h:['803bfbd00e0ddcb3f983a336c8442678cce0be6415278de6a3558e02532af6c9'],page:'/2027'},
  pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
 };
 MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
-MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||(['ny27','love27','gh','pkg'].indexOf(k)>=0&&MG.P.pkg.h.indexOf(v)>=0)))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;return false;};
+MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||(['ny27','love27','gh','pkg'].indexOf(k)>=0&&MG.P.pkg.h.indexOf(v)>=0)))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;if(k==='ny27s'&&MG.unlocked('ny27'))return true;return false;};
 MG.applyCode=async function(raw){var c=(raw||'').trim().toUpperCase();if(!c)return[];var h=await MG.hash(c),got=[];
  if(MG.P.pkg.h.indexOf(h)>=0){['ny27','love27','gh','pkg'].forEach(function(k){MG.save('mg-u-'+k,h);});got=['pkg'];}
  else Object.keys(MG.P).forEach(function(k){if(MG.P[k].h.indexOf(h)>=0){MG.save('mg-u-'+k,h);got.push(k);if(k==='ny27')MG.save('nf27-unlock',h);}});
