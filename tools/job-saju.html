@@ -382,7 +382,7 @@ function pp(w){return /[가-힣]/.test(w.slice(-1))&&((w.charCodeAt(w.length-1)-
 function isUnlocked(){try{var a=localStorage.getItem('jf-unlock'),b=localStorage.getItem('ny27-unlock');return CODE_HASHES.indexOf(a)>=0||CODE_HASHES.indexOf(b)>=0;}catch(e){return false;}}
 async function hash(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
 async function applyCode(v){var c=(v||(d('sjCode')&&d('sjCode').value)||'').trim().toUpperCase();if(!c)return;var h=await hash(c);
-  if(CODE_HASHES.indexOf(h)>=0){try{localStorage.setItem('jf-unlock',h);localStorage.setItem('ny27-unlock',h);}catch(e){} calc(); ev('saju_unlock');}
+  if(CODE_HASHES.indexOf(h)>=0){try{localStorage.setItem('jf-unlock',h);localStorage.setItem('ny27-unlock',h);}catch(e){} calc(); if(!target()){var em=d('sjEmpty');if(em){var p=document.createElement('div');p.style.cssText='margin:0 0 10px;padding:12px 14px;border-radius:12px;background:#fff7e6;border:1.5px solid #f0d9a8;color:#2b2b2b;line-height:1.65;font-size:.93rem;';p.innerHTML='<b>결제가 확인됐습니다.</b> 위에 생년월일(양력)을 넣으면 13개월 전체 리포트가 바로 열립니다.';em.prepend(p);}} ev('saju_unlock');}
   else{var m=d('sjMsg'); if(m) m.textContent='코드를 다시 확인해 주세요.';}}
 function mname(r){return r[0]+'년 '+r[1]+'월';}
 function gz(r){return S[r[2]]+B[r[3]]+'('+HS[r[2]]+HB[r[3]]+')';}
