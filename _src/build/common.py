@@ -1,5 +1,5 @@
 import json, os
-SITE = os.environ.get('SITE', 'https://mongle-fortune.pages.dev')
+SITE = os.environ.get('SITE', 'https://unse.jobok.co.kr')
 GA = 'G-Q8K3T3W5HZ'
 NAME = '몽글운세'
 TODAY = '2026-12-15'

@@ -44,7 +44,7 @@ async function render(hd,info){var t=BJ[CUR],W=hd?1440:720,H=hd?2560:1280,s=W/10
  if(hd&&info){var z=await ld('/img/z'+info.br+'.webp');c.drawImage(z,cx+cw-215*s,cy+ch*0.25,150*s,150*s);
   c.font=(28*s)+'px Jua';c.fillStyle='#4a3b52';c.fillText(info.nm+' · 행운의 색 '+MG.ELCN[info.gen],mid,top+335*s);
   if(info.months.length){c.fillStyle=t[3];c.fillText(t[5]+' '+info.months.join('·')+'월',mid,top+378*s);}}
- if(!hd){c.font=(28*s)+'px Pretendard, sans-serif';c.fillStyle='rgba(74,59,82,.55)';c.fillText('몽글운세에서 만들기 · mongle-fortune.pages.dev',mid,H-70*s);}
+ if(!hd){c.font=(28*s)+'px Pretendard, sans-serif';c.fillStyle='rgba(74,59,82,.55)';c.fillText('몽글운세에서 만들기 · unse.jobok.co.kr',mid,H-70*s);}
  return cv;}
 function info(){var v=MG.$('bjBirth')?MG.$('bjB').value:MG.$('bjB').value,p=MG.parse(v);if(!p)return null;var i=MG.dayIdx(p[0],p[1],p[2],MG.$('bjBLate').checked),st=i%10,br=i%12;
  MG.rememberBirth(v,MG.$('bjBLate').checked);return{st:st,br:br,nm:MG.ilju(st,br),gen:(MG.el(st)+4)%5,months:MG.goodMonths(st,BJ[CUR][4])};}

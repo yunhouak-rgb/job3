@@ -81,7 +81,7 @@ function run(){var v=MG.$('sb').value,p=MG.parse(v);if(!p){alert('생년월일�
  +'<a class="tile t-pink" href="/love" onclick="MG.ev(\\'mg_saju_to\\',{p:\\'love27\\'})">'+MG.img('p-love','tile-img')+'<b>연애·결혼운</b><small>2027 인연이 오는 달</small></a></div></div>';
  MG.$('out').innerHTML=h;MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_saju',{ilju:nm});
  window._r=nm+' '+MG.animal(st,br);window._c={br:br,nm:nm,an:MG.animal(st,br),k:dm.k};}
-function card(){var c=window._c;MG.shareCard({img:'/img/z'+c.br+'.webp',kicker:'나의 일주 동물',title:c.an,sub:c.nm,lines:c.k.map(function(x){return '#'+x;})},'나는 '+c.an+'래! 너는 무슨 동물이야?','https://mongle-fortune.pages.dev/saju?from=share');}
+function card(){var c=window._c;MG.shareCard({img:'/img/z'+c.br+'.webp',kicker:'나의 일주 동물',title:c.an,sub:c.nm,lines:c.k.map(function(x){return '#'+x;})},'나는 '+c.an+'래! 너는 무슨 동물이야?','https://unse.jobok.co.kr/saju?from=share');}
 function sh(){MG.share('내 일주 동물은 '+window._r,'나는 '+window._r+'래! 너는 무슨 동물이야?',location.origin+'/saju?from=share');MG.ev('mg_share',{page:'saju'});}
 document.addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search);if(q.get('b')){MG.$('sb').value=q.get('b');if(q.get('late'))MG.$('sbLate').checked=true;run();}else MG.fillBirth('sb','sbLate');});
 </script>'''

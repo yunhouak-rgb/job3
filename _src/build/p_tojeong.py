@@ -44,7 +44,7 @@ function run(){var p=MG.parse(MG.$('tb').value);if(!p){alert('생년월일을 �
  h+=MG.unlocked('ny27')?'<div class="card"><h3>📅 월별 흐름은?</h3><p>토정비결은 한 해의 큰 그림이에요. 달마다 흐름은 신년운세 리포트에서 확인하세요.</p><a class="btn w" href="/2027">내 2027 월별 운세 보기 →</a></div>'
  :MG.payBox('ny27',{kicker:'✦ 토정비결 다음 단계',title:'달마다 언제 움직이고 언제 쉴지',items:['📅 1~12월 직장·재물·연애·대인운 별점과 풀이','🧭 운이 좋은 달·지출 조심할 달·말조심할 달 요약','📈 한 해 중 가장 힘이 실리는 분기'],cta:'2027 월별 운세 전체 보기'});
  MG.$('out').innerHTML=h+MG.crossSell('ny27');MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_tojeong',{g:r.g});}
-function card(){var r=window._r,G=TJ.G[r.g];MG.shareCard({img:'/img/mg-bok.webp',kicker:'2027 토정비결',title:r.g+'괘',sub:G[0]||'',lines:G[1]?[G[1].split('. ')[0]]:[],path:'/tojeong'},'내 2027 토정비결 '+r.g+'괘 나왔어','https://mongle-fortune.pages.dev/tojeong?from=share');}
+function card(){var r=window._r,G=TJ.G[r.g];MG.shareCard({img:'/img/mg-bok.webp',kicker:'2027 토정비결',title:r.g+'괘',sub:G[0]||'',lines:G[1]?[G[1].split('. ')[0]]:[],path:'/tojeong'},'내 2027 토정비결 '+r.g+'괘 나왔어','https://unse.jobok.co.kr/tojeong?from=share');}
 function sh(){MG.share('2027 토정비결','내 2027 토정비결 '+window._r.g+'괘 나왔어! 너도 봐',location.origin+'/tojeong?from=share');}
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('tb');});
 </script>'''.replace('%DATA%', DATA)

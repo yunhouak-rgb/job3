@@ -74,7 +74,7 @@ function show(k){var r=R[k];
  h+='<div class="row" style="margin-top:14px"><button class="btn" style="flex:1" onclick="sh('+k+')">💌 친구에게 보내고 궁합 보기</button></div><div class="row" style="margin-top:8px"><button class="btn share" style="flex:1" onclick="card('+k+')">📸 결과 카드 저장</button><button class="btn ghost" style="flex:1" onclick="start()">다시 하기</button></div>'
  +'<div class="card" style="margin-top:14px"><h3 class="mt0">'+r[0]+' 수호동물의 진짜 2027 운세는?</h3><p class="note">테스트는 성향, 사주는 타이밍! 생년월일로 2027년 좋은 달·조심할 달을 짚어 드려요.</p><div class="grid"><a class="tile t-pink" href="/2027" onclick="MG.ev(\'mg_gd_to\',{p:\'ny27\'})">'+MG.img('p-ny27','tile-img')+'<b>2027 신년운세</b><small>1~3월 무료로 보기</small></a><a class="tile t-lav" href="/gunghap" onclick="MG.ev(\'mg_gd_to\',{p:\'gh\'})">'+MG.img('p-gh','tile-img')+'<b>진짜 사주 궁합</b><small>생년월일로 몇 점?</small></a></div></div></div>';
  MG.$('box').innerHTML=h;MG.ev('mg_gd_done',{r:S[k]});window.scrollTo(0,MG.$('box').offsetTop-70);}
-function url(k){return 'https://mongle-fortune.pages.dev/test/guardian/'+S[k];}
+function url(k){return 'https://unse.jobok.co.kr/test/guardian/'+S[k];}
 function sh(k){MG.share('내 2027 수호동물은 '+R[k][1]+' '+R[k][0],'내 2027 수호동물은 '+R[k][1]+' '+R[k][0]+'래 ㅋㅋ 너는 뭐 나와? 우리 궁합도 나옴',url(k));MG.ev('mg_share',{page:'guardian',r:S[k]});}
 function card(k){MG.shareCard({img:'/img/z'+k+'.webp',kicker:'2027 수호동물 테스트',title:R[k][1]+' '+R[k][0],sub:'2027년 나를 지켜 줄 수호동물',lines:['행운 아이템: '+R[k][3],'행운 컬러: '+R[k][4]],path:'/test/guardian'},'내 2027 수호동물은 '+R[k][0]+'래! 너는?',url(k));}
 </script>'''

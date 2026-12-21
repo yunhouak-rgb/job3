@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://mongle-fortune.pages.dev/sitemap.xml
-Sitemap: https://mongle-fortune.pages.dev/sitemap-pages.xml
+Sitemap: https://unse.jobok.co.kr/sitemap.xml
+Sitemap: https://unse.jobok.co.kr/sitemap-pages.xml

@@ -63,7 +63,7 @@ function run(scroll){var A=bd('ga'),B=bd('gb');if(!A||!B){if(scroll)alert('두 �
  }
  window._pair=nmA+' × '+nmB;MG.$('out').innerHTML=h;if(scroll)MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_gh',{score:s});window._s=s;}
 function invite(){var v=MG.$('ga').value;var code=btoa(v.split('-').reverse().join('.')).replace(/=/g,'');MG.share('나랑 궁합 볼래? 💞','내 생일은 넣어 뒀어! 네 생일만 넣으면 우리 궁합 점수가 나와 💞',location.origin+'/gunghap?i='+code);MG.ev('mg_gh_invite');}
-function card(){var s=window._s;MG.shareCard({img:'/img/p-gh.webp',kicker:'생년월일 궁합',title:s+'점',sub:window._pair||'',lines:['우리 궁합 점수 '+s+'점!','너희도 해 봐 💞'],path:'/gunghap'},'우리 궁합 '+s+'점 나왔어! 너희도 해봐 💞','https://mongle-fortune.pages.dev/gunghap?from=share');}
+function card(){var s=window._s;MG.shareCard({img:'/img/p-gh.webp',kicker:'생년월일 궁합',title:s+'점',sub:window._pair||'',lines:['우리 궁합 점수 '+s+'점!','너희도 해 봐 💞'],path:'/gunghap'},'우리 궁합 '+s+'점 나왔어! 너희도 해봐 💞','https://unse.jobok.co.kr/gunghap?from=share');}
 function enc(v){return btoa(v.split('-').reverse().join('.')).replace(/=/g,'');}
 function reply(){MG.share('우리 궁합 '+window._s+'점!','네가 보낸 궁합 링크로 봤어 — 우리 궁합 '+window._s+'점 💞 눌러서 확인해 봐',location.origin+'/gunghap?i='+enc(MG.$('gb').value)+'&j='+enc(MG.$('ga').value));MG.ev('mg_gh_reply');}
 function sh(){MG.share('우리 궁합 '+window._s+'점','우리 궁합 '+window._s+'점 나왔어! 너희도 해봐 💞',location.origin+'/gunghap');MG.ev('mg_share',{page:'gunghap'});}

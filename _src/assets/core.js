@@ -148,7 +148,7 @@ MG.card=async function(o){/* o={img, kicker, title, sub, lines:[], path} */
  c.fillStyle='#8a7b91';c.font='48px Jua';if(o.sub)c.fillText(o.sub,W/2,960);
  c.fillStyle='#4a3b52';c.font='44px Jua';(o.lines||[]).slice(0,5).forEach(function(t,i){c.fillText(t,W/2,1080+i*78);});
  c.fillStyle='#ff6f91';c.font='52px Jua';c.fillText(o.cta||'너도 해 봐! 👉',W/2,1690);
- c.fillStyle='#4a3b52';c.font='46px Jua';c.fillText('mongle-fortune.pages.dev'+(o.path||''),W/2,1770);
+ c.fillStyle='#4a3b52';c.font='46px Jua';c.fillText('unse.jobok.co.kr'+(o.path||''),W/2,1770);
  return cv;};
 MG.shareCard=async function(o,text,url){MG.ev('mg_card',{k:o.path||''});var cv=await MG.card(o);
  cv.toBlob(function(b){var f=new File([b],'mongle-result.png',{type:'image/png'});

@@ -48,7 +48,7 @@ function run(){var a=MG.$('na').value.trim().replace(/\s/g,''),b=MG.$('nb').valu
  +pyr(x)+'<div class="row"><button class="btn share" style="flex:1" onclick="card()">📸 결과 카드 저장·공유</button><button class="btn ghost" style="flex:1" onclick="sh()">링크 보내기</button></div></div>'
  +'<div class="card"><h3>🔮 이름 말고 생일로 보면?</h3><p class="note">이름 궁합은 놀이, 사주 궁합은 두 사람의 기운이에요. 생년월일만 넣으면 끌림·다툼·2027년 흐름까지 볼 수 있어요.</p><a class="btn w" href="/gunghap" onclick="MG.ev(\'mg_name_to_gh\')">생년월일 궁합 보기 →</a></div>';
  MG.ev('mg_name_gh',{s:x.score});}
-function card(){var r=window._r;MG.shareCard({img:'/img/mg-love.webp',kicker:'이름 궁합',title:r[0]+' ♥ '+r[1],sub:'획수로 본 우리 궁합',lines:[r[0]+' → '+r[1]+'  '+r[2]+'%',r[1]+' → '+r[0]+'  '+r[3]+'%',msg(Math.round((r[2]+r[3])/2))],path:'/name-gunghap'},'우리 이름 궁합 '+r[2]+'% 나왔어 ㅋㅋ','https://mongle-fortune.pages.dev/name-gunghap?from=share');}
+function card(){var r=window._r;MG.shareCard({img:'/img/mg-love.webp',kicker:'이름 궁합',title:r[0]+' ♥ '+r[1],sub:'획수로 본 우리 궁합',lines:[r[0]+' → '+r[1]+'  '+r[2]+'%',r[1]+' → '+r[0]+'  '+r[3]+'%',msg(Math.round((r[2]+r[3])/2))],path:'/name-gunghap'},'우리 이름 궁합 '+r[2]+'% 나왔어 ㅋㅋ','https://unse.jobok.co.kr/name-gunghap?from=share');}
 function sh(){var r=window._r;MG.share('이름 궁합 '+r[2]+'%','우리 이름 궁합 '+r[2]+'% 나왔어 ㅋㅋ 너도 해 봐',location.origin+'/name-gunghap?from=share');MG.ev('mg_share',{page:'name'});}
 </script>'''
     return page('/name-gunghap', '이름 궁합 테스트 — 획수로 보는 이름 궁합 계산기 | 몽글운세', '두 사람 이름만 넣으면 한글 획수 피라미드로 이름 궁합 점수를 계산해 드려요. 내가 좋아하는 마음, 상대가 좋아하는 마음까지 두 방향으로.', '이름 궁합 테스트 💞', body, js, faq, [('이름 궁합', '/name-gunghap')], og_title='우리 이름 궁합 몇 %일까? 💞', kw='이름 궁합,이름 궁합 테스트,이름 궁합 계산기,이름궁합')
@@ -133,7 +133,7 @@ function show(k,mine){var r=R[k];if(!r)return;
  +(mine?'<div class="row"><button class="btn share" style="flex:1" onclick="card(\''+k+'\')">📸 결과 카드 저장·공유</button><button class="btn ghost" style="flex:1" onclick="sh(\''+k+'\')">링크 보내기</button></div>':'<button class="btn w" onclick="start()">나도 전생 보기</button>')
  +'<div class="card" style="margin-top:14px"><h3>전생 말고 이번 생 2027년은?</h3><div class="grid"><a class="tile t-yel" href="/2027" onclick="MG.ev(\'mg_pl_to\',{p:\'ny27\'})">'+MG.img('p-ny27','tile-img')+'<b>2027 신년운세</b><small>1~3월 무료</small></a><a class="tile t-pink" href="/bujeok" onclick="MG.ev(\'mg_pl_to\',{p:\'bj\'})">'+MG.img('mg-bok','tile-img')+'<b>행운 부적</b><small>무료 배경화면</small></a></div></div></div>';
  if(mine)MG.ev('mg_pl_done',{r:k});}
-function card(k){var r=R[k];MG.shareCard({img:'/img/'+r[3]+'.webp',kicker:'조선시대 전생 테스트',title:r[0]+' '+r[1],sub:'나의 전생은…',lines:[r[2].split('. ')[0]+'.'],path:'/test/past-life'},'내 전생 '+r[1]+'이래 ㅋㅋ','https://mongle-fortune.pages.dev/test/past-life?r='+k);}
+function card(k){var r=R[k];MG.shareCard({img:'/img/'+r[3]+'.webp',kicker:'조선시대 전생 테스트',title:r[0]+' '+r[1],sub:'나의 전생은…',lines:[r[2].split('. ')[0]+'.'],path:'/test/past-life'},'내 전생 '+r[1]+'이래 ㅋㅋ','https://unse.jobok.co.kr/test/past-life?r='+k);}
 function sh(k){MG.share('나의 조선시대 전생은 '+R[k][1],'내 전생 '+R[k][1]+'이래 ㅋㅋ 너는?',location.origin+'/test/past-life?r='+k);MG.ev('mg_share',{page:'pastlife',r:k});}
 document.addEventListener('DOMContentLoaded',function(){var r=new URLSearchParams(location.search).get('r');if(r&&R[r])show(r,false);});
 </script>'''.replace('%Q%', qj).replace('%R%', rj)
