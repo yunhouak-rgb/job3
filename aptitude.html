@@ -443,7 +443,7 @@ function restartQuiz() {
   score = 0;
   document.getElementById('resultBox').classList.remove('show');
   const rb = document.getElementById('reviewBox'); if(rb) rb.remove();
-  const dg0 = document.getElementById('aptDiag'); if(dg0) dg0.remove();
+  const dg0 = document.getElementById('aptDiag'); if(dg0&&!(typeof APT_DATA!=='undefined'&&APT_DATA)) dg0.remove();
   document.getElementById('questionContainer').style.display = 'block';
   document.getElementById('quizNav').style.display = 'flex';
   document.getElementById('scoreText').textContent = '';
@@ -559,13 +559,18 @@ function aSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function aRec(){try{return JSON.parse(aGet('apt-rec')||'{}');}catch(e){return {};}}
 function aSave(area,c,t){var r=aRec();r[area]={c:c,t:t};aSet('apt-rec',JSON.stringify(r));}
 function aB64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
+function aptMount(go){ // 결제 링크로 새 브라우저에서 열어도 리포트가 바로 보이게 문제 위쪽에 배치
+  var b=document.getElementById('aptDiag');
+  if(!b){b=document.createElement('div');b.id='aptDiag';var q=document.getElementById('questionContainer');var c=q.closest('.quiz-box,.tool-card,.card')||q.parentNode;c.insertAdjacentElement('beforebegin',b);}
+  if(go) setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'start'});},60);
+}
 async function aptUnlock(code,silent){
   code=(code||(document.getElementById('aptCode')||{}).value||'').trim().toUpperCase(); if(!code) return false;
   try{
     var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
     var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:aB64(APT_ENC.s),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
     var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:aB64(APT_ENC.i)},key,aB64(APT_ENC.c));
-    APT_DATA=JSON.parse(new TextDecoder().decode(pt)); aSet('apt-code',code); if(!silent) aEv('apt_unlock'); aptRenderDiag(); return true;
+    APT_DATA=JSON.parse(new TextDecoder().decode(pt)); aSet('apt-code',code); if(!silent) aEv('apt_unlock'); aptMount(!silent); aptRenderDiag(); return true;
   }catch(e){var m=document.getElementById('aptMsg'); if(m&&!silent) m.textContent='코드를 다시 확인해 주세요.'; return false;}
 }
 function aptRank(){var r=aRec();return APT_AREAS.filter(function(a){return r[a]&&r[a].t;}).map(function(a){return {a:a,p:r[a].c/r[a].t,c:r[a].c,t:r[a].t};}).sort(function(x,y){return x.p-y.p;});}
@@ -586,7 +591,11 @@ function aptRenderDiag(){
   h+='<div style="font-size:.8rem;font-weight:800;color:var(--gold);margin-bottom:4px">약점 진단</div><div style="font-size:1.1rem;font-weight:900;color:var(--black);margin-bottom:10px">영역별 정답률 기록</div>'+aptBars();
   if(done<APT_AREAS.length) h+='<p style="font-size:.84rem;color:var(--text-sub);line-height:1.7;margin:10px 0 0">'+(APT_AREAS.length-done)+'개 영역이 남았습니다. 위 영역 버튼으로 나머지도 풀면 약점 순위가 정확해집니다. (기록은 이 기기에만 저장됩니다)</p>';
   if(w1) h+='<p style="font-size:.95rem;line-height:1.7;margin:14px 0 0">지금 가장 약한 영역은 <strong style="color:#c0573d">'+w1.a+'</strong>입니다.</p>';
-  if(APT_DATA&&w1){ h+=aptPaid(w1,w2); }
+  if(APT_DATA){
+    if(!w1){ var sel=aGet('apt-weak'); if(APT_AREAS.indexOf(sel)<0) sel='수리논리'; if(APT_AREAS.indexOf(sel)<0) sel=APT_AREAS[0];
+      w1={a:sel}; w2={a:APT_AREAS.filter(function(a){return a!==sel;})[0]};
+      h+='<div style="margin:14px 0 0;padding:14px;border-radius:12px;background:var(--gray-50)"><b style="font-size:.92rem">가장 자신 없는 영역을 골라 주세요</b><div style="font-size:.82rem;color:var(--text-sub);margin:4px 0 8px">이 브라우저에는 풀이 기록이 없습니다. 아래에서 고르거나, 무료 100제를 풀면 정답률로 자동 계산됩니다.</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+APT_AREAS.map(function(a){return '<button class="cat-btn'+(a===sel?' active':'')+'" onclick="aSet(\'apt-weak\',\''+a+'\');aptRenderDiag()">'+a+'</button>';}).join('')+'</div></div>'; }
+    h+=aptPaid(w1,w2); }
   else{
     h+='<div class="apw"><div class="apw-cover"><small>✦ 인적성 약점 진단 리포트</small><h3>'+(w1?'<b>'+w1.a+'</b> 영역부터 채우는 4주 계획이 준비됐어요':'영역을 풀면 내 약점에 맞춘 4주 계획이 나와요')+'</h3>'
       +'<div class="apw-peek"><div>1주차 · '+(w1?w1.a:'약점 영역')+' <span>████ ███ ██████</span></div><div>2주차 · '+(w2?w2.a:'두 번째 약점')+' <span>██████ ████ ███</span></div><div>3~4주차 · 실전 <span>████ ██ ███████</span></div></div></div>'
@@ -616,7 +625,7 @@ function aptPaid(w1,w2){
   h+='<div style="font-weight:800;margin:10px 0 6px">① 4주 학습 계획</div><ol style="padding-left:18px;font-size:.88rem;line-height:1.85;margin:0">'+D.plan[tgt].map(function(s){return '<li>'+s.replace('{w1}','<b>'+w1.a+'</b>').replace('{w2}',w2n)+'</li>';}).join('')+'</ol>';
   h+='<div style="font-weight:800;margin:16px 0 6px">② '+w1.a+' 오답 줄이는 전략</div><ul style="padding-left:18px;font-size:.88rem;line-height:1.85;margin:0">'+D.tips[w1.a].map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
   h+='<div style="font-weight:800;margin:16px 0 6px">③ 추가 문제 40제 (약점 영역부터)</div>';
-  var order=aptRank().map(function(x){return x.a;}); APT_AREAS.forEach(function(a){if(order.indexOf(a)<0)order.push(a);});
+  var order=[w1.a]; aptRank().forEach(function(x){if(order.indexOf(x.a)<0)order.push(x.a);}); APT_AREAS.forEach(function(a){if(order.indexOf(a)<0)order.push(a);});
   order.forEach(function(a,ai){h+='<details'+(ai===0?' open':'')+' style="margin:6px 0;border:1px solid var(--gray-200);border-radius:10px;padding:10px 12px"><summary style="font-weight:800;cursor:pointer">'+a+' 10제</summary>'+D.items[a].map(function(x,i){return '<div style="margin:14px 0;font-size:.88rem;line-height:1.7"><div style="font-weight:700;white-space:pre-line">'+(i+1)+'. '+x.q+'</div>'+x.o.map(function(o,k){return '<div>'+'①②③④'[k]+' '+o+'</div>';}).join('')+'<details style="margin-top:4px"><summary style="cursor:pointer;color:var(--gold);font-weight:700">정답·해설</summary><div style="margin-top:4px">정답 '+'①②③④'[x.a]+' — '+x.e+'</div></details></div>';}).join('')+'</details>';});
   h+='<div style="font-weight:800;margin:16px 0 6px">④ 시험 당일 시간 관리 규칙</div><ul style="padding-left:18px;font-size:.88rem;line-height:1.85;margin:0">'+D.day.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
   h+='<p style="font-size:.8rem;color:var(--text-muted);margin-top:12px">약점 순위는 이 기기에서 푼 기록 기준입니다. 영역을 다시 풀면 자동으로 갱신됩니다.</p></div>';
