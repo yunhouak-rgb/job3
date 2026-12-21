@@ -1470,3 +1470,4 @@ cd job3-site && cat OPERATIONS.md
 - 진단 시작 문턱 제거: 28일 방문 132명 중 유료 화면 도달 2명 → 첫 화면에서 1번 문항 바로 표시, 준비 기간·이메일·의견은 마지막 영역 아래 접힌 선택 항목으로, 답하면 다음 문항으로 이동, 진행 저장(dx-prog)·이어하기, '남은 문항 N개로 이동' 버튼. 이벤트 dx_start·dx_step 추가
 - 차트 라이브러리가 안 불러와져도 결과 분석 문구가 나오도록 처리
 - 재측정 2027-01-05: 방문 → dx_start → dx_step(1~4) → diagnosis_complete → dx_paywall_view → dx_buy_click
+- 결과 차트 영역 이름이 '및' 등으로 잘리던 오류 수정(DX_AREA 사용)
