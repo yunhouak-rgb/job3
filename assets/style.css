@@ -165,3 +165,12 @@ footer a{text-decoration:none;margin:0 6px}
 .gh{font-size:1.08rem;margin:22px 4px 10px}
 .hcta{padding:14px 8px;box-shadow:0 6px 18px rgba(180,120,200,.18)}.hcta .tile-img{width:86px;height:86px}.hcta b{font-size:1.02rem}
 #me .tile{padding:14px 4px}#me .tile b{font-size:.92rem}
+
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+.in.bad{border-color:#e8654f}
+.zpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.zpick button{border:1.5px solid #f3dbe6;background:#fff;border-radius:16px;padding:6px 2px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer}
+.zpick button img{width:100%;max-width:44px;height:auto;display:block;margin:0 auto}
+.zpick button.on{border-color:#e8654f;background:#fff4ef}
+.mdo{font-size:.86rem;margin-top:6px;padding:8px 10px;border-radius:12px;background:#fff8f2}
+.month .mdo b{display:inline;font:inherit;font-weight:700}

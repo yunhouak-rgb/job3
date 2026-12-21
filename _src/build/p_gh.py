@@ -45,7 +45,7 @@ function run(scroll){var A=bd('ga'),B=bd('gb');if(!A||!B){if(scroll)alert('두 �
  +'<h3 style="margin-top:16px">🌿 기본 궁합 — '+e[1]+'</h3><p>'+MG.DM[A.st].e+' '+MG.DM[A.st].n+' × '+MG.DM[B.st].e+' '+MG.DM[B.st].n+'. '+e[3]+'</p>'
  +'<h3>🏠 속마음 궁합(일지) — '+RN[d]+'</h3><p>'+RT[d]+'</p>'
  +'<h3>'+MG.ANI[A.zb][0]+MG.ANI[B.zb][0]+' 띠 궁합 — '+MG.ANI[A.zb][1]+'띠 × '+MG.ANI[B.zb][1]+'띠 · '+RN[z]+'</h3><p>'+RT[z]+'</p>'
- +'<div class="row" style="margin-top:12px"><button class="btn" style="flex:1" onclick="invite()">💌 다른 사람과도 궁합 보기 (링크 보내기)</button><button class="btn ghost" style="flex:1" onclick="sh()">결과 공유</button></div></div>';
+ +'<div class="row" style="margin-top:12px"><button class="btn" style="flex:1" onclick="invite()">💌 다른 사람과도 궁합 보기 (링크 보내기)</button><button class="btn share" style="flex:1" onclick="card()">📸 결과 카드</button></div>'+(window._invited?'<button class="btn gold w" style="margin-top:8px" onclick="reply()">💌 초대한 친구에게 결과 알려 주기</button>':'')+'</div>';
  if(MG.unlocked('gh')){
   h+='<div class="card fade"><h3>💘 서로에게 끌리는 진짜 이유</h3><p>'+(hap?'두 사람 일간이 <b>천간합('+MG.S[A.st]+'·'+MG.S[B.st]+')</b>이에요. 처음 만났을 때부터 묘하게 끌리는, 자석 같은 사이로 봐요. ':'')+(e[0]==='saeng'?'한쪽이 다른 쪽을 자연스럽게 채워 줘서, 곁에 있으면 편안해지는 끌림이에요.':e[0]==='bihwa'?'말이 잘 통하고 생각이 비슷해서, 친구처럼 시작해 연인이 되기 쉬운 끌림이에요.':'나와 다른 점이 신기하고 자극이 되는 끌림이에요. 서로에게 없는 걸 가진 사이예요.')+'</p>'
    +'<h3>⚡ 싸울 때 각자의 패턴</h3><p><b>나('+MG.DM[A.st].n+')</b> — '+FIGHT[MG.el(A.st)]+'<br><b>상대('+MG.DM[B.st].n+')</b> — '+FIGHT[MG.el(B.st)]+'</p>'
@@ -61,11 +61,14 @@ function run(scroll){var A=bd('ga'),B=bd('gb');if(!A||!B){if(scroll)alert('두 �
    +MG.payBox('gh',{kicker:'✦ 두 사람 전용',title:nmA+' × '+nmB+' 상세 궁합 열기',items:['💘 끌림의 이유와 천간합 여부','⚡ 싸울 때 패턴 · 🕊️ 맞춤 화해법','📅 2027년 함께 좋은 달·다툼 주의 달','🔁 같은 기기에서 다른 사람과도 다시 보기'],cta:'상세 궁합 열기'});
   MG.sticky('💞 '+s+'점의 이유, 상세 궁합 보기');MG.ev('mg_gh_paywall');
  }
- MG.$('out').innerHTML=h;if(scroll)MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_gh',{score:s});window._s=s;}
+ window._pair=nmA+' × '+nmB;MG.$('out').innerHTML=h;if(scroll)MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_gh',{score:s});window._s=s;}
 function invite(){var v=MG.$('ga').value;var code=btoa(v.split('-').reverse().join('.')).replace(/=/g,'');MG.share('나랑 궁합 볼래? 💞','내 생일은 넣어 뒀어! 네 생일만 넣으면 우리 궁합 점수가 나와 💞',location.origin+'/gunghap?i='+code);MG.ev('mg_gh_invite');}
+function card(){var s=window._s;MG.shareCard({img:'/img/p-gh.webp',kicker:'생년월일 궁합',title:s+'점',sub:window._pair||'',lines:['우리 궁합 점수 '+s+'점!','너희도 해 봐 💞'],path:'/gunghap'},'우리 궁합 '+s+'점 나왔어! 너희도 해봐 💞','https://mongle-fortune.pages.dev/gunghap?from=share');}
+function enc(v){return btoa(v.split('-').reverse().join('.')).replace(/=/g,'');}
+function reply(){MG.share('우리 궁합 '+window._s+'점!','네가 보낸 궁합 링크로 봤어 — 우리 궁합 '+window._s+'점 💞 눌러서 확인해 봐',location.origin+'/gunghap?i='+enc(MG.$('gb').value)+'&j='+enc(MG.$('ga').value));MG.ev('mg_gh_reply');}
 function sh(){MG.share('우리 궁합 '+window._s+'점','우리 궁합 '+window._s+'점 나왔어! 너희도 해봐 💞',location.origin+'/gunghap');MG.ev('mg_share',{page:'gunghap'});}
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();var inv=new URLSearchParams(location.search).get('i');
- if(inv){try{var d=atob(inv).split('.').reverse().join('-');if(MG.parse(d)){MG.$('gb').value=d;MG.$('out').insertAdjacentHTML('beforebegin','<div class="card center fade" style="background:#fff5f8"><b>💌 친구가 궁합 보자고 링크를 보냈어요!</b><p class="note">친구 생일은 이미 들어가 있어요. 위의 <b>나</b> 칸에 내 생일만 넣으면 끝!</p></div>');MG.ev('mg_gh_invited');MG.fillBirth('ga','gaLate');if(MG.$('ga').value)run(false);return;}}catch(e){}}
+ if(inv){try{var d=atob(inv).split('.').reverse().join('-');if(MG.parse(d)){MG.$('gb').value=d;window._invited=1;var jj=new URLSearchParams(location.search).get('j');if(jj){try{var d2=atob(jj).split('.').reverse().join('-');if(MG.parse(d2)){MG.$('ga').value=d2;window._invited=0;MG.$('out').insertAdjacentHTML('beforebegin','<div class="card center fade" style="background:#fff5f8"><b>💌 친구가 궁합 결과를 알려 왔어요!</b></div>');run(false);return;}}catch(e){}}MG.$('out').insertAdjacentHTML('beforebegin','<div class="card center fade" style="background:#fff5f8"><b>💌 친구가 궁합 보자고 링크를 보냈어요!</b><p class="note">친구 생일은 이미 들어가 있어요. 위의 <b>나</b> 칸에 내 생일만 넣으면 끝!</p></div>');MG.ev('mg_gh_invited');MG.fillBirth('ga','gaLate');if(MG.$('ga').value)run(false);return;}}catch(e){}}
  MG.fillBirth('ga','gaLate');var b=MG.load('mg-gb');if(b)MG.$('gb').value=b;if(MG.$('ga').value&&MG.$('gb').value)run(false);});
 </script>'''
     return page('/gunghap', '무료 궁합 보기 — 생년월일 사주 궁합 점수 | 몽글운세', '두 사람의 생년월일로 보는 무료 궁합. 일간 오행 상생·상극, 일지와 띠의 육합·삼합·충·원진까지 점수로 알려 드려요.', '무료 궁합 💞 우리 몇 점?', body, js, faq, [('궁합', '/gunghap')], og_title='우리 궁합 몇 점일까? 💞', kw='무료 궁합,궁합 보기,사주 궁합,띠 궁합,생년월일 궁합')

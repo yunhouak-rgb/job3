@@ -17,8 +17,9 @@ MG.ten=function(ds,ms){var de=MG.el(ds),me=MG.el(ms),same=(ds%2)===(ms%2);
  if((me+2)%5===de)return same?'pyeongwan':'jeonggwan';
  return same?'pyeonin':'jeongin';};
 MG.TENK={bigyeon:'비견',geopjae:'겁재',siksin:'식신',sanggwan:'상관',pyeonjae:'편재',jeongjae:'정재',pyeongwan:'편관',jeonggwan:'정관',pyeonin:'편인',jeongin:'정인'};
-// 띠: 입춘 기준 (2/2 이전 출생은 앞 해)
-MG.zodiac=function(y,m,d){var zy=y;if(m===1||(m===2&&d<=2))zy--;return((zy-4)%12+12)%12;};
+// 띠: 그해 입춘 날짜 기준 (입춘 당일은 새해 띠, 시각에 따라 다를 수 있음)
+MG.IPC=[1929,'445544554455445544554455444544454445444544454445444544454444444444444444444444444444444444443444344434443444344434443444344'];
+MG.zodiac=function(y,m,d){var zy=y,ip=+(MG.IPC[1][y-MG.IPC[0]]||4);if(m===1||(m===2&&d<ip))zy--;return((zy-4)%12+12)%12;};
 MG.parse=function(v){if(!v)return null;var p=v.split('-').map(Number);if(p.length!==3||!p[0]||p[0]<1900||p[0]>2030)return null;return p;};
 MG.ev=function(n,p){try{if(typeof gtag!=='undefined')gtag('event',n,p||{});}catch(e){}};
 MG.$=function(i){return document.getElementById(i);};
@@ -31,6 +32,20 @@ MG.share=function(title,text,url,cb){var u=url||location.href;var data={title:ti
 // 생일 기억하기 (다른 메뉴에서 다시 입력하지 않도록)
 MG.rememberBirth=function(v,late){MG.save('mg-birth',v);MG.save('mg-late',late?'1':'0');};
 MG.fillBirth=function(id,lateId){var v=MG.load('mg-birth');if(v&&MG.$(id)&&!MG.$(id).value)MG.$(id).value=v;if(lateId&&MG.$(lateId)&&MG.load('mg-late')==='1')MG.$(lateId).checked=true;return v;};
+// 생년월일 숫자 8자리 입력 (달력에서 연도를 찾아 넘길 필요 없이 19900515)
+MG.numBirth=function(el){var W=HTMLInputElement.prototype,D=Object.getOwnPropertyDescriptor(W,'value'),t=document.createElement('input');
+ t.type='text';t.inputMode='numeric';t.autocomplete='bday';t.className=el.className;t.id=el.id+'T';t.maxLength=10;t.placeholder='예) 19900515';t.setAttribute('aria-label','생년월일 8자리');
+ var fmt=function(s){return s.slice(0,4)+(s.length>4?'.'+s.slice(4,6):'')+(s.length>6?'.'+s.slice(6,8):'');};
+ var ok=function(s){if(s.length!==8)return'';var y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6),x=new Date(Date.UTC(y,m-1,d));if(y<1920||x.getUTCMonth()!==m-1||x.getUTCDate()!==d)return'';var iso=s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6);return el.max&&iso>el.max?'':iso;};
+ var set=function(s,ch){var v=ok(s),o=D.get.call(el);D.set.call(el,v);t.classList.toggle('bad',s.length===8&&!v);if(ch&&v&&v!==o)el.dispatchEvent(new Event('change',{bubbles:true}));};
+ t.addEventListener('input',function(){var s=t.value.replace(/\D/g,'').slice(0,8);t.value=fmt(s);set(s,true);});
+ t.addEventListener('blur',function(){var s=t.value.replace(/\D/g,'');if(s.length===6){s=(+s.slice(0,2)>new Date().getFullYear()%100?'19':'20')+s;if(ok(s)){t.value=fmt(s);set(s,true);}}});
+ t.addEventListener('focus',function(){if(!MG._bi){MG._bi=1;MG.ev('mg_birth_focus',{p:location.pathname});}});
+ t.addEventListener('keydown',function(e){if(e.key==='Enter'){t.blur();var c=el.closest('.card'),b=c&&c.querySelector('button.btn');if(b)b.click();}});
+ Object.defineProperty(el,'value',{configurable:true,get:function(){return D.get.call(el);},set:function(v){D.set.call(el,v);t.value=fmt((D.get.call(el)||'').replace(/\D/g,''));t.classList.remove('bad');}});
+ var l=document.querySelector('label[for="'+el.id+'"]');if(l)l.htmlFor=t.id;
+ t.value=fmt((D.get.call(el)||'').replace(/\D/g,''));el.type='hidden'===el.type?el.type:'date';el.style.display='none';el.tabIndex=-1;el.parentNode.insertBefore(t,el);};
+document.addEventListener('DOMContentLoaded',function(){if(document.documentElement.lang!=='ko')return;document.querySelectorAll('input[type=date][min="1920-01-01"]').forEach(function(e){try{MG.numBirth(e);}catch(x){}});});
 // 일간 10 성향
 MG.DM=[
  {n:'갑목',h:'甲',img:'큰 나무',e:'🌳',k:['곧은 소신','리더십','추진력'],t:'한번 정하면 쭉 밀고 나가는 큰 나무 같은 사람이에요. 앞에서 길을 내는 걸 좋아하고, 굽히는 건 잘 못 해요. 인정받을 때 가장 크게 자라요.',love:'좋아하면 직진해요. 대신 자존심을 건드리면 금방 서운해해요.',job:'기획·리더·창업처럼 판을 짜는 일'},
@@ -74,10 +89,13 @@ MG.P={
  love27:{n:'2027 연애·결혼운 리포트',s:'연애·결혼운',img:'p-love',price:4900,url:'https://www.latpeed.com/products/Bi2UF',h:['2725c621e2dc61614be9e7e6ecc5333aff11eb6dbe49eea6d7aaec1cb51c1d50'],page:'/love'},
  gh:{n:'궁합 상세 리포트',s:'궁합 상세',img:'p-gh',price:4900,url:'https://www.latpeed.com/products/A5j7S',h:['ef8015010043b6a748e5e7159a693c36a42eb9d5d6c6771119d8af465bb2e83e'],page:'/gunghap'},
  bj:{n:'사주 맞춤 행운 부적 (고화질)',s:'맞춤 부적',img:'mg-bok',price:2900,url:'https://www.latpeed.com/products/OLiRk',h:['0f6195d04ac4866fcb91f36a266470cf0179ce457207558545b2b086c8f0e427'],page:'/bujeok'},
+ gm:{n:'사주 맞춤 개명 이름 후보 리포트',s:'개명 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/pN3Zb',h:['8ca43f36c5e4281d4694b838ce860803a4c43b30744e7df2373eb1147aba46a8'],page:'/gaemyeong'},
+ nm:{n:'사주 맞춤 아기 이름 후보 리포트',s:'아기 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/BhH_V',h:['fac217301d18893a253cbd40cbec0b43f5ae828d30604848e9aa4fc45a078510'],page:'/naming'},
+ ny27s:{n:'2027 내 운 한 장 요약 카드',s:'2027 요약 카드',img:'p-ny27',price:1900,url:'https://www.latpeed.com/products/312Qe',h:['803bfbd00e0ddcb3f983a336c8442678cce0be6415278de6a3558e02532af6c9'],page:'/2027'},
  pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
 };
 MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
-MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||MG.P.pkg.h.indexOf(v)>=0))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;return false;};
+MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||(['ny27','love27','gh','pkg'].indexOf(k)>=0&&MG.P.pkg.h.indexOf(v)>=0)))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;if(k==='ny27s'&&MG.unlocked('ny27'))return true;return false;};
 MG.applyCode=async function(raw){var c=(raw||'').trim().toUpperCase();if(!c)return[];var h=await MG.hash(c),got=[];
  if(MG.P.pkg.h.indexOf(h)>=0){['ny27','love27','gh','pkg'].forEach(function(k){MG.save('mg-u-'+k,h);});got=['pkg'];}
  else Object.keys(MG.P).forEach(function(k){if(MG.P[k].h.indexOf(h)>=0){MG.save('mg-u-'+k,h);got.push(k);if(k==='ny27')MG.save('nf27-unlock',h);}});
@@ -116,3 +134,27 @@ MG.stars=function(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice
 /* 2027 월별 축 점수 [직장,재물,연애,대인] (신년운세와 같은 기준) */
 MG.TGS={jeonggwan:[5,3,4,4],pyeongwan:[3,2,3,2],jeongjae:[3,5,3,3],pyeonjae:[4,5,4,4],siksin:[4,4,4,4],sanggwan:[3,3,4,2],jeongin:[3,3,3,5],pyeonin:[2,2,2,3],bigyeon:[3,2,3,4],geopjae:[2,1,2,2]};
 MG.goodMonths=function(st,ax){var r=MG.M27.map(function(m){var v=MG.TGS[MG.ten(st,m[1])];return[m[0],ax<0?v.reduce(function(a,b){return a+b;},0):v[ax]];});var th=ax<0?16:4;return r.filter(function(x){return x[1]>=th;}).sort(function(a,b){return b[1]-a[1];}).slice(0,3).map(function(x){return x[0];}).sort(function(a,b){return a-b;});};
+/* ===== 레퍼럴: 결과 카드 이미지(스토리용 1080×1920) + 초대 선물 ===== */
+MG.card=async function(o){/* o={img, kicker, title, sub, lines:[], path} */
+ var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+ try{await document.fonts.load('80px Jua');}catch(e){}
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff0f5');g.addColorStop(.55,'#f1ecff');g.addColorStop(1,'#e6faf3');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(255,255,255,.6)';for(var i=0;i<30;i++){c.beginPath();c.arc((i*397)%W,(i*613)%H,6+(i*7)%16,0,7);c.fill();}
+ c.fillStyle='#fff';c.shadowColor='rgba(200,140,180,.25)';c.shadowBlur=40;var x=80,y=260,w=W-160,h=1300,r=60;
+ c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill();c.shadowColor='transparent';
+ c.textAlign='center';c.fillStyle='#d4567a';c.font='44px Jua';c.fillText(o.kicker||'몽글운세',W/2,200);
+ if(o.img){try{var im=await new Promise(function(r,j){var a=new Image();a.onload=function(){r(a);};a.onerror=j;a.src=o.img;});c.drawImage(im,W/2-230,300,460,460);}catch(e){}}
+ c.fillStyle='#4a3b52';c.font='92px Jua';c.fillText(o.title,W/2,880);
+ c.fillStyle='#8a7b91';c.font='48px Jua';if(o.sub)c.fillText(o.sub,W/2,960);
+ c.fillStyle='#4a3b52';c.font='44px Jua';(o.lines||[]).slice(0,5).forEach(function(t,i){c.fillText(t,W/2,1080+i*78);});
+ c.fillStyle='#ff6f91';c.font='52px Jua';c.fillText(o.cta||'너도 해 봐! 👉',W/2,1690);
+ c.fillStyle='#4a3b52';c.font='46px Jua';c.fillText('mongle-fortune.pages.dev'+(o.path||''),W/2,1770);
+ return cv;};
+MG.shareCard=async function(o,text,url){MG.ev('mg_card',{k:o.path||''});var cv=await MG.card(o);
+ cv.toBlob(function(b){var f=new File([b],'mongle-result.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:o.title,text:text+' '+url}).catch(function(){});}
+  else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();alert(o.saved||'결과 카드를 저장했어요. 인스타 스토리·카톡에 올려 보세요!');}},'image/png');};
+MG.inviteToast=function(){if(document.documentElement.lang!=='ko')return;var q=new URLSearchParams(location.search);if(!(q.get('i')||q.get('gift')||q.get('from')||q.get('r')))return;
+ if(MG.load('mg-invited'))return;MG.save('mg-invited','1');MG.save('nf27-shared','1');MG.ev('mg_invited_arrive',{p:location.pathname});
+ var t=document.createElement('div');t.className='toast fade';t.innerHTML='🎁 <b>친구 초대 선물</b> — 2027 신년운세 <b>4월 풀이</b>가 무료로 열렸어요! <a href="/2027">보러 가기 →</a>';document.body.appendChild(t);setTimeout(function(){t.remove();},9000);};
+document.addEventListener('DOMContentLoaded',function(){try{MG.inviteToast();}catch(e){}});

@@ -68,7 +68,7 @@ function run(scroll){var C=ctx();if(!C){if(scroll)alert('생년월일을 넣어 
 function sh(){MG.share('2027년 내 인연이 오는 달은?','2027년 인연이 오는 달이 '+window._n+'개래 💘 너도 봐봐',location.origin+'/love');}
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('lb','lbLate');var g=MG.load('mg-g');if(g){var el=document.querySelector('input[name=lg][value='+g+']');if(el)el.checked=true;}if(MG.$('lb').value)run(false);});
 </script>'''
-    return page('/love', '2027 연애운·결혼운 무료 — 생년월일 사주로 보는 인연 오는 달 | 몽글운세', '생년월일로 보는 2027년 연애운·결혼운. 나의 도화 여부, 연애 성향, 인연이 들어오는 달과 고백 타이밍, 이별수 주의 달까지 사주로 짚어 드려요.', '2027 연애·결혼운 💘 인연은 언제?', body, js, faq, [('연애·결혼운', '/love')], og_title='2027년, 내 인연이 오는 달은? 💘', kw='연애운,2027 연애운,결혼운 사주,재회운,도화살,연애운 사주 무료')
+    return page('/love', '2027 연애운·결혼운 무료 — 생년월일 사주로 보는 인연 오는 달 | 몽글운세', '생년월일로 무료로 보는 2027년 연애운·결혼운. 나의 도화 여부, 연애 성향, 인연이 들어오는 달과 고백 타이밍, 이별수 주의 달까지 사주로 짚어 드려요.', '2027 연애·결혼운 💘 인연은 언제?', body, js, faq, [('연애·결혼운', '/love')], og_title='2027년, 내 인연이 오는 달은? 💘', kw='연애운,2027 연애운,결혼운 사주,재회운,도화살,연애운 사주 무료')
 
 
 def shop():

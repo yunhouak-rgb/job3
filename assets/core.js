@@ -17,8 +17,9 @@ MG.ten=function(ds,ms){var de=MG.el(ds),me=MG.el(ms),same=(ds%2)===(ms%2);
  if((me+2)%5===de)return same?'pyeongwan':'jeonggwan';
  return same?'pyeonin':'jeongin';};
 MG.TENK={bigyeon:'비견',geopjae:'겁재',siksin:'식신',sanggwan:'상관',pyeonjae:'편재',jeongjae:'정재',pyeongwan:'편관',jeonggwan:'정관',pyeonin:'편인',jeongin:'정인'};
-// 띠: 입춘 기준 (2/2 이전 출생은 앞 해)
-MG.zodiac=function(y,m,d){var zy=y;if(m===1||(m===2&&d<=2))zy--;return((zy-4)%12+12)%12;};
+// 띠: 그해 입춘 날짜 기준 (입춘 당일은 새해 띠, 시각에 따라 다를 수 있음)
+MG.IPC=[1929,'445544554455445544554455444544454445444544454445444544454444444444444444444444444444444444443444344434443444344434443444344'];
+MG.zodiac=function(y,m,d){var zy=y,ip=+(MG.IPC[1][y-MG.IPC[0]]||4);if(m===1||(m===2&&d<ip))zy--;return((zy-4)%12+12)%12;};
 MG.parse=function(v){if(!v)return null;var p=v.split('-').map(Number);if(p.length!==3||!p[0]||p[0]<1900||p[0]>2030)return null;return p;};
 MG.ev=function(n,p){try{if(typeof gtag!=='undefined')gtag('event',n,p||{});}catch(e){}};
 MG.$=function(i){return document.getElementById(i);};
@@ -31,6 +32,20 @@ MG.share=function(title,text,url,cb){var u=url||location.href;var data={title:ti
 // 생일 기억하기 (다른 메뉴에서 다시 입력하지 않도록)
 MG.rememberBirth=function(v,late){MG.save('mg-birth',v);MG.save('mg-late',late?'1':'0');};
 MG.fillBirth=function(id,lateId){var v=MG.load('mg-birth');if(v&&MG.$(id)&&!MG.$(id).value)MG.$(id).value=v;if(lateId&&MG.$(lateId)&&MG.load('mg-late')==='1')MG.$(lateId).checked=true;return v;};
+// 생년월일 숫자 8자리 입력 (달력에서 연도를 찾아 넘길 필요 없이 19900515)
+MG.numBirth=function(el){var W=HTMLInputElement.prototype,D=Object.getOwnPropertyDescriptor(W,'value'),t=document.createElement('input');
+ t.type='text';t.inputMode='numeric';t.autocomplete='bday';t.className=el.className;t.id=el.id+'T';t.maxLength=10;t.placeholder='예) 19900515';t.setAttribute('aria-label','생년월일 8자리');
+ var fmt=function(s){return s.slice(0,4)+(s.length>4?'.'+s.slice(4,6):'')+(s.length>6?'.'+s.slice(6,8):'');};
+ var ok=function(s){if(s.length!==8)return'';var y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6),x=new Date(Date.UTC(y,m-1,d));if(y<1920||x.getUTCMonth()!==m-1||x.getUTCDate()!==d)return'';var iso=s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6);return el.max&&iso>el.max?'':iso;};
+ var set=function(s,ch){var v=ok(s),o=D.get.call(el);D.set.call(el,v);t.classList.toggle('bad',s.length===8&&!v);if(ch&&v&&v!==o)el.dispatchEvent(new Event('change',{bubbles:true}));};
+ t.addEventListener('input',function(){var s=t.value.replace(/\D/g,'').slice(0,8);t.value=fmt(s);set(s,true);});
+ t.addEventListener('blur',function(){var s=t.value.replace(/\D/g,'');if(s.length===6){s=(+s.slice(0,2)>new Date().getFullYear()%100?'19':'20')+s;if(ok(s)){t.value=fmt(s);set(s,true);}}});
+ t.addEventListener('focus',function(){if(!MG._bi){MG._bi=1;MG.ev('mg_birth_focus',{p:location.pathname});}});
+ t.addEventListener('keydown',function(e){if(e.key==='Enter'){t.blur();var c=el.closest('.card'),b=c&&c.querySelector('button.btn');if(b)b.click();}});
+ Object.defineProperty(el,'value',{configurable:true,get:function(){return D.get.call(el);},set:function(v){D.set.call(el,v);t.value=fmt((D.get.call(el)||'').replace(/\D/g,''));t.classList.remove('bad');}});
+ var l=document.querySelector('label[for="'+el.id+'"]');if(l)l.htmlFor=t.id;
+ t.value=fmt((D.get.call(el)||'').replace(/\D/g,''));el.type='hidden'===el.type?el.type:'date';el.style.display='none';el.tabIndex=-1;el.parentNode.insertBefore(t,el);};
+document.addEventListener('DOMContentLoaded',function(){if(document.documentElement.lang!=='ko')return;document.querySelectorAll('input[type=date][min="1920-01-01"]').forEach(function(e){try{MG.numBirth(e);}catch(x){}});});
 // 일간 10 성향
 MG.DM=[
  {n:'갑목',h:'甲',img:'큰 나무',e:'🌳',k:['곧은 소신','리더십','추진력'],t:'한번 정하면 쭉 밀고 나가는 큰 나무 같은 사람이에요. 앞에서 길을 내는 걸 좋아하고, 굽히는 건 잘 못 해요. 인정받을 때 가장 크게 자라요.',love:'좋아하면 직진해요. 대신 자존심을 건드리면 금방 서운해해요.',job:'기획·리더·창업처럼 판을 짜는 일'},

@@ -1,14 +1,14 @@
 import os, sys, re
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
-import p_main, p_2027, p_more, p_love, p_bujeok, p_zodiac, shutil
+import p_main, p_2027, p_more, p_love, p_bujeok, p_zodiac, p_extra, p_tojeong, p_column, p_naming, p_son, p_dream, p_cal, p_game, p_mse, p_tcard, p_guardian, intl, shutil
 
 OUT = os.environ.get('OUT', '/home/claude/mgit')
 shutil.copytree(os.path.join(os.path.dirname(__file__), '..', 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
 pages = {
     'index.html': p_main.index(), 'saju.html': p_main.saju(), 'today.html': p_main.today(),
     '2027.html': p_2027.ny2027(), 'gunghap.html': p_more.gunghap(), 'tarot.html': p_more.tarot(),
-    'test/love-animal.html': p_more.love_test(), 'love.html': p_love.love(), 'shop.html': p_love.shop(), **p_bujeok.pages(), **p_zodiac.pages(), 'about.html': p_more.about(), 'privacy.html': p_more.privacy(),
+    'test/love-animal.html': p_more.love_test(), 'love.html': p_love.love(), 'shop.html': p_love.shop(), **p_bujeok.pages(), **p_zodiac.pages(), **p_extra.pages(), **p_tojeong.pages(), **p_column.pages(), **p_naming.pages(), **p_son.pages(), **p_dream.pages(), **p_cal.pages(), **p_game.pages(), **p_mse.pages(), **p_tcard.pages(), **p_guardian.pages(), **intl.pages(), 'about.html': p_more.about(), 'privacy.html': p_more.privacy(),
 }
 NAVER = os.environ.get('NAVER_VERIFY', '')
 for fn, html in pages.items():
@@ -18,13 +18,36 @@ for fn, html in pages.items():
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(html)
 
-pri = {**{k: '0.8' for k in p_bujeok.pages()}, **{k: '0.7' for k in p_zodiac.pages()}, 'index.html': '1.0', '2027.html': '0.9', 'love.html': '0.9', 'shop.html': '0.6', 'saju.html': '0.9', 'gunghap.html': '0.9', 'today.html': '0.8', 'tarot.html': '0.8', 'test/love-animal.html': '0.7', 'about.html': '0.3', 'privacy.html': '0.2'}
+pri = {'tojeong.html': '0.9', 'naming.html': '0.9', 'gaemyeong.html': '0.9', 'son-eomneun-nal.html': '0.9', 'kkumhaemong.html': '0.9', 'calendar-2027.html': '0.9', 'unse-ppopgi.html': '0.9', 'manseryeok.html': '0.9', **{k: '0.7' for k in p_tcard.pages()}, 'lunar-converter.html': '0.9', **{k: '0.7' for k in p_dream.pages() if k.startswith('kkum/')}, **{k: '0.7' for k in p_column.pages()}, **{k: ('0.8' if k.endswith('index.html') else '0.7') for k in intl.pages()}, **{k: '0.8' for k in p_extra.pages()}, **{k: '0.8' for k in p_bujeok.pages()}, **{k: '0.7' for k in p_zodiac.pages()}, 'index.html': '1.0', '2027.html': '0.9', 'love.html': '0.9', 'shop.html': '0.6', 'saju.html': '0.9', 'gunghap.html': '0.9', 'today.html': '0.8', 'tarot.html': '0.8', 'test/love-animal.html': '0.7', 'test/guardian.html': '0.9', **{k: '0.6' for k in p_guardian.pages() if k.startswith('test/guardian/')}, 'about.html': '0.3', 'privacy.html': '0.2'}
+import json, hashlib, datetime
+LMF = os.path.join(os.path.dirname(__file__), '..', 'lastmod.json')
+try: LM = json.load(open(LMF))
+except Exception: LM = {}
+NOW = datetime.date.today().isoformat()
+def _norm(h): return re.sub(r'<meta name="naver-site-verification"[^>]*>', '', h)
 urls = []
 for fn, pr in pri.items():
-    loc = SITE + '/' + ('' if fn == 'index.html' else fn[:-5])
-    urls.append(f'<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>')
-open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>')
-open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+    loc = SITE + '/' + ('' if fn == 'index.html' else fn[:-10] if fn.endswith('/index.html') else fn[:-5])
+    hsh = hashlib.md5(_norm(pages[fn]).encode()).hexdigest()
+    if fn not in LM:
+        import subprocess
+        gd = subprocess.run(['git', '-C', OUT, 'log', '-1', '--format=%cs', '--', fn], capture_output=True, text=True).stdout.strip()
+        LM[fn] = [hsh, gd or NOW]
+    elif LM[fn][0] != hsh: LM[fn] = [hsh, NOW]
+    urls.append(f'<url><loc>{loc}</loc><lastmod>{LM[fn][1]}</lastmod><priority>{pr}</priority></url>')
+json.dump(LM, open(LMF, 'w'))
+SM = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>'
+open(os.path.join(OUT, 'sitemap.xml'), 'w').write(SM)
+open(os.path.join(OUT, 'sitemap-pages.xml'), 'w').write(SM)
+# RSS (네이버 서치어드바이저 RSS 제출용)
+items = []
+for fn in sorted([k for k in pri if k.startswith(('column/', 'kkum/', 'tarot-card/')) or k in ('manseryeok.html', 'lunar-converter.html', 'unse-ppopgi.html', 'calendar-2027.html', 'son-eomneun-nal.html')], key=lambda k: LM[k][1], reverse=True)[:60]:
+    h = pages[fn]; t = re.search(r'<title>(.*?)</title>', h).group(1); d = re.search(r'name="description" content="([^"]*)"', h).group(1)
+    loc = SITE + '/' + fn[:-5]
+    dt = datetime.datetime.fromisoformat(LM[fn][1]).strftime('%a, %d %b %Y 09:00:00 +0900')
+    items.append(f'<item><title>{t}</title><link>{loc}</link><guid>{loc}</guid><description>{d}</description><pubDate>{dt}</pubDate></item>')
+open(os.path.join(OUT, 'rss.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>몽글운세</title><link>' + SITE + '/</link><description>무료 운세·꿈해몽·타로·만세력</description><language>ko</language>' + ''.join(items) + '</channel></rss>')
+open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-pages.xml\n')
 nf = page('/404', '페이지를 찾을 수 없어요 | 몽글운세', '요청한 페이지가 없어요.', '앗, 길을 잃었어요 ☁️', '<section class="card center"><p>찾는 페이지가 없어요.</p><a class="btn" href="/">홈으로 가기</a></section>', '', None, None, app=False)
 nf=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',nf)
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(nf)

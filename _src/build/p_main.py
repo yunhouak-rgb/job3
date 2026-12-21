@@ -16,20 +16,24 @@ IMG = lambda n, c='tile-img', a='': f'<img src="/img/{n}.webp" class="{c}" alt="
 
 
 def index():
-    body = f'''<div class="center" style="margin-top:-10px">{IMG('mg-hi','hero-img','몽글이')}<p style="color:var(--sub);margin:0">생년월일 하나로 사주·궁합·신년운세를<br>몽글몽글 쉽게 풀어 드려요</p></div>
-<section class="card"><h2 class="mt0">🌙 생일만 넣고 바로 보기</h2>{BIRTH.format(id='hb')}
+    body = f'''<div class="center" style="margin-top:-14px"><p style="color:var(--sub);margin:0 0 12px">생년월일 하나로 사주·궁합·신년운세를 몽글몽글 쉽게</p></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+<a class="tile t-yel hcta" href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})">{IMG('p-ny27').replace('loading="lazy"','fetchpriority="high"')}<b>2027 신년운세</b><small>1~3월 무료로 바로</small></a>
+<a class="tile t-lav hcta" href="/test/guardian" onclick="MG.ev('mg_home_cta',{{p:'gd'}})">{IMG('z7')}<b>수호동물 테스트</b><small>1분 · 친구랑 궁합</small></a></div>
+<section class="card" id="me" style="display:none"></section>
+<section class="card" id="bx"><h2 class="mt0">🌙 생일만 넣고 바로 보기</h2>{BIRTH.format(id='hb')}
 <div style="margin-top:14px"><button class="btn w" onclick="go()">내 사주 동물 보기</button></div></section>
-<section><div class="grid g3">
-<a class="tile t-yel" href="/2027">{IMG('p-ny27')}<b>2027 신년운세 <span class="badge">HOT</span></b><small>정미년 월별 직장·재물·연애운</small></a>
-<a class="tile t-pink" href="/love">{IMG('p-love')}<b>연애·결혼운 <span class="badge">NEW</span></b><small>2027년 인연이 오는 달은?</small></a>
-<a class="tile t-lav" href="/gunghap">{IMG('p-gh')}<b>궁합 보기</b><small>두 사람 생일로 보는 궁합 점수</small></a>
-<a class="tile t-mint" href="/saju">{IMG('mg-ball')}<b>무료 사주풀이</b><small>내 일주 동물과 타고난 성격</small></a>
-<a class="tile t-yel" href="/today">{IMG('mg-hi')}<b>오늘의 운세</b><small>오늘 일진으로 보는 운세 점수</small></a>
-<a class="tile t-lav" href="/tarot">{IMG('mg-tarot')}<b>무료 타로</b><small>카드 한 장으로 오늘의 메시지</small></a>
-<a class="tile t-pink" href="/test/love-animal">{IMG('fox')}<b>연애 동물 테스트</b><small>연애할 때 나는 어떤 동물?</small></a>
-<a class="tile t-mint" href="/shop">{IMG('p-pkg')}<b>몽글 상점</b><small>리포트 3종 한 번에 보기</small></a>
-<a class="tile t-yel" href="/bujeok">{IMG('mg-bok')}<b>부적 만들기 <span class="badge">NEW</span></b><small>행운 부적 배경화면</small></a>
-</div></section>
+<section><h2 class="gh">🧧 2027 신년</h2><div class="grid g3"><a class="tile t-yel" href="/2027">{IMG('p-ny27')}<b>2027 신년운세 <span class="badge">HOT</span></b><small>월별 직장·재물·연애운</small></a><a class="tile t-yel" href="/tojeong">{IMG('mg-bok')}<b>2027 토정비결</b><small>144괘 중 내 괘는?</small></a><a class="tile t-pink" href="/love">{IMG('p-love')}<b>연애·결혼운</b><small>2027 인연이 오는 달</small></a><a class="tile t-mint" href="/son-eomneun-nal">{IMG('z1')}<b>2027 손없는날</b><small>이사 날짜 확인</small></a></div></section>
+<section><h2 class="gh">🐾 재미 테스트</h2><div class="grid g3"><a class="tile t-lav" href="/test/guardian">{IMG('z7')}<b>2027 수호동물 <span class="badge">NEW</span></b><small>친구랑 궁합까지</small></a><a class="tile t-pink" href="/test/love-animal">{IMG('fox')}<b>연애 동물 테스트</b><small>연애할 때 나는?</small></a><a class="tile t-yel" href="/test/past-life">{IMG('pl-king')}<b>조선 전생 테스트</b><small>나의 전생은?</small></a><a class="tile t-mint" href="/unse-ppopgi">{IMG('mg-tarot')}<b>운세 뽑기</b><small>하루 한 번 포춘쿠키</small></a></div></section>
+<section><h2 class="gh">💞 연애·궁합</h2><div class="grid g3"><a class="tile t-lav" href="/gunghap">{IMG('p-gh')}<b>궁합 보기</b><small>두 사람 궁합 점수</small></a><a class="tile t-pink" href="/name-gunghap">{IMG('mg-love')}<b>이름 궁합</b><small>획수로 보는 궁합</small></a><a class="tile t-yel" href="/tti-gunghap">{IMG('z6')}<b>띠 궁합표</b><small>12띠 한눈에</small></a><a class="tile t-lav" href="/reunion">{IMG('mg-sleep')}<b>재회운</b><small>다시 연락 닿는 달</small></a></div></section>
+<section><h2 class="gh">🌙 사주·만세력</h2><div class="grid g3"><a class="tile t-mint" href="/saju">{IMG('mg-ball')}<b>무료 사주풀이</b><small>일주 동물·타고난 성격</small></a><a class="tile t-yel" href="/today">{IMG('mg-hi')}<b>오늘의 운세</b><small>오늘 일진 점수</small></a><a class="tile t-lav" href="/manseryeok">{IMG('z4')}<b>무료 만세력</b><small>사주 여덟 글자·대운</small></a><a class="tile t-pink" href="/lunar-converter">{IMG('rabbit')}<b>음력 양력 변환</b><small>음력 생일 계산</small></a></div></section>
+<section><h2 class="gh">🔮 꿈해몽·타로</h2><div class="grid g3"><a class="tile t-lav" href="/kkumhaemong">{IMG('mg-sleep')}<b>꿈해몽 사전</b><small>꿈 48가지 풀이</small></a><a class="tile t-pink" href="/tarot">{IMG('mg-tarot')}<b>무료 타로</b><small>카드 한 장 메시지</small></a></div></section>
+<section><h2 class="gh">✍️ 이름·부적</h2><div class="grid g3"><a class="tile t-pink" href="/naming">{IMG('mg-love')}<b>사주 작명</b><small>아기 이름 추천</small></a><a class="tile t-lav" href="/gaemyeong">{IMG('bj-wish')}<b>개명 이름 추천</b><small>지금 이름 진단</small></a><a class="tile t-yel" href="/bujeok">{IMG('bj-money')}<b>부적 만들기</b><small>행운 배경화면</small></a><a class="tile t-mint" href="/shop">{IMG('p-pkg')}<b>몽글 상점</b><small>리포트 모아 보기</small></a></div></section>
+'''
+    body += f'''<section class="card"><h2 class="mt0">🔥 많이 찾는 글</h2><ul class="lk">
+<li><a href="/column/gunghap-howto">궁합 보는법 — 12띠 궁합표·원진살 띠</a></li><li><a href="/manseryeok">무료 만세력 — 사주 여덟 글자·대운</a></li><li><a href="/column/tarot-meaning">타로카드 의미 총정리 (메이저 22장)</a></li><li><a href="/column/dongji-2026">2026 동지 날짜·시간, 올해는 중동지</a></li><li><a href="/column/sunrise-2027">2027 새해 일출 시간 지역별</a></li><li><a href="/lunar-converter">음력 양력 변환기 (음력 생일 계산)</a></li><li><a href="/kkumhaemong">꿈해몽 풀이사전 48가지</a></li><li><a href="/column/seollal-2027">2027 설날 연휴 총정리</a></li></ul>
+<p style="margin:8px 0 0"><b>인기 꿈해몽</b> {' '.join(f'<a class="tag soso" href="/kkum/{a}">{b}</a>' for a, b in [('die','죽는 꿈'),('teeth','이빨 빠지는 꿈'),('poop','똥꿈'),('snake','뱀꿈'),('pig','돼지꿈'),('mom','엄마 꿈'),('shoes','신발 꿈'),('ex','전남친 꿈'),('cry','우는 꿈'),('fight','싸우는 꿈')])}</p>
+<p style="margin:8px 0 0"><b>타로카드 의미</b> {' '.join(f'<a class="tag soso" href="/tarot-card/{a}">{b}</a>' for a, b in [('death','죽음'),('tower','탑'),('devil','악마'),('lovers','연인'),('star','별'),('sun','태양'),('moon','달'),('fool','바보')])}</p></section>
 <section class="card prose"><h2 class="mt0">몽글운세는 이렇게 봐요</h2>
 <p>사주는 태어난 날의 천간과 지지(일주)를 중심으로 풀어요. 일주는 60가지가 있어서 같은 띠라도 사람마다 결과가 달라져요. 몽글운세는 생년월일로 일주를 계산하고, 그 일주와 2027년(정미년)·이달·오늘의 기운이 어떤 관계인지 십신으로 읽어 쉬운 말로 풀어 드려요.</p>
 <p>궁합은 두 사람의 일간 오행이 서로 살려 주는지(상생), 같은지(비화), 누르는지(상극)를 보고, 일지와 띠의 합·충·원진을 더해 점수로 보여 드려요. 연애·결혼운은 배우자를 뜻하는 글자와 도화가 2027년 어느 달에 들어오는지 짚어 드려요.</p>
@@ -39,14 +43,16 @@ def index():
            ('음력 생일만 알아요.', '입력은 양력 기준이에요. 음력 생일은 양력으로 바꿔서 넣어 주세요. 같은 음력 날짜라도 해마다 양력 날짜가 달라요.'),
            ('입력한 생일은 저장되나요?', '서버로 보내지 않아요. 다른 메뉴에서 다시 입력하지 않도록 내 기기(브라우저)에만 잠깐 기억해요.')]
     js = '''<script>
-document.addEventListener('DOMContentLoaded',function(){MG.fillBirth('hb','hbLate');});
+document.addEventListener('DOMContentLoaded',function(){var v=MG.fillBirth('hb','hbLate');if(v&&MG.parse(v)){var p=MG.parse(v),late=MG.load('mg-late')==='1',q='?b='+v+(late?'&late=1':'');
+ MG.$('me').innerHTML='<h2 class="mt0">📌 '+p[0]+'.'+('0'+p[1]).slice(-2)+'.'+('0'+p[2]).slice(-2)+' 생일로 바로 보기</h2><div class="grid g3" style="grid-template-columns:repeat(3,1fr)"><a class="tile t-yel" href="/today'+q+'" onclick="MG.ev(\\'mg_home_me\\',{p:\\'today\\'})"><b>☀️ 오늘의 운세</b></a><a class="tile t-pink" href="/2027" onclick="MG.ev(\\'mg_home_me\\',{p:\\'ny27\\'})"><b>🧧 2027 운세</b></a><a class="tile t-mint" href="/saju'+q+'" onclick="MG.ev(\\'mg_home_me\\',{p:\\'saju\\'})"><b>🌙 내 사주</b></a></div><p class="note center" style="margin:8px 0 0"><a href="#" onclick="MG.$(\\'bx\\').style.display=\\'\\';MG.$(\\'me\\').style.display=\\'none\\';return false">다른 생일로 보기</a></p>';
+ MG.$('me').style.display='';MG.$('bx').style.display='none';}});
 function go(){var v=MG.$('hb').value;if(!MG.parse(v)){alert('생년월일을 넣어 주세요');return;}MG.rememberBirth(v,MG.$('hbLate').checked);MG.ev('mg_home_go');location.href='/saju?b='+v+(MG.$('hbLate').checked?'&late=1':'');}
 </script>'''
-    return page('/', '몽글운세 — 무료 사주·궁합·2027 신년운세·연애운·타로', '생년월일만 넣으면 무료 사주풀이, 궁합 점수, 2027 신년운세, 연애·결혼운, 오늘의 운세, 타로까지. 귀엽고 쉽게 풀어 주는 몽글운세.', '귀여운 무료 운세, 몽글운세', body, js, faq, None, app=False, kw='무료 운세,무료 사주,궁합,2027 신년운세,연애운,타로')
+    return page('/', '무료 사주·오늘의 운세·궁합 — 2027 신년운세 무료 사이트 | 몽글운세', '회원가입 없이 쓰는 무료 사주 사이트. 생년월일만 넣으면 무료 사주풀이, 오늘의 운세, 궁합 점수, 2027 신년운세, 토정비결, 꿈해몽, 타로까지 바로 봐요.', '귀여운 무료 운세, 몽글운세', body, js, faq, None, app=False, kw='무료 사주,무료 사주 사이트,오늘의 운세,궁합,신년운세 무료,2027 신년운세,무료 운세,타로')
 
 
 def saju():
-    body = f'''<section class="card">{BIRTH.format(id='sb')}<div style="margin-top:14px"><button class="btn w" onclick="run()">내 사주 동물 보기 🌙</button></div></section>
+    body = f'''<section class="card"><p class="mt0" style="margin-bottom:10px">무료 사주풀이: 생년월일만 넣으면 내 일주와 타고난 성격·연애·잘 맞는 일을 바로 풀어 드려요. 사주팔자 여덟 글자 전체는 <a href="/manseryeok">만세력</a>에서 볼 수 있어요.</p>{BIRTH.format(id='sb')}<div style="margin-top:14px"><button class="btn w" onclick="run()">내 사주 동물 보기 🌙</button></div></section>
 <div id="out"></div>
 <section class="card prose"><h2 class="mt0">일주로 보는 무료 사주풀이란?</h2>
 <p>사주팔자는 태어난 해·달·날·시를 각각 천간과 지지 두 글자로 적은 여덟 글자예요. 이 가운데 <b>태어난 날의 두 글자(일주)</b>가 나 자신을 가장 잘 보여 준다고 봐요. 일주의 위 글자(일간)는 타고난 성향, 아래 글자(일지)는 속마음과 가까운 관계를 보여 줘요.</p>
@@ -69,16 +75,17 @@ function run(){var v=MG.$('sb').value,p=MG.parse(v);if(!p){alert('생년월일�
  +'<h3>💗 연애할 때</h3><p>'+dm.love+'</p><h3>💼 잘 맞는 일</h3><p>'+dm.job+'</p>'
  +'<h3>🍀 기운을 채워 주는 색</h3><p><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:'+MG.ELC[gen]+';vertical-align:middle"></span> <b>'+MG.ELCN[gen]+'</b> — 일간 '+MG.EL[e]+'을(를) 살려 주는 '+MG.EL[gen]+' 기운의 색이에요.</p>'
  +'<p class="note">띠: '+MG.ANI[zb][0]+' '+MG.ANI[zb][1]+'띠 (입춘 기준, 2월 2일 이전 출생은 앞 해 띠로 봤어요)</p>'
- +'<div class="row" style="margin-top:12px"><button class="btn ghost" style="flex:1" onclick="sh()">결과 공유하기</button><a class="btn" style="flex:1" href="/gunghap">궁합 보러 가기</a></div></div>'
+ +'<div class="row" style="margin-top:12px"><button class="btn share" style="flex:1" onclick="card()">📸 결과 카드 저장·공유</button><button class="btn ghost" style="flex:1" onclick="sh()">링크 보내기</button></div><a class="btn w" style="margin-top:8px" href="/gunghap">친구랑 궁합 보러 가기 💞</a></div>'
  +'<div class="card"><h3>✨ '+nm+'의 2027년이 궁금하다면</h3><div class="grid">'
  +'<a class="tile t-yel" href="/2027" onclick="MG.ev(\\'mg_saju_to\\',{p:\\'ny27\\'})">'+MG.img('p-ny27','tile-img')+'<b>2027 신년운세</b><small>1~3월 무료 · 운이 강한 달</small></a>'
  +'<a class="tile t-pink" href="/love" onclick="MG.ev(\\'mg_saju_to\\',{p:\\'love27\\'})">'+MG.img('p-love','tile-img')+'<b>연애·결혼운</b><small>2027 인연이 오는 달</small></a></div></div>';
  MG.$('out').innerHTML=h;MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_saju',{ilju:nm});
- window._r=nm+' '+MG.animal(st,br);}
-function sh(){MG.share('내 일주 동물은 '+window._r,'나는 '+window._r+'래! 너는 무슨 동물이야?',location.origin+'/saju');MG.ev('mg_share',{page:'saju'});}
+ window._r=nm+' '+MG.animal(st,br);window._c={br:br,nm:nm,an:MG.animal(st,br),k:dm.k};}
+function card(){var c=window._c;MG.shareCard({img:'/img/z'+c.br+'.webp',kicker:'나의 일주 동물',title:c.an,sub:c.nm,lines:c.k.map(function(x){return '#'+x;})},'나는 '+c.an+'래! 너는 무슨 동물이야?','https://mongle-fortune.pages.dev/saju?from=share');}
+function sh(){MG.share('내 일주 동물은 '+window._r,'나는 '+window._r+'래! 너는 무슨 동물이야?',location.origin+'/saju?from=share');MG.ev('mg_share',{page:'saju'});}
 document.addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search);if(q.get('b')){MG.$('sb').value=q.get('b');if(q.get('late'))MG.$('sbLate').checked=true;run();}else MG.fillBirth('sb','sbLate');});
 </script>'''
-    return page('/saju', '무료 사주풀이 — 생년월일로 보는 내 일주 동물과 성격 | 몽글운세', '생년월일만 넣으면 60일주 중 내 일주와 일주 동물, 타고난 성격·연애 스타일·잘 맞는 일을 무료로 풀어 드려요.', '무료 사주풀이 🌙 내 일주 동물은?', body, js, faq, [('무료 사주', '/saju')], kw='무료 사주,사주풀이,일주,일주 동물,무료 사주풀이')
+    return page('/saju', '무료 사주 — 생년월일 사주풀이, 내 일주 동물과 성격 | 몽글운세', '무료 사주풀이: 생년월일만 넣으면 60일주 중 내 일주와 일주 동물, 타고난 성격·연애 스타일·잘 맞는 일을 무료로 풀어 드려요.', '무료 사주풀이 🌙 내 일주 동물은?', body, js, faq, [('무료 사주', '/saju')], kw='무료 사주,사주,사주풀이,무료 사주풀이,사주 보기,일주,일주 동물')
 
 
 TODAY_T = {
@@ -97,7 +104,7 @@ TODAY_T = {
 
 def today():
     tj = json.dumps(TODAY_T, ensure_ascii=False)
-    body = f'''<section class="card">{BIRTH.format(id='tb')}<div style="margin-top:14px"><button class="btn w" onclick="run()">오늘 운세 보기 ☀️</button></div></section>
+    body = f'''<section class="card"><p class="mt0" style="margin-bottom:10px">오늘의 운세를 무료로, 띠별이 아니라 <b>내 생년월일</b>로 봐요. 회원가입 없이 바로 나와요.</p>{BIRTH.format(id='tb')}<div style="margin-top:14px"><button class="btn w" onclick="run()">오늘 운세 보기 ☀️</button></div></section>
 <div id="out"></div>
 <section class="card prose"><h2 class="mt0">오늘의 운세는 어떻게 계산하나요?</h2>
 <p>날마다 그날을 대표하는 두 글자(일진)가 있어요. 몽글운세는 내 일간과 오늘 일진의 천간이 어떤 관계인지 십신(비견·식신·정재 등 10가지)으로 읽어서 총운·금전·연애·일 점수로 보여 드려요.</p>

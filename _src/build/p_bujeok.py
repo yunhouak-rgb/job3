@@ -91,7 +91,7 @@ def sub(k):
 <p>생년월일을 넣으면 내 일주 동물과 행운의 색, 2027년 {lab}까지 담은 사주 맞춤 {n}이 돼요. 다른 부적이 필요하면 <a href="/bujeok">부적 만들기 전체</a>에서 골라 보세요.</p>
 <p class="note">재미와 응원을 위한 콘텐츠예요. 효과를 보장하지 않아요.</p></section>'''
     faq = [(f'{n}는 무료인가요?', f'네. 이름과 소원을 넣은 {n} 배경화면은 무료로 만들 수 있어요.'), ('사주 맞춤 부적은 무엇이 다른가요?', '고화질에 하단 문구가 없고, 내 일주 동물·행운의 색·2027년 좋은 달이 들어가요.')]
-    return page(f'/bujeok-{k}', f'{title} | 몽글운세', desc, f'{n} 만들기 ✨', body, _js(k), faq, [('부적 만들기', '/bujeok'), (n, f'/bujeok-{k}')], kw=kw)
+    return page(f'/bujeok-{k}', f'{title} | 몽글운세', desc if len(desc)>=60 else desc+' 이름과 소원만 넣으면 무료로 저장할 수 있어요.', f'{n} 만들기 ✨', body, _js(k), faq, [('부적 만들기', '/bujeok'), (n, f'/bujeok-{k}')], kw=kw)
 
 
 def pages():
