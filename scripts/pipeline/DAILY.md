@@ -37,3 +37,4 @@ cd job3-site && git config user.name yunhouak-rgb && git config user.email yunho
 ## 발행 기록
 - 2026-12-19 청년미래적금(youth-future-savings), K패스(kpass-modu-card), 연봉 실수령액표 2027, 2027 4대보험 요율표
 - 2026-12-20 국민취업지원제도 2027 갱신 / 블로그 원고: 청년미래적금·K패스·국민취업지원제도
+- 2026-12-22 중소기업 소득세 감면(sme-income-tax-reduction) / 블로그 원고: 중소기업 소득세 감면
