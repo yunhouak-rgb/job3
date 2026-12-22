@@ -1529,3 +1529,8 @@ cd job3-site && cat OPERATIONS.md
 - 「면접관 노트」 → 「인사팀 노트」(@insateam_note, ID 동일 UCHQmH0YqdrUZS5ospnGSNhw). 채용·교육·조직문화 전반
 - 배너 교체, 설명 변경, 프로필 링크 → https://jobok.co.kr/tools?utm_source=youtube
 - 업로드 대기: 심리적 안전감 3분 본편(가로), 면접 쇼츠 2·3화. 하루 업로드 한도 → 전화 인증 또는 24시간 대기
+
+## 2026-12-22 (13) 인사팀 노트 롱폼·인스타 개편
+- 유튜브 롱폼 공개: https://youtu.be/3ARw2cHRCjY (심리적 안전감 3분 15초, 맞춤 썸네일, 재생목록 '조직문화·리더십', AI 사용 표시). 채널 전화 인증 완료
+- 인스타 @2345hang.si(행시 계정, 게시물 2개) → @insateam_note '인사팀 노트 | 채용·교육·조직문화'. 기존 게시물 2개 삭제(운영자 요청), 프로필 사진·소개 교체
+- 첫 릴스: https://www.instagram.com/insateam_note/reel/DhP54Q4zh4X/ (면접 쇼츠 1화, AI 레이블). 반응 보고 다음 편 결정
