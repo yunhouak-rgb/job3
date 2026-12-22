@@ -1,7 +1,6 @@
 name: Deploy mongle-fortune
+# CLOUDFLARE_API_TOKEN 시크릿이 없어 자동 실행은 꺼 둠. 시크릿을 넣으면 push 트리거를 되살린다.
 on:
-  push:
-    branches: [mongle-site]
   workflow_dispatch:
 jobs:
   deploy:
