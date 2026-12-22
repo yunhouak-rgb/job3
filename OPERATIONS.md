@@ -1497,3 +1497,9 @@ cd job3-site && cat OPERATIONS.md
 - 제목만: 주휴수당 계산기 2027, 실업급여 계산기 2027·2026, 자소서 복붙 재사용 기준
 - 개통일은 '1월 15일(금) 예정'으로만 표기. 국세청 공지가 나오면 바로 확정 표기로 교체
 - 재측정: 2027-01-05(계산기 사용 수), 2027-01-20(연말정산 묶음 네이버·구글 세션), 다른 제목은 2027-01-22
+
+## 2026-12-22 (9) 유튜브 「면접관 노트」 개설
+- 채널 @interviewer_note (UCHQmH0YqdrUZS5ospnGSNhw), 프로필 링크는 /tools/interview-review?utm_source=youtube
+- 1화 공개: https://youtube.com/shorts/Nd3xRGTDm1o (면접관이 아무것도 안 적는 답변)
+- 신규 채널 하루 업로드 한도로 2·3화는 12/23, 12/24 이후 순차 업로드. 업로드 때 'AI 사용' 항목은 '예'(음성이 AI)
+- 판단 시점: 4주·12편 뒤 utm_source=youtube 세션
