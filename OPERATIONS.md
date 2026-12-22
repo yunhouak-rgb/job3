@@ -1503,3 +1503,8 @@ cd job3-site && cat OPERATIONS.md
 - 1화 공개: https://youtube.com/shorts/Nd3xRGTDm1o (면접관이 아무것도 안 적는 답변)
 - 신규 채널 하루 업로드 한도로 2·3화는 12/23, 12/24 이후 순차 업로드. 업로드 때 'AI 사용' 항목은 '예'(음성이 AI)
 - 판단 시점: 4주·12편 뒤 utm_source=youtube 세션
+
+## 2026-12-22 (10) www 연결
+- www.jobok.co.kr DNS가 없어 열리지 않던 문제 해결: Pages 맞춤 도메인 추가(CNAME www → job3-asn.pages.dev) + 리디렉션 규칙 'http*://www.jobok.co.kr/*' → 'https://jobok.co.kr/${2}' 301
+- 확인: 첫 화면, 글, 주소 뒤 값이 붙은 도구, ads.txt 모두 본 주소로 301. 본 주소는 그대로 200
+- 애드센스(ca-pub-8590540653325105) 상태는 yunhouak 계정에 권한이 없어 확인 못 함
