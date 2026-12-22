@@ -92,10 +92,11 @@ MG.P={
  gm:{n:'사주 맞춤 개명 이름 후보 리포트',s:'개명 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/pN3Zb',h:['8ca43f36c5e4281d4694b838ce860803a4c43b30744e7df2373eb1147aba46a8'],page:'/gaemyeong'},
  nm:{n:'사주 맞춤 아기 이름 후보 리포트',s:'아기 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/BhH_V',h:['fac217301d18893a253cbd40cbec0b43f5ae828d30604848e9aa4fc45a078510'],page:'/naming'},
  ny27s:{n:'2027 내 운 한 장 요약 카드',s:'2027 요약 카드',img:'p-ny27',price:1900,url:'https://www.latpeed.com/products/312Qe',h:['803bfbd00e0ddcb3f983a336c8442678cce0be6415278de6a3558e02532af6c9'],page:'/2027'},
+ fam:{n:'2027 가족 신년운세 리포트 (6명까지)',s:'가족 신년운세',img:'tg-read',price:9900,url:'https://www.latpeed.com/products/rLWSZ',h:['b00eb4813ab05ffcc4a9953dbf30a5af89163774d448c49b8f5f05bb7738fffb'],page:'/family'},
  pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
 };
 MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
-MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||(['ny27','love27','gh','pkg'].indexOf(k)>=0&&MG.P.pkg.h.indexOf(v)>=0)))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;if(k==='ny27s'&&MG.unlocked('ny27'))return true;return false;};
+MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||(['ny27','love27','gh','pkg'].indexOf(k)>=0&&MG.P.pkg.h.indexOf(v)>=0)))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;if(k==='ny27s'&&MG.unlocked('ny27'))return true;if(k==='ny27'&&MG.unlocked('fam'))return true;return false;};
 MG.applyCode=async function(raw){var c=(raw||'').trim().toUpperCase();if(!c)return[];var h=await MG.hash(c),got=[];
  if(MG.P.pkg.h.indexOf(h)>=0){['ny27','love27','gh','pkg'].forEach(function(k){MG.save('mg-u-'+k,h);});got=['pkg'];}
  else Object.keys(MG.P).forEach(function(k){if(MG.P[k].h.indexOf(h)>=0){MG.save('mg-u-'+k,h);got.push(k);if(k==='ny27')MG.save('nf27-unlock',h);}});
@@ -111,7 +112,7 @@ MG.payBox=function(k,o){var p=MG.P[k],others=['ny27','love27','gh'].filter(funct
   +'<ul class="pay-list">'+o.items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'
   +(o.seasonal?'<p class="pay-season">⏰ '+o.seasonal+'</p>':'')
   +btn+'<div id="res-'+k+'"></div>'
-  +'<a class="bundle" href="/shop" onclick="MG.ev(\'mg_bundle_click\',{from:\''+k+'\'})">'+MG.img('p-pkg','',' ')+'<span><b>3종 한 번에 '+MG.won(pk.price)+'</b><small>신년운세+연애·결혼운+궁합 상세 · 따로 사면 '+MG.won(sum)+'</small></span><i>›</i></a>'
+  +(k==='fam'?'':'<a class="bundle" href="/shop" onclick="MG.ev(\'mg_bundle_click\',{from:\''+k+'\'})">'+MG.img('p-pkg','',' ')+'<span><b>3종 한 번에 '+MG.won(pk.price)+'</b><small>신년운세+연애·결혼운+궁합 상세 · 따로 사면 '+MG.won(sum)+'</small></span><i>›</i></a>')
   +'<details class="codebox"><summary>이미 구매했어요 (이용 코드 입력)</summary><div class="row"><input class="in" id="code-'+k+'" placeholder="이용 코드" style="flex:1"><button class="btn" onclick="MG.codeBtn(\''+k+'\')">열기</button></div><div class="note" id="cmsg-'+k+'"></div></details>'
   +'<p class="note">재미로 보는 콘텐츠예요. 디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있어요.</p></div>';};
 MG.codeBtn=async function(k){var g=await MG.applyCode(MG.$('code-'+k).value);if(g.length){location.reload();}else MG.$('cmsg-'+k).textContent='코드를 다시 확인해 주세요.';};
@@ -157,4 +158,6 @@ MG.shareCard=async function(o,text,url){MG.ev('mg_card',{k:o.path||''});var cv=a
 MG.inviteToast=function(){if(document.documentElement.lang!=='ko')return;var q=new URLSearchParams(location.search);if(!(q.get('i')||q.get('gift')||q.get('from')||q.get('r')))return;
  if(MG.load('mg-invited'))return;MG.save('mg-invited','1');MG.save('nf27-shared','1');MG.ev('mg_invited_arrive',{p:location.pathname});
  var t=document.createElement('div');t.className='toast fade';t.innerHTML='🎁 <b>친구 초대 선물</b> — 2027 신년운세 <b>4월 풀이</b>가 무료로 열렸어요! <a href="/2027">보러 가기 →</a>';document.body.appendChild(t);setTimeout(function(){t.remove();},9000);};
+/* 가족 리포트 선물 링크: /2027#g=<호칭·생일>.<확인값> — 그 생일의 신년운세만 열린다 */
+MG.readGift=async function(){var m=location.hash.match(/^#g=([\w-]+)\.([0-9a-f]{16})$/);if(!m)return null;try{if((await MG.hash(m[1]+'|'+MG.P.fam.h[0])).slice(0,16)!==m[2])return null;var s=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),o=JSON.parse(new TextDecoder().decode(Uint8Array.from(s,function(c){return c.charCodeAt(0);})));return MG.parse(o.b)?{n:String(o.n||'').slice(0,6),b:o.b}:null;}catch(e){return null;}};
 document.addEventListener('DOMContentLoaded',function(){try{MG.inviteToast();}catch(e){}});
