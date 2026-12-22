@@ -43,3 +43,4 @@ cd job3-site && git config user.name yunhouak-rgb && git config user.email yunho
 - 2026-12-20 국민취업지원제도 2027 갱신 / 블로그 원고: 청년미래적금·K패스·국민취업지원제도
 - 2026-12-22 중소기업 소득세 감면(sme-income-tax-reduction) / 블로그 원고: 중소기업 소득세 감면
 - 2026-12-22 국민역량계좌(national-competency-account, 당일 발표 선점) / 실업급여 3편·퇴직금 계산기 2027 전환
+- 2026-12-23 배우자 출산휴가(spouse-childbirth-leave) / 블로그 원고: 배우자 출산휴가
