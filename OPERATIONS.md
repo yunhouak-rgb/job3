@@ -1534,3 +1534,7 @@ cd job3-site && cat OPERATIONS.md
 - 유튜브 롱폼 공개: https://youtu.be/3ARw2cHRCjY (심리적 안전감 3분 15초, 맞춤 썸네일, 재생목록 '조직문화·리더십', AI 사용 표시). 채널 전화 인증 완료
 - 인스타 @2345hang.si(행시 계정, 게시물 2개) → @insateam_note '인사팀 노트 | 채용·교육·조직문화'. 기존 게시물 2개 삭제(운영자 요청), 프로필 사진·소개 교체
 - 첫 릴스: https://www.instagram.com/insateam_note/reel/DhP54Q4zh4X/ (면접 쇼츠 1화, AI 레이블). 반응 보고 다음 편 결정
+
+## 2026-12-22 (14) 심리적 안전감 타이포 쇼츠
+- 롱폼 샘플 3번(색면·큰 글자·비트) 스타일 세로 29초. 유튜브 https://youtube.com/shorts/AbFrBV3ofV4 , 인스타 https://www.instagram.com/insateam_note/reel/DhQM3m6zR0C/
+- 제작: scripts/shorts/voice4.py → scene5.py → audio5.py → render2.py (작업 폴더 e5)
