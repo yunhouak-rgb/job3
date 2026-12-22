@@ -24,8 +24,8 @@ function wd(y,m,d){return '일월화수목금토'[new Date(Date.UTC(y,m-1,d)).ge
 </script>'''
 
 def mse():
-    body = f'''{CSS}<div class="center" style="margin-top:-14px">{IMG('mg-hi','hero-img','만세력 몽글이')}<p style="color:var(--sub);margin:0">생년월일시만 넣으면 사주팔자 여덟 글자를 바로 뽑아 드려요</p></div>
-<section class="card answer"><p><b>만세력</b>은 태어난 순간을 연·월·일·시의 간지(사주팔자)로 바꿔 주는 달력입니다. 몽글운세 만세력은 한국천문연구원 음양력 자료와 절기 시각을 기준으로 계산하며, 사주 여덟 글자·오행 분포·십신·대운까지 무료로 보여 줍니다.</p></section>
+    body = f'''{CSS}<div class="center" style="margin-top:-14px">{IMG('tg-fan','hero-img','만세력 호랭이')}<p style="color:var(--sub);margin:0">생년월일시만 넣으면 사주팔자 여덟 글자를 바로 뽑아 드려요</p></div>
+<section class="card answer"><p><b>만세력</b>은 태어난 순간을 연·월·일·시의 간지(사주팔자)로 바꿔 주는 달력입니다. 운세보는 호랭이 만세력은 한국천문연구원 음양력 자료와 절기 시각을 기준으로 계산하며, 사주 여덟 글자·오행 분포·십신·대운까지 무료로 보여 줍니다.</p></section>
 <section class="card"><h2 class="mt0">🗓 만세력 계산기</h2>{FORM}
 <label class="f" for="tm">태어난 시간</label><input class="in" id="tm" type="time" value="12:00"><label style="display:block;margin:6px 0"><input type="checkbox" id="tu"> 시간 모름</label>
 <div class="rad"><label><input type="radio" name="sx" value="m" checked>남자</label><label><input type="radio" name="sx" value="f">여자</label></div>
@@ -38,7 +38,7 @@ def mse():
 <h3>오행 분포 보는 법</h3><p>여덟 글자를 목·화·토·금·수 다섯 기운으로 나눠 세면 어떤 기운이 많고 적은지 보입니다. 한 기운이 지나치게 많거나 아예 없는 경우, 부족한 기운을 채우는 방향으로 이름이나 색, 생활 습관을 고르는 것이 전통적인 활용법입니다.</p>
 <h3>대운이란?</h3><p>대운은 10년 단위로 바뀌는 운의 큰 흐름입니다. 월주에서 시작해 순서대로 나아가거나(순행) 거꾸로 가며(역행), 성별과 태어난 해의 음양으로 방향이 정해집니다. 대운이 시작되는 나이(대운수)는 태어난 날부터 가까운 절기까지의 날수를 3으로 나눠 구합니다.</p>
 <p class="note">계산 기준: 한국천문연구원 음양력 자료, 절기 시각은 태양 황경 계산값(분 단위). 시주와 일주는 동경 127.5도 기준 자시(23:30) 경계를 씁니다. 1954~1961년 표준시(UTC+8:30)는 자동 반영하지만, 서머타임 시행 기간(1948~1960년, 1987~1988년 여름)에 태어났다면 출생 시각에서 1시간을 빼고 입력하세요. 대운수는 반올림 방식이라 다른 만세력과 1년 차이가 날 수 있습니다.</p></section>
-<section class="card"><h2 class="mt0">만세력 다음엔</h2><div class="g4"><a class="tile t-pink" href="/saju">{IMG('mg-hi')}<b>사주 풀이</b><small>내 여덟 글자 해석</small></a><a class="tile t-mint" href="/lunar-converter">{IMG('mg-hi')}<b>음력 양력 변환</b><small>음력 생일 계산</small></a><a class="tile t-lav" href="/2027">{IMG('mg-bok')}<b>2027 신년운세</b><small>정미년 흐름</small></a><a class="tile t-yel" href="/column/60gapja">{IMG('mg-hi')}<b>60갑자 표</b><small>일주 찾기</small></a></div></section>'''
+<section class="card"><h2 class="mt0">만세력 다음엔</h2><div class="g4"><a class="tile t-pink" href="/saju">{IMG('tg-fan')}<b>사주 풀이</b><small>내 여덟 글자 해석</small></a><a class="tile t-mint" href="/lunar-converter">{IMG('tg-fan')}<b>음력 양력 변환</b><small>음력 생일 계산</small></a><a class="tile t-lav" href="/2027">{IMG('tg-bag')}<b>2027 신년운세</b><small>정미년 흐름</small></a><a class="tile t-yel" href="/column/60gapja">{IMG('tg-fan')}<b>60갑자 표</b><small>일주 찾기</small></a></div></section>'''
     js = ENGINE_UI + r'''<script>
 function run(){var D=readDate();if(!D)return;var tu=$('tu').checked,t=($('tm').value||'12:00').split(':'),s=D.s;
  var r=MS.saju(s[0],s[1],s[2],+t[0],+t[1],!tu,document.querySelector('input[name=sx]:checked').value==='m');if(!r){alert('계산 범위를 벗어났어요');return;}
@@ -60,11 +60,11 @@ function run(){var D=readDate();if(!D)return;var tu=$('tu').checked,t=($('tm').v
            ('만세력에서 년주는 언제 바뀌나요?', '양력 1월 1일이나 설날이 아니라 입춘 시각에 바뀝니다. 2027년 입춘은 2월 4일 오전 10시 46분입니다.'),
            ('태어난 시간을 모르면 만세력을 볼 수 없나요?', '년주·월주·일주 여섯 글자는 볼 수 있습니다. 시주만 비워 두고 나머지로 오행과 십신을 확인하세요.'),
            ('만세력 앱마다 결과가 다른 이유는?', '자시 경계(23:00 또는 23:30), 서머타임 반영 여부, 대운수 계산 방식(반올림·내림)이 앱마다 달라서입니다.')]
-    return page('/manseryeok', '만세력 무료 — 내 사주팔자 보기·만세력 계산기 (오행·대운) | 몽글운세', '무료 만세력 계산기. 생년월일시를 넣으면 사주팔자 여덟 글자, 오행 분포, 십신, 대운을 바로 보여 줍니다. 양력·음력·윤달 입력, 절기 시각 기준 년주·월주 계산, 만세력 보는 법까지.', '만세력 🗓 사주 계산기', body, js, faq, [('만세력', '/manseryeok')], og_title='내 사주 여덟 글자, 1초 만에 🗓', kw='무료 사주팔자 보기,사주팔자,만세력,만세력 무료,사주 만세력,만세력 계산기,만세력 보는 법,만세력 사주,무료 만세력', og_img='/img/og/manseryeok.jpg')
+    return page('/manseryeok', '만세력 무료 — 내 사주팔자 보기·만세력 계산기 (오행·대운) | 운세보는 호랭이', '무료 만세력 계산기. 생년월일시를 넣으면 사주팔자 여덟 글자, 오행 분포, 십신, 대운을 바로 보여 줍니다. 양력·음력·윤달 입력, 절기 시각 기준 년주·월주 계산, 만세력 보는 법까지.', '만세력 🗓 사주 계산기', body, js, faq, [('만세력', '/manseryeok')], og_title='내 사주 여덟 글자, 1초 만에 🗓', kw='무료 사주팔자 보기,사주팔자,만세력,만세력 무료,사주 만세력,만세력 계산기,만세력 보는 법,만세력 사주,무료 만세력', og_img='/img/og/manseryeok.jpg')
 
 
 def lunar():
-    body = f'''{CSS}<div class="center" style="margin-top:-14px">{IMG('mg-hi','hero-img','음력 변환 몽글이')}<p style="color:var(--sub);margin:0">음력 생일을 올해 양력 날짜로, 양력을 음력으로 바로 바꿔요</p></div>
+    body = f'''{CSS}<div class="center" style="margin-top:-14px">{IMG('tg-fan','hero-img','음력 변환 호랭이')}<p style="color:var(--sub);margin:0">음력 생일을 올해 양력 날짜로, 양력을 음력으로 바로 바꿔요</p></div>
 <section class="card answer"><p><b>음력 양력 변환기</b>로 1930년부터 2049년까지 날짜를 바꿀 수 있습니다. 한국천문연구원 음양력 자료 기준이고, 윤달과 음력 생일의 올해·내년 양력 날짜, 그날의 일진(간지)과 띠까지 함께 보여 줍니다.</p></section>
 <section class="card"><h2 class="mt0">🔁 음력 양력 변환</h2>{FORM}<button class="btn w" onclick="cv()">변환하기 🔁</button><div id="out"></div></section>
 <section class="card prose"><h2 class="mt0">음력 생일, 왜 해마다 양력 날짜가 바뀔까?</h2>
@@ -73,7 +73,7 @@ def lunar():
 <table class="t"><tr><th>구분</th><th>양력</th><th>음력</th></tr><tr><td>기준</td><td>지구가 해를 도는 주기</td><td>달이 차고 기우는 주기</td></tr><tr><td>1년 길이</td><td>365일 (윤년 366일)</td><td>약 354일 (윤달 든 해 약 384일)</td></tr><tr><td>쓰는 곳</td><td>일상 달력·공휴일</td><td>설날·추석·음력 생일·제사</td></tr></table>
 <h3>음력 날짜와 사주</h3><p>사주를 볼 때 음력 생일을 그대로 쓰면 안 됩니다. 사주의 년주·월주는 음력 1일이 아니라 입춘과 절기 시각을 기준으로 바뀌기 때문입니다. 음력 생일만 알고 있다면 이 변환기로 양력 날짜를 확인한 뒤 <a href="/manseryeok">만세력</a>에 넣어 보세요.</p>
 <p class="note">1930~2049년 한국천문연구원 음양력 기준. 같은 날짜라도 중국·대만 음력과 하루씩 다른 해가 있으니, 한국 기준이 필요할 때 이 변환기를 쓰세요.</p></section>
-<section class="card"><h2 class="mt0">함께 보면 좋은 도구</h2><div class="g4"><a class="tile t-pink" href="/manseryeok">{IMG('mg-hi')}<b>만세력</b><small>사주 여덟 글자</small></a><a class="tile t-mint" href="/son-eomneun-nal">{IMG('mg-hi')}<b>2027 손없는날</b><small>이사 날짜</small></a><a class="tile t-lav" href="/calendar-2027">{IMG('mg-hi')}<b>2027 달력</b><small>공휴일·PDF</small></a><a class="tile t-yel" href="/2027">{IMG('mg-bok')}<b>2027 신년운세</b><small>무료</small></a></div></section>'''
+<section class="card"><h2 class="mt0">함께 보면 좋은 도구</h2><div class="g4"><a class="tile t-pink" href="/manseryeok">{IMG('tg-fan')}<b>만세력</b><small>사주 여덟 글자</small></a><a class="tile t-mint" href="/son-eomneun-nal">{IMG('tg-fan')}<b>2027 손없는날</b><small>이사 날짜</small></a><a class="tile t-lav" href="/calendar-2027">{IMG('tg-fan')}<b>2027 달력</b><small>공휴일·PDF</small></a><a class="tile t-yel" href="/2027">{IMG('tg-bag')}<b>2027 신년운세</b><small>무료</small></a></div></section>'''
     js = ENGINE_UI + r'''<script>
 function cv(){var D=readDate();if(!D)return;var s=D.s,L=MS.s2l(s[0],s[1],s[2]),g=MS.gz(((MS.dn(s[0],s[1],s[2])+MS.off)%60+60)%60),h='';
  var age=(new Date().getFullYear())-s[0];
@@ -87,7 +87,7 @@ function cv(){var D=readDate();if(!D)return;var s=D.s,L=MS.s2l(s[0],s[1],s[2]),g
     faq = [('음력 생일을 양력으로 바꾸려면?', '위 변환기에서 음력을 고르고 생일을 넣으면 올해·내년·내후년 양력 날짜를 한 번에 보여 줍니다.'),
            ('윤달 생일은 어떻게 쇠나요?', '윤달이 없는 해에는 보통 같은 숫자의 평달 날짜로 쇱니다.'),
            ('2027년 설날은 양력으로 며칠인가요?', '음력 2027년 1월 1일은 양력 2027년 2월 7일(일)입니다.')]
-    return page('/lunar-converter', '음력 양력 변환기 — 음력 생일 양력 날짜 계산 (윤달 포함) | 몽글운세', '음력 양력 변환기. 음력 생일을 올해·내년 양력 날짜로, 양력을 음력으로 바로 바꿉니다. 윤달 지원, 한국천문연구원 음양력 기준(1930~2049), 그날의 일진까지.', '음력 양력 변환기 🔁', body, js, faq, [('음력 양력 변환', '/lunar-converter')], og_title='음력 생일, 올해는 며칠? 🔁', kw='음력 양력 변환,음력 양력 변환기,음력 변환,음력 생일 양력으로,음력 생일 계산기,양력 음력 변환', og_img='/img/og/lunar-converter.jpg')
+    return page('/lunar-converter', '음력 양력 변환기 — 음력 생일 양력 날짜 계산 (윤달 포함) | 운세보는 호랭이', '음력 양력 변환기. 음력 생일을 올해·내년 양력 날짜로, 양력을 음력으로 바로 바꿉니다. 윤달 지원, 한국천문연구원 음양력 기준(1930~2049), 그날의 일진까지.', '음력 양력 변환기 🔁', body, js, faq, [('음력 양력 변환', '/lunar-converter')], og_title='음력 생일, 올해는 며칠? 🔁', kw='음력 양력 변환,음력 양력 변환기,음력 변환,음력 생일 양력으로,음력 생일 계산기,양력 음력 변환', og_img='/img/og/lunar-converter.jpg')
 
 
 def pages():

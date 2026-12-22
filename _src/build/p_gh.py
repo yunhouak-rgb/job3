@@ -8,7 +8,7 @@ def gunghap():
 <div style="margin-top:14px"><button class="btn w" onclick="run(true)">궁합 점수 보기 💞</button></div></section>
 <div id="out"></div>
 <section class="card prose"><h2 class="mt0">생년월일 궁합은 무엇을 보나요?</h2>
-<p>몽글운세 궁합은 세 가지를 봐요. ① 두 사람 <b>일간의 오행</b>이 서로 살려 주는지(상생), 같은지(비화), 누르는지(상극) ② 두 사람 <b>일지</b>의 합·충·원진 ③ <b>띠</b>의 합·충·원진이에요. 이 세 가지를 더해 100점 만점 점수로 보여 드려요.</p>
+<p>운세보는 호랭이 궁합은 세 가지를 봐요. ① 두 사람 <b>일간의 오행</b>이 서로 살려 주는지(상생), 같은지(비화), 누르는지(상극) ② 두 사람 <b>일지</b>의 합·충·원진 ③ <b>띠</b>의 합·충·원진이에요. 이 세 가지를 더해 100점 만점 점수로 보여 드려요.</p>
 <table class="t"><tr><th>관계</th><th>뜻</th><th>예</th></tr>
 <tr><td>육합</td><td>둘이 짝을 이루는 사이</td><td>쥐–소, 호랑이–돼지, 토끼–개, 용–닭, 뱀–원숭이, 말–양</td></tr>
 <tr><td>삼합</td><td>세 띠가 한 팀이 되는 사이(4살 차이)</td><td>원숭이·쥐·용 / 돼지·토끼·양 / 호랑이·말·개 / 뱀·닭·소</td></tr>
@@ -71,4 +71,4 @@ document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromU
  if(inv){try{var d=atob(inv).split('.').reverse().join('-');if(MG.parse(d)){MG.$('gb').value=d;window._invited=1;var jj=new URLSearchParams(location.search).get('j');if(jj){try{var d2=atob(jj).split('.').reverse().join('-');if(MG.parse(d2)){MG.$('ga').value=d2;window._invited=0;MG.$('out').insertAdjacentHTML('beforebegin','<div class="card center fade" style="background:#fff5f8"><b>💌 친구가 궁합 결과를 알려 왔어요!</b></div>');run(false);return;}}catch(e){}}MG.$('out').insertAdjacentHTML('beforebegin','<div class="card center fade" style="background:#fff5f8"><b>💌 친구가 궁합 보자고 링크를 보냈어요!</b><p class="note">친구 생일은 이미 들어가 있어요. 위의 <b>나</b> 칸에 내 생일만 넣으면 끝!</p></div>');MG.ev('mg_gh_invited');MG.fillBirth('ga','gaLate');if(MG.$('ga').value)run(false);return;}}catch(e){}}
  MG.fillBirth('ga','gaLate');var b=MG.load('mg-gb');if(b)MG.$('gb').value=b;if(MG.$('ga').value&&MG.$('gb').value)run(false);});
 </script>'''
-    return page('/gunghap', '무료 궁합 보기 — 생년월일 사주 궁합 점수 | 몽글운세', '두 사람의 생년월일로 보는 무료 궁합. 일간 오행 상생·상극, 일지와 띠의 육합·삼합·충·원진까지 점수로 알려 드려요.', '무료 궁합 💞 우리 몇 점?', body, js, faq, [('궁합', '/gunghap')], og_title='우리 궁합 몇 점일까? 💞', kw='무료 궁합,궁합 보기,사주 궁합,띠 궁합,생년월일 궁합')
+    return page('/gunghap', '무료 궁합 보기 — 생년월일 사주 궁합 점수 | 운세보는 호랭이', '두 사람의 생년월일로 보는 무료 궁합. 일간 오행 상생·상극, 일지와 띠의 육합·삼합·충·원진까지 점수로 알려 드려요.', '무료 궁합 💞 우리 몇 점?', body, js, faq, [('궁합', '/gunghap')], og_title='우리 궁합 몇 점일까? 💞', kw='무료 궁합,궁합 보기,사주 궁합,띠 궁합,생년월일 궁합')

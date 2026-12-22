@@ -47,9 +47,9 @@ for fn in sorted([k for k in pri if k.startswith(('column/', 'kkum/', 'tarot-car
     loc = SITE + '/' + fn[:-5]
     dt = datetime.datetime.fromisoformat(LM[fn][1]).strftime('%a, %d %b %Y 09:00:00 +0900')
     items.append(f'<item><title>{t}</title><link>{loc}</link><guid>{loc}</guid><description>{d}</description><pubDate>{dt}</pubDate></item>')
-open(os.path.join(OUT, 'rss.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>몽글운세</title><link>' + SITE + '/</link><description>무료 운세·꿈해몽·타로·만세력</description><language>ko</language>' + ''.join(items) + '</channel></rss>')
+open(os.path.join(OUT, 'rss.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>운세보는 호랭이</title><link>' + SITE + '/</link><description>무료 운세·꿈해몽·타로·만세력</description><language>ko</language>' + ''.join(items) + '</channel></rss>')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-pages.xml\n')
-nf = page('/404', '페이지를 찾을 수 없어요 | 몽글운세', '요청한 페이지가 없어요.', '앗, 길을 잃었어요 ☁️', '<section class="card center"><p>찾는 페이지가 없어요.</p><a class="btn" href="/">홈으로 가기</a></section>', '', None, None, app=False)
+nf = page('/404', '페이지를 찾을 수 없어요 | 운세보는 호랭이', '요청한 페이지가 없어요.', '앗, 길을 잃었어요 ☁️', '<section class="card center"><p>찾는 페이지가 없어요.</p><a class="btn" href="/">홈으로 가기</a></section>', '', None, None, app=False)
 nf=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',nf)
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(nf)
 # 정적 호스팅 공통 리다이렉트(Cloudflare Pages/Netlify)

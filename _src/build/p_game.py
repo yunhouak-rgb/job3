@@ -37,19 +37,19 @@ GRADE = {'대길': ('#ff6f91', '가장 좋은 운'), '중길': ('#f5a142', '좋�
 def game():
     kl = ''.join(f'<li><b style="color:{GRADE[g][0]}">{g}</b> {t}</li>' for g, t in KUJI)
     cl = ''.join(f'<li>{t}</li>' for t in COOKIE)
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('mg-hi', 'hero-img', '운세 뽑기 몽글이')}<p style="color:var(--sub);margin:0">하루에 한 번, 오늘의 운을 뽑아 보세요</p></div>
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('tg-fan', 'hero-img', '운세 뽑기 호랭이')}<p style="color:var(--sub);margin:0">하루에 한 번, 오늘의 운을 뽑아 보세요</p></div>
 <section class="card center"><div class="seg" style="justify-content:center;margin-bottom:12px"><label><input type="radio" name="gm" value="k" checked onchange="gsw()"> 🎋 운세 뽑기</label><label><input type="radio" name="gm" value="c" onchange="gsw()"> 🥠 포춘쿠키</label></div>
 <div id="gk"><div id="box" class="kbox" onclick="kuji()"><div class="kstick"></div><b>운세통</b><small>눌러서 흔들기</small></div></div>
 <div id="gc" style="display:none"><div id="ck" class="ck" onclick="ckOpen()">🥠<small>눌러서 쪼개기</small></div></div>
 <div id="gout"></div></section>
-<section class="card prose"><h2 class="mt0">운세 뽑기는 어떻게 하나요?</h2><p><b>운세 뽑기</b>는 통을 흔들어 나온 막대 번호로 그날의 운을 점치는 놀이입니다. 일본 신사의 오미쿠지와 비슷한 방식으로, 대길·중길·소길·말길·흉 다섯 단계로 나옵니다. 몽글운세 운세 뽑기는 하루에 한 번만 뽑히고, 같은 날 다시 눌러도 같은 결과가 나옵니다. 자정이 지나면 새로 뽑을 수 있습니다.</p>
+<section class="card prose"><h2 class="mt0">운세 뽑기는 어떻게 하나요?</h2><p><b>운세 뽑기</b>는 통을 흔들어 나온 막대 번호로 그날의 운을 점치는 놀이입니다. 일본 신사의 오미쿠지와 비슷한 방식으로, 대길·중길·소길·말길·흉 다섯 단계로 나옵니다. 운세보는 호랭이 운세 뽑기는 하루에 한 번만 뽑히고, 같은 날 다시 눌러도 같은 결과가 나옵니다. 자정이 지나면 새로 뽑을 수 있습니다.</p>
 <p>포춘쿠키는 과자를 쪼개 안에 든 쪽지로 운을 보는 놀이입니다. 한 줄짜리 응원 문구라 가볍게 즐기기 좋습니다.</p>
 <h2>운세 뽑기 등급 뜻</h2><table class="t"><tr><th>등급</th><th>뜻</th></tr>{''.join(f'<tr><td><b style="color:{c}">{g}</b></td><td>{d}</td></tr>' for g, (c, d) in GRADE.items())}</table>
 <p>흉이 나와도 걱정할 필요는 없습니다. 오미쿠지 풍습에서는 좋지 않은 쪽지를 신사에 묶어 두고 가는 것처럼, 조심할 점을 미리 알려 주는 운으로 받아들이면 됩니다.</p>
 <h2>운세 뽑기 문구 모음 ({len(KUJI)}개)</h2><ul class="note">{kl}</ul>
 <h2>포춘쿠키 문구 모음 ({len(COOKIE)}개)</h2><ul class="note">{cl}</ul>
-<p class="note">문구는 몽글운세가 직접 썼습니다. 모임 이벤트나 손글씨 쪽지에 자유롭게 쓰셔도 됩니다.</p></section>
-<section class="card"><h2 class="mt0">오늘 운을 더 자세히 보려면</h2><div class="g4"><a class="tile t-pink" href="/today">{IMG('mg-hi')}<b>오늘의 운세</b><small>생년월일로</small></a><a class="tile t-lav" href="/tarot">{IMG('mg-hi')}<b>타로 한 장</b><small>무료</small></a><a class="tile t-mint" href="/bujeok">{IMG('mg-bok')}<b>행운 부적</b><small>흉이 나왔다면</small></a><a class="tile t-yel" href="/2027">{IMG('mg-hi')}<b>2027 신년운세</b><small>1년 흐름</small></a></div></section>'''
+<p class="note">문구는 운세보는 호랭이가 직접 썼습니다. 모임 이벤트나 손글씨 쪽지에 자유롭게 쓰셔도 됩니다.</p></section>
+<section class="card"><h2 class="mt0">오늘 운을 더 자세히 보려면</h2><div class="g4"><a class="tile t-pink" href="/today">{IMG('tg-fan')}<b>오늘의 운세</b><small>생년월일로</small></a><a class="tile t-lav" href="/tarot">{IMG('tg-fan')}<b>타로 한 장</b><small>무료</small></a><a class="tile t-mint" href="/bujeok">{IMG('tg-bag')}<b>행운 부적</b><small>흉이 나왔다면</small></a><a class="tile t-yel" href="/2027">{IMG('tg-fan')}<b>2027 신년운세</b><small>1년 흐름</small></a></div></section>'''
     css = '<style>.kbox{width:170px;height:210px;margin:90px auto 0;border-radius:28px 28px 40px 40px;background:linear-gradient(180deg,#ffd8e4,#ffb3c8);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px;cursor:pointer;position:relative;box-shadow:0 10px 24px rgba(240,120,160,.25);user-select:none}.kbox b{font-family:Jua,sans-serif;font-size:26px;color:#a8364a}.kbox small{color:#a8364a}.kstick{position:absolute;top:-34px;width:14px;height:70px;border-radius:7px;background:#f6e0b5;border:2px solid #d9b77a;transition:top .4s}.kbox.shake{animation:sh .12s 7}.kbox.done .kstick{top:-80px}@keyframes sh{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(0)}}.ck{font-size:110px;cursor:pointer;user-select:none;line-height:1.1}.ck small{display:block;font-size:14px;color:var(--sub)}.ck.crack{animation:sh .12s 5}.kres{margin-top:16px;border-radius:20px;padding:18px;background:#fff;border:2px solid #f6dbe6}.kres .gd{font-family:Jua,sans-serif;font-size:48px;line-height:1}</style>'
     js = '<script>var K=' + json.dumps(KUJI, ensure_ascii=False) + ',C=' + json.dumps(COOKIE, ensure_ascii=False) + ',G=' + json.dumps({k: v[0] for k, v in GRADE.items()}, ensure_ascii=False) + r''';
 function seed(t){var d=new Date(),s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),id='';try{id=localStorage.getItem('mg_uid')||'';if(!id){id=String(Math.random()).slice(2,10);localStorage.setItem('mg_uid',id);}}catch(e){id='0';}var h=0,x=t+s+id;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))>>>0;return h;}
@@ -58,12 +58,12 @@ function kuji(){var b=MG.$('box');if(b.classList.contains('shake'))return;b.clas
 MG.$('gout').innerHTML='<div class="kres fade"><p class="note">오늘의 운세 뽑기 · '+(i+1)+'번 막대</p><div class="gd" style="color:'+G[r[0]]+'">'+r[0]+'</div><p style="font-size:17px">'+r[1]+'</p><button class="btn w" onclick="kshare()">결과 카드 저장·공유</button>'+(r[0]==='흉'||r[0]==='말길'?'<p class="note" style="margin-top:10px">운이 아쉽다면 → <a href="/bujeok">내 사주 맞춤 행운 부적</a></p>':'<p class="note" style="margin-top:10px">오늘 하루 흐름이 궁금하다면 → <a href="/today">오늘의 운세</a></p>')+'</div>';MG.ev('mg_kuji',{g:r[0]});},900);}
 function ckOpen(){var c=MG.$('ck');c.classList.add('crack');setTimeout(function(){c.classList.remove('crack');c.innerHTML='🥠✨<small>오늘의 쪽지</small>';var t=C[seed('c')%C.length];window._r=['포춘쿠키',t];
 MG.$('gout').innerHTML='<div class="kres fade"><p class="note">오늘의 포춘쿠키</p><p style="font-size:20px;font-weight:700">"'+t+'"</p><button class="btn w" onclick="kshare()">결과 카드 저장·공유</button></div>';MG.ev('mg_cookie',{});},700);}
-function kshare(){var r=window._r;MG.shareCard({img:'/img/mg-hi.webp',kicker:'오늘의 운세 뽑기',title:r[0],sub:'몽글운세에서 하루 한 번',lines:[r[1]],path:'/unse-ppopgi'});MG.ev('mg_share',{page:'ppopgi'});}
+function kshare(){var r=window._r;MG.shareCard({img:'/img/tg-fan.webp',kicker:'오늘의 운세 뽑기',title:r[0],sub:'운세보는 호랭이에서 하루 한 번',lines:[r[1]],path:'/unse-ppopgi'});MG.ev('mg_share',{page:'ppopgi'});}
 </script>'''
     faq = [('운세 뽑기는 하루에 몇 번 할 수 있나요?', '하루에 한 번입니다. 같은 날 다시 뽑아도 같은 결과가 나오고, 자정이 지나면 새로 뽑을 수 있습니다.'),
            ('운세 뽑기 등급은 어떻게 되나요?', '대길·중길·소길·말길·흉 다섯 단계입니다.'),
            ('포춘쿠키 문구를 써도 되나요?', '네. 이 페이지의 운세 뽑기 문구와 포춘쿠키 문구는 모임 이벤트나 쪽지에 자유롭게 쓸 수 있습니다.')]
-    return page('/unse-ppopgi', '운세 뽑기 무료 — 오늘의 운세 뽑기·포춘쿠키 문구 | 몽글운세',
+    return page('/unse-ppopgi', '운세 뽑기 무료 — 오늘의 운세 뽑기·포춘쿠키 문구 | 운세보는 호랭이',
                 '무료 운세 뽑기 게임. 운세통을 흔들어 오늘의 운(대길·중길·소길·말길·흉)을 뽑고, 포춘쿠키를 쪼개 오늘의 쪽지를 받아 보세요. 운세 뽑기 문구·포춘쿠키 문구 모음까지.',
                 '운세 뽑기 🎋 포춘쿠키', css + body, js, faq, [('운세 뽑기', '/unse-ppopgi')], og_title='오늘 내 운은 대길일까? 🎋', kw='운세 뽑기,운세 뽑기 사이트,오늘의 운세 뽑기,포춘쿠키,포춘쿠키 문구,운세 뽑기 문구,운세 게임', og_img='/img/og/unse-ppopgi.jpg')
 

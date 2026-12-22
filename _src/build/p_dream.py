@@ -24,7 +24,7 @@ def card(x, small=False):
 
 def hub():
     gil = [x for x in D if x[4] == '길']
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('mg-hi', 'hero-img', '꿈해몽 몽글이')}<p style="color:var(--sub);margin:0">어젯밤 꿈, 길몽일까? 꿈 내용을 적으면 바로 풀어 줘요</p></div>
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('tg-fan', 'hero-img', '꿈해몽 호랭이')}<p style="color:var(--sub);margin:0">어젯밤 꿈, 길몽일까? 꿈 내용을 적으면 바로 풀어 줘요</p></div>
 <section class="card"><h2 class="mt0">🔎 꿈해몽 검색</h2>
 <label class="f" for="dq">꿈 내용 (짧게 적어도 돼요)</label><input class="in" id="dq" placeholder="예) 뱀한테 물렸어요 / 이빨이 빠졌어요" onkeydown="if(event.key==='Enter')dfind()">
 <div style="margin-top:12px"><button class="btn w" onclick="dfind()">꿈 풀이 보기 🌙</button></div><div id="dout"></div></section>
@@ -34,7 +34,7 @@ def hub():
 <section class="card"><h2 class="mt0">🍀 재물 길몽 모음</h2><p>전통 해몽에서 돈이 들어온다고 많이 보는 꿈이에요.</p><div class="dlist">{''.join(card(x, True) for x in gil if x[8] == 'ny27')}</div></section>
 <section class="card"><h2 class="mt0">👶 태몽으로 많이 꾸는 꿈</h2><div class="dlist">{''.join(card(x, True) for x in D if x[8] == 'naming')}</div><p class="note">태몽을 꿨다면 → <a href="/naming">아기 사주 맞춤 이름 찾기</a></p></section>
 <section class="card prose"><h2 class="mt0">꿈해몽, 이렇게 봐 주세요</h2>
-<p>꿈해몽은 예부터 전해 온 상징 풀이예요. 같은 꿈이라도 책과 지역마다 풀이가 다르고, 꿈속 감정과 지금 내 상황에 따라 뜻이 달라져요. 몽글운세는 전통 해몽에서 흔히 쓰는 풀이를 모으고, 요즘 상황에 맞게 함께 볼 점을 덧붙였어요.</p>
+<p>꿈해몽은 예부터 전해 온 상징 풀이예요. 같은 꿈이라도 책과 지역마다 풀이가 다르고, 꿈속 감정과 지금 내 상황에 따라 뜻이 달라져요. 운세보는 호랭이는 전통 해몽에서 흔히 쓰는 풀이를 모으고, 요즘 상황에 맞게 함께 볼 점을 덧붙였어요.</p>
 <p>꿈은 미래를 정하지 않아요. 좋은 꿈은 기분 좋게, 나쁜 꿈은 조심하라는 신호 정도로 가볍게 받아들여 주세요. 무서운 꿈이 계속되거나 잠을 이루기 힘들다면 생활 리듬을 먼저 살피고, 필요하면 전문가와 이야기해 보세요.</p></section>'''
     idx = [[x[0], x[1], (x[1].replace(' ', '') + ' ' + x[3]).split(), TONE[x[4]][0]] for x in D]
     js = '<script>var DI=' + json.dumps(idx, ensure_ascii=False) + r''';
@@ -44,11 +44,11 @@ function dfind(){var q=(MG.$('dq').value||'').replace(/\s+/g,'');if(!q){alert('�
  MG.$('dout').innerHTML=sc.length?'<div class="dlist fade" style="margin-top:12px">'+sc.map(function(z){return '<a class="dcard" href="/kkum/'+z[1][0]+'"><b>'+z[1][1]+' 풀이 보기 →</b></a>';}).join('')+'</div>':'<p class="note" style="margin-top:12px">비슷한 꿈을 찾지 못했어요. 아래 풀이사전에서 골라 보세요.</p>';}
 function dfil(){var v=document.querySelector('input[name=dt]:checked').value;[].forEach.call(document.querySelectorAll('#dlist .dcard'),function(a){a.style.display=(!v||a.querySelector('.tag.'+v))?'':'none';});}
 </script>'''
-    faq = [('꿈해몽 무료로 볼 수 있나요?', f'네. 몽글운세 꿈해몽 풀이사전 {len(D)}가지와 꿈 검색은 모두 무료예요.'),
+    faq = [('꿈해몽 무료로 볼 수 있나요?', f'네. 운세보는 호랭이 꿈해몽 풀이사전 {len(D)}가지와 꿈 검색은 모두 무료예요.'),
            ('대표적인 길몽은 무엇인가요?', '전통 해몽에서는 돼지꿈·똥꿈·용꿈·불나는 꿈·조상이 무언가를 주는 꿈을 대표 길몽으로 많이 꼽아요.'),
            ('죽는 꿈은 나쁜 꿈인가요?', '전통 해몽에서는 오히려 새 출발과 변화를 뜻하는 길몽으로 봐요.'),
            ('꿈해몽은 맞나요?', '꿈해몽은 상징 풀이라 과학적 근거가 있는 예측은 아니에요. 재미와 마음 정리용으로 봐 주세요.')]
-    return page('/kkumhaemong', '꿈해몽 풀이사전 무료 — 꿈해몽 검색·길몽 흉몽 총정리 | 몽글운세', f'무료 꿈해몽 풀이사전 {len(D)}가지. 꿈 내용을 적으면 바로 찾아 주는 꿈해몽 검색, 돼지꿈·똥꿈·뱀꿈·죽는 꿈·이빨 빠지는 꿈 등 상황별 풀이와 길몽·흉몽 모음.', '꿈해몽 풀이사전 🌙', body, js, faq, [('꿈해몽', '/kkumhaemong')], og_title='어젯밤 꿈, 길몽일까? 🌙', kw='꿈해몽,꿈 해몽,꿈해몽 풀이사전,꿈해몽 검색,꿈해몽 사이트,길몽,흉몽', og_img='/img/og/kkumhaemong.jpg')
+    return page('/kkumhaemong', '꿈해몽 풀이사전 무료 — 꿈해몽 검색·길몽 흉몽 총정리 | 운세보는 호랭이', f'무료 꿈해몽 풀이사전 {len(D)}가지. 꿈 내용을 적으면 바로 찾아 주는 꿈해몽 검색, 돼지꿈·똥꿈·뱀꿈·죽는 꿈·이빨 빠지는 꿈 등 상황별 풀이와 길몽·흉몽 모음.', '꿈해몽 풀이사전 🌙', body, js, faq, [('꿈해몽', '/kkumhaemong')], og_title='어젯밤 꿈, 길몽일까? 🌙', kw='꿈해몽,꿈 해몽,꿈해몽 풀이사전,꿈해몽 검색,꿈해몽 사이트,길몽,흉몽', og_img='/img/og/kkumhaemong.jpg')
 
 
 def dpage(i):
@@ -58,8 +58,8 @@ def dpage(i):
     rel = [D[(i + k) % len(D)] for k in (1, 2, 3, 5)]
     toc = ''.join(f'<li>{a}</li>' for a, _ in cases)
     secs = ''.join(f'<h3>{a}</h3><p>{b}</p>' for a, b in cases)
-    ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': kw, 'description': summ, 'datePublished': '2026-12-16', 'dateModified': '2026-12-17', 'author': {'@type': 'Organization', 'name': '몽글운세 편집팀', 'url': SITE + '/about'}, 'publisher': {'@type': 'Organization', 'name': NAME}, 'image': RAWOG + f'/img/og/kkum-{s}.jpg', 'mainEntityOfPage': SITE + f'/kkum/{s}'}
-    body = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + f'''<p class="center note" style="margin-top:-12px">몽글운세 편집팀 · 2026-12-16 작성</p>
+    ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': kw, 'description': summ, 'datePublished': '2026-12-16', 'dateModified': '2026-12-17', 'author': {'@type': 'Organization', 'name': '운세보는 호랭이 편집팀', 'url': SITE + '/about'}, 'publisher': {'@type': 'Organization', 'name': NAME}, 'image': RAWOG + f'/img/og/kkum-{s}.jpg', 'mainEntityOfPage': SITE + f'/kkum/{s}'}
+    body = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + f'''<p class="center note" style="margin-top:-12px">운세보는 호랭이 편집팀 · 2026-12-16 작성</p>
 <section class="card answer"><p><span class="tag {t[0]}">{t[1]}</span> {summ}</p></section>
 <section class="card prose"><h2 class="mt0">{n} 상황별 풀이</h2><ul class="note">{toc}</ul>{secs}</section>
 ''' + ''.join(f'<section class="card prose"><h2 class="mt0">{h}</h2>{x}</section>' for h, x in EXTRA.get(s, [])) + f'''<section class="card prose"><h2 class="mt0">마음으로 보면</h2><p>{mind}</p></section>
@@ -69,7 +69,7 @@ def dpage(i):
 <p class="note center">꿈해몽은 전통 상징 풀이를 모은 것이라 책과 지역마다 다를 수 있어요. 재미와 참고용으로 봐 주세요.</p>'''
     faq = [(f'{n}은 길몽인가요?', summ.split('. ')[0] + '.')] + [(f'{a}은 무슨 뜻인가요?', b) for a, b in cases[:3]]
     first = cases[0][0]
-    return page(f'/kkum/{s}', f'{kw} — {first}·{cases[1][0]} 풀이 | 몽글운세 꿈해몽', f'{kw} 무료 풀이. {summ[:70]} {first}, {cases[1][0]} 등 상황별 뜻을 정리했어요.', f'{kw} 🌙', body, '', faq, [('꿈해몽', '/kkumhaemong'), (n, f'/kkum/{s}')], og_title=f'{n}, 길몽일까? 🌙', kw=f'{kw},{n},{n} 해몽,{n} 뜻,꿈해몽', app=False, og_img=f'/img/og/kkum-{s}.jpg')
+    return page(f'/kkum/{s}', f'{kw} — {first}·{cases[1][0]} 풀이 | 운세보는 호랭이 꿈해몽', f'{kw} 무료 풀이. {summ[:70]} {first}, {cases[1][0]} 등 상황별 뜻을 정리했어요.', f'{kw} 🌙', body, '', faq, [('꿈해몽', '/kkumhaemong'), (n, f'/kkum/{s}')], og_title=f'{n}, 길몽일까? 🌙', kw=f'{kw},{n},{n} 해몽,{n} 뜻,꿈해몽', app=False, og_img=f'/img/og/kkum-{s}.jpg')
 
 
 def pages():

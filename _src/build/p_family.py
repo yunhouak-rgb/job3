@@ -63,7 +63,7 @@ function poster(){var P=PP,W=1080,n=P.length,H=1920,c=document.createElement('ca
   var L=60,TW=W-120,mw=130,cw=(TW-mw)/n,y0=380,rh=108;x.textAlign='center';x.fillStyle='#43354b';x.font='bold '+(n>4?34:42)+'px sans-serif';P.forEach(function(p,i){x.fillText(p.n,L+mw+cw*(i+.5),y0+50);});
   var C=['','#d9e2f7','#f1ece0','#ffcf94'],D=['','#2c3f70','#5d5648','#7a3d00'];
   for(var m=0;m<12;m++){var y=y0+80+m*rh;x.fillStyle='#43354b';x.font='bold 44px sans-serif';x.fillText((m+1)+'월',L+mw/2-10,y+66);P.forEach(function(p,i){var k=lv(p.m[m].s);x.fillStyle=C[k];x.beginPath();x.roundRect?x.roundRect(L+mw+cw*i+5,y+5,cw-10,rh-10,20):x.rect(L+mw+cw*i+5,y+5,cw-10,rh-10);x.fill();x.fillStyle=D[k];x.font='bold '+(n>4?36:42)+'px sans-serif';x.fillText(tx(p,p.m[m].t)[0],L+mw+cw*(i+.5),y+68);});}
-  var B=best(P),b=B.slice().sort(function(a,z){return z[1]-a[1];}).slice(0,2).sort(function(a,z){return a[0]-z[0];}).map(function(a){return a[0]+'월';}).join(' · ');x.fillStyle='#43354b';x.font='bold 44px sans-serif';x.fillText('다 같이 모이기 좋은 달  '+b,W/2,1835);x.font='28px sans-serif';x.fillStyle='#8a7b91';x.fillText('전통 십신 풀이를 옮긴 재미 콘텐츠 · 몽글운세',W/2,1885);
+  var B=best(P),b=B.slice().sort(function(a,z){return z[1]-a[1];}).slice(0,2).sort(function(a,z){return a[0]-z[0];}).map(function(a){return a[0]+'월';}).join(' · ');x.fillStyle='#43354b';x.font='bold 44px sans-serif';x.fillText('다 같이 모이기 좋은 달  '+b,W/2,1835);x.font='28px sans-serif';x.fillStyle='#8a7b91';x.fillText('전통 십신 풀이를 옮긴 재미 콘텐츠 · 운세보는 호랭이',W/2,1885);
   c.toBlob(function(bl){var u=URL.createObjectURL(bl);MG.$('po').innerHTML='<img src="'+u+'" alt="우리 가족 2027 달력" style="width:100%;border-radius:18px;margin-top:12px"><p class="note center">이미지를 길게 누르면 저장할 수 있어요</p><a class="btn w" download="2027-family.png" href="'+u+'">이미지 저장하기</a>';MG.$('po').scrollIntoView({behavior:'smooth',block:'start'});},'image/png');MG.ev('mg_fam_poster');};im.src='/img/tg-bag.webp';}
 function demo(){DEMO=true;F=[{n:'나',b:'19840512'},{n:'배우자',b:'19861103'},{n:'엄마',b:'19580315'},{n:'아들',b:'20150827'}];draw();run(true);}
 function run(sc){var ok=F.filter(function(m){return iso(m.b);}),bad=F.findIndex(function(m){return m.b&&!iso(m.b);});
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromU
  if(F.length<2)F=[{n:'나',b:dig(MG.load('mg-birth'))},{n:'배우자',b:''},{n:'엄마',b:''}];draw();run(false);
  if(MG.unlocked('fam')&&!MG.$('cal'))MG.$('fi').insertAdjacentHTML('afterbegin','<p class="center" style="margin:0 0 10px"><b>🔓 가족 리포트가 열렸어요.</b> 가족 생일을 넣어 주세요.</p>');});
 </script>'''
-    return page('/family', '가족 신년운세 2027 — 온 가족 운세를 한 장으로 | 몽글운세', '부모님·배우자·아이 생일을 넣으면 2027년 1~12월 누구에게 언제 힘이 실리는지 표 하나로 정리. 가족 사이 관계와 1~3월 달력은 무료.', '우리 가족 2027년 운세', body, js, faq, [('가족 신년운세', '/family')], og_title='우리 가족 2027년, 누구에게 언제 힘이 실릴까?', kw='가족 신년운세,2027 가족 운세,부모님 신년운세,가족 사주', og_img='/img/og/family.jpg')
+    return page('/family', '가족 신년운세 2027 — 온 가족 운세를 한 장으로 | 운세보는 호랭이', '부모님·배우자·아이 생일을 넣으면 2027년 1~12월 누구에게 언제 힘이 실리는지 표 하나로 정리. 가족 사이 관계와 1~3월 달력은 무료.', '우리 가족 2027년 운세', body, js, faq, [('가족 신년운세', '/family')], og_title='우리 가족 2027년, 누구에게 언제 힘이 실릴까?', kw='가족 신년운세,2027 가족 운세,부모님 신년운세,가족 사주', og_img='/img/og/family.jpg')
 
 
 def pages():

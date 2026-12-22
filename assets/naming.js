@@ -1,4 +1,4 @@
-/* 몽글 작명 엔진 — 사주 4기둥(절기는 태양 황경 계산, 한국천문연구원 값과 수 분 이내), 발음오행(운해본 다수설), 원획 수리 4격 */
+/* 호랭이 작명 엔진 — 사주 4기둥(절기는 태양 황경 계산, 한국천문연구원 값과 수 분 이내), 발음오행(운해본 다수설), 원획 수리 4격 */
 var NM={H:null};
 NM.load=async function(){if(NM.H)return NM.H;var r=await fetch('/assets/hanja.json');NM.H=await r.json();return NM.H;};
 NM.lam=function(ms){var T=(ms/86400000+2440587.5-2451545)/36525,rad=Math.PI/180;

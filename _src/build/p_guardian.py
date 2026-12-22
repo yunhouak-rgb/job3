@@ -92,7 +92,7 @@ START = '''<section class="card" id="box"><div class="center"><div>''' + ''.join
 def pages():
     out = {}
     body = START % '질문 12개면 끝! 2027년 나를 지켜 줄 수호동물은 누구일까요?' + ABOUT
-    out['test/guardian.html'] = page('/test/guardian', '2027 수호동물 테스트 무료 — 내년 나를 지켜 줄 동물은? | 몽글운세',
+    out['test/guardian.html'] = page('/test/guardian', '2027 수호동물 테스트 무료 — 내년 나를 지켜 줄 동물은? | 운세보는 호랭이',
         '무료 2027 심리테스트. 12문항으로 알아보는 2027년 나의 수호동물과 행운 아이템·행운 컬러. 친구에게 보내면 둘의 수호동물 궁합까지 나와요.',
         '2027 수호동물 테스트 🐾', body, app(), FAQ, [('테스트', '/test/guardian')], og_title='2027년 나를 지켜 줄 수호동물은? 🐾',
         kw='2027 테스트,심리테스트,수호동물 테스트,신년 테스트,무료 심리테스트', og_img='/img/og/gd-main.jpg')
@@ -100,7 +100,7 @@ def pages():
         r = R[k]
         top = f'''<section class="card center" style="background:linear-gradient(135deg,#fff0f6,#f3ecff)"><p class="note">친구가 받은 결과예요 👀</p>{IMG(f"z{k}", "res-img", r[0])}<h2 style="margin:6px 0">{r[1]} {r[0]}</h2><p>{r[2]}</p><button class="btn w" style="margin-top:6px" onclick="start()">나도 해 보고 친구랑 궁합 보기 💞</button><p class="note">12문항 · 1분 · 무료</p></section>'''
         body = top + START % '나도 해 보고 친구와 수호동물 궁합 보기 💞' + ABOUT
-        out[f'test/guardian/{s}.html'] = page(f'/test/guardian/{s}', f'2027 수호동물 {r[1]} {r[0]} — 수호동물 테스트 결과 | 몽글운세',
+        out[f'test/guardian/{s}.html'] = page(f'/test/guardian/{s}', f'2027 수호동물 {r[1]} {r[0]} — 수호동물 테스트 결과 | 운세보는 호랭이',
             f'2027 수호동물 테스트 결과: {r[1]} {r[0]}. {r[2][:60]}… 나도 테스트하고 친구와 수호동물 궁합 보기.',
             f'친구의 2027 수호동물은 {r[0]} 🐾', body, app(k), FAQ, [('테스트', '/test/guardian'), (r[0], f'/test/guardian/{s}')],
             og_title=f'내 2027 수호동물은 {r[1]} {r[0]}! 너는? 🐾', kw='2027 테스트,수호동물 테스트,심리테스트', og_img=f'/img/og/gd-{s}.jpg')

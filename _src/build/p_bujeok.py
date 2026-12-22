@@ -14,7 +14,7 @@ BJ = [
 def _tool(pre):
     cards = ''.join(f'<button class="bj-pick{" on" if k == pre else ""}" data-k="{k}" onclick="pick(\'{k}\')"><img src="/img/bj-{k}.webp" alt="{n}" loading="lazy"><span>{n}</span></button>' for k, n, *_ in BJ)
     return f'''<section class="card"><h2 class="mt0">① 부적 고르기</h2><div class="bj-grid">{cards}</div>
-<h2>② 이름과 소원 적기</h2><label class="f" for="bjName">이름 (또는 닉네임)</label><input class="in" id="bjName" maxlength="8" placeholder="예: 몽글이">
+<h2>② 이름과 소원 적기</h2><label class="f" for="bjName">이름 (또는 닉네임)</label><input class="in" id="bjName" maxlength="8" placeholder="예: 호랭이">
 <label class="f" for="bjWish">소원 한 줄 <span class="note">(최대 16자)</span></label><input class="in" id="bjWish" maxlength="16">
 <details style="margin-top:10px"><summary class="note" style="cursor:pointer">🌙 생년월일을 넣으면 사주 맞춤 부적이 돼요 (선택)</summary>{BIRTH.format(id='bjB')}</details>
 <div style="margin-top:14px"><button class="btn w" onclick="draw(true)">내 부적 만들기 ✨</button></div></section>
@@ -44,7 +44,7 @@ async function render(hd,info){var t=BJ[CUR],W=hd?1440:720,H=hd?2560:1280,s=W/10
  if(hd&&info){var z=await ld('/img/z'+info.br+'.webp');c.drawImage(z,cx+cw-215*s,cy+ch*0.25,150*s,150*s);
   c.font=(28*s)+'px Jua';c.fillStyle='#4a3b52';c.fillText(info.nm+' · 행운의 색 '+MG.ELCN[info.gen],mid,top+335*s);
   if(info.months.length){c.fillStyle=t[3];c.fillText(t[5]+' '+info.months.join('·')+'월',mid,top+378*s);}}
- if(!hd){c.font=(28*s)+'px Pretendard, sans-serif';c.fillStyle='rgba(74,59,82,.55)';c.fillText('몽글운세에서 만들기 · unse.jobok.co.kr',mid,H-70*s);}
+ if(!hd){c.font=(28*s)+'px Pretendard, sans-serif';c.fillStyle='rgba(74,59,82,.55)';c.fillText('운세보는 호랭이에서 만들기 · unse.jobok.co.kr',mid,H-70*s);}
  return cv;}
 function info(){var v=MG.$('bjBirth')?MG.$('bjB').value:MG.$('bjB').value,p=MG.parse(v);if(!p)return null;var i=MG.dayIdx(p[0],p[1],p[2],MG.$('bjBLate').checked),st=i%10,br=i%12;
  MG.rememberBirth(v,MG.$('bjBLate').checked);return{st:st,br:br,nm:MG.ilju(st,br),gen:(MG.el(st)+4)%5,months:MG.goodMonths(st,BJ[CUR][4])};}
@@ -71,16 +71,16 @@ def _js(pre):
 
 
 def hub():
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('mg-bok','hero-img','부적 든 몽글이')}<p style="color:var(--sub);margin:0">이름과 소원만 넣으면 폰 배경화면용 행운 부적 완성!</p></div>''' + _tool('money') + '''
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('tg-bag','hero-img','부적 든 호랭이')}<p style="color:var(--sub);margin:0">이름과 소원만 넣으면 폰 배경화면용 행운 부적 완성!</p></div>''' + _tool('money') + '''
 <section class="card prose"><h2 class="mt0">부적 배경화면, 이렇게 써요</h2>
-<p>몽글운세 부적은 전통 부적 문양 대신 귀여운 캐릭터와 내 소원을 담은 <b>응원 카드</b>예요. 휴대폰 배경화면이나 잠금화면으로 설정해 두고 하루에 한 번씩 소원을 떠올리는 용도로 즐겨 주세요.</p>
+<p>운세보는 호랭이 부적은 전통 부적 문양 대신 귀여운 캐릭터와 내 소원을 담은 <b>응원 카드</b>예요. 휴대폰 배경화면이나 잠금화면으로 설정해 두고 하루에 한 번씩 소원을 떠올리는 용도로 즐겨 주세요.</p>
 <table class="t"><tr><th>부적</th><th>이럴 때</th></tr><tr><td><a href="/bujeok-money">재물 부적</a></td><td>돈 관리·부수입·저축 목표</td></tr><tr><td><a href="/bujeok-pass">합격 부적</a></td><td>수능·자격증·취업·승진 시험</td></tr><tr><td><a href="/bujeok-love">연애 부적</a></td><td>새 인연·짝사랑·연인과의 행복</td></tr><tr><td><a href="/bujeok-health">건강 부적</a></td><td>나와 가족의 건강 기원</td></tr><tr><td><a href="/bujeok-wish">소원 부적</a></td><td>꼭 이루고 싶은 한 가지</td></tr><tr><td><a href="/bujeok-guard">액막이 부적</a></td><td>삼재·걱정되는 일이 있을 때</td></tr></table>
 <p>생년월일을 넣으면 내 일간에 맞는 <b>행운의 색</b>과 <b>일주 동물</b>, 2027년 운이 좋은 달까지 담은 사주 맞춤 부적으로 만들 수 있어요.</p>
 <p class="note">부적은 재미와 응원을 위한 콘텐츠예요. 효과를 보장하지 않아요.</p></section>'''
     faq = [('부적 만들기는 무료인가요?', '네. 6종 부적을 이름과 소원을 넣어 무료로 만들고 저장할 수 있어요. 고화질·사주 맞춤 부적은 유료예요.'),
            ('배경화면으로 어떻게 저장하나요?', '‘배경화면으로 저장’을 누르면 휴대폰에서는 공유창이 열려요. ‘이미지 저장’을 고른 뒤 사진 앱에서 배경화면으로 설정하세요.'),
            ('친구에게 선물할 수 있나요?', '‘친구에게 부적 선물하기’로 링크를 보내면 친구가 자기 이름을 넣어 바로 받아 갈 수 있어요.')]
-    return page('/bujeok', '부적 만들기 — 귀여운 행운 부적 배경화면 무료 (재물·합격·연애) | 몽글운세', '이름과 소원만 넣으면 귀여운 행운 부적 배경화면 완성. 재물·합격·연애·건강·소원·액막이 6종 부적을 무료로 만들고 저장하세요.', '부적 만들기 🧧 행운 부적 배경화면', body, _js('money'), faq, [('부적 만들기', '/bujeok')], og_title='나만의 행운 부적 만들기 🧧', kw='부적 만들기,부적 만들기 사이트,행운 부적,부적 배경화면,행운 부적 배경화면')
+    return page('/bujeok', '부적 만들기 — 귀여운 행운 부적 배경화면 무료 (재물·합격·연애) | 운세보는 호랭이', '이름과 소원만 넣으면 귀여운 행운 부적 배경화면 완성. 재물·합격·연애·건강·소원·액막이 6종 부적을 무료로 만들고 저장하세요.', '부적 만들기 🧧 행운 부적 배경화면', body, _js('money'), faq, [('부적 만들기', '/bujeok')], og_title='나만의 행운 부적 만들기 🧧', kw='부적 만들기,부적 만들기 사이트,행운 부적,부적 배경화면,행운 부적 배경화면')
 
 
 def sub(k):
@@ -91,7 +91,7 @@ def sub(k):
 <p>생년월일을 넣으면 내 일주 동물과 행운의 색, 2027년 {lab}까지 담은 사주 맞춤 {n}이 돼요. 다른 부적이 필요하면 <a href="/bujeok">부적 만들기 전체</a>에서 골라 보세요.</p>
 <p class="note">재미와 응원을 위한 콘텐츠예요. 효과를 보장하지 않아요.</p></section>'''
     faq = [(f'{n}는 무료인가요?', f'네. 이름과 소원을 넣은 {n} 배경화면은 무료로 만들 수 있어요.'), ('사주 맞춤 부적은 무엇이 다른가요?', '고화질에 하단 문구가 없고, 내 일주 동물·행운의 색·2027년 좋은 달이 들어가요.')]
-    return page(f'/bujeok-{k}', f'{title} | 몽글운세', desc if len(desc)>=60 else desc+' 이름과 소원만 넣으면 무료로 저장할 수 있어요.', f'{n} 만들기 ✨', body, _js(k), faq, [('부적 만들기', '/bujeok'), (n, f'/bujeok-{k}')], kw=kw)
+    return page(f'/bujeok-{k}', f'{title} | 운세보는 호랭이', desc if len(desc)>=60 else desc+' 이름과 소원만 넣으면 무료로 저장할 수 있어요.', f'{n} 만들기 ✨', body, _js(k), faq, [('부적 만들기', '/bujeok'), (n, f'/bujeok-{k}')], kw=kw)
 
 
 def pages():

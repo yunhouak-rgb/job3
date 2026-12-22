@@ -71,7 +71,7 @@ function goCal(){var m=+MG.$('ym').value,d=+MG.$('yd').value;if(!m||!d){MG.$(m?'
 function shareY(){MG.ev('mg_year_share');var z=(Y-4)%12;MG.share(Y+'년생 2027년은?',Y+'년생('+YD.zn[z]+'띠) 2027년은 '+YD.gn[YD.g[z]][0]+'래. 너도 태어난 해 눌러 봐',location.origin+'/year?y='+Y);}
 document.addEventListener('DOMContentLoaded',function(){var q=+new URLSearchParams(location.search).get('y'),b=MG.parse(MG.load('mg-birth')),y=q>=1940&&q<=2020?q:0;dec(y?Math.floor(Math.min(y,2019)/10)*10:b&&b[0]>=1940&&b[0]<2021?Math.floor(Math.min(b[0],2019)/10)*10:1970);if(y)pick(y);});
 </script>'''
-    return page('/year', '2027년 출생연도별 운세 — 내 띠는 합? 무난? 속도 조절? | 몽글운세', '태어난 해만 누르면 2027 양의 해와 합이 드는지, 무난한지, 속도를 조절할 해인지 바로 확인. 1946~2020년생 출생연도표와 삼재띠, 생일로 보는 월별 달력까지.', '2027년, 내 출생연도는?', body, js, faq, [('출생연도별 2027', '/year')], og_title='2027년 내 출생연도는 합? 무난? 속도 조절?', kw='2027 출생연도별 운세,2027 띠별 운세,2027년 띠 궁합,2027 삼재띠', og_img='/img/og/year.jpg')
+    return page('/year', '2027년 출생연도별 운세 — 내 띠는 합? 무난? 속도 조절? | 운세보는 호랭이', '태어난 해만 누르면 2027 양의 해와 합이 드는지, 무난한지, 속도를 조절할 해인지 바로 확인. 1946~2020년생 출생연도표와 삼재띠, 생일로 보는 월별 달력까지.', '2027년, 내 출생연도는?', body, js, faq, [('출생연도별 2027', '/year')], og_title='2027년 내 출생연도는 합? 무난? 속도 조절?', kw='2027 출생연도별 운세,2027 띠별 운세,2027년 띠 궁합,2027 삼재띠', og_img='/img/og/year.jpg')
 
 
 def pages():

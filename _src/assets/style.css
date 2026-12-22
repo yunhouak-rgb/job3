@@ -174,3 +174,5 @@ html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
 .zpick button.on{border-color:#e8654f;background:#fff4ef}
 .mdo{font-size:.86rem;margin-top:6px;padding:8px 10px;border-radius:12px;background:#fff8f2}
 .month .mdo b{display:inline;font:inherit;font-weight:700}
+
+.hero-img,.tile-img,.res-img,.pay-img,.shop-card img,.bundle img{object-fit:contain/*tg*/}

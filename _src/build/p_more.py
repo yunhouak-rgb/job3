@@ -24,7 +24,7 @@ def tarot():
 <div class="row" style="justify-content:center"><button class="btn" id="m1" onclick="mode(1)">오늘의 한 장</button><button class="btn ghost" id="m3" onclick="mode(3)">과거·현재·미래</button></div>
 <p class="note" id="hint">카드 1장을 골라 주세요</p><div class="tarot-deck" id="deck"></div><div id="out"></div></section>
 <section class="card prose"><h2 class="mt0">무료 타로는 어떻게 보나요?</h2>
-<p>몽글운세 타로는 메이저 아르카나 22장으로 봐요. 바보(0번)부터 세계(21번)까지, 사람이 성장해 가는 여정을 그린 카드들이에요. 카드는 매번 무작위로 섞이고, 정방향과 역방향의 뜻이 달라요.</p>
+<p>운세보는 호랭이 타로는 메이저 아르카나 22장으로 봐요. 바보(0번)부터 세계(21번)까지, 사람이 성장해 가는 여정을 그린 카드들이에요. 카드는 매번 무작위로 섞이고, 정방향과 역방향의 뜻이 달라요.</p>
 <p><b>오늘의 한 장</b>은 하루의 메시지를, <b>과거·현재·미래</b>는 고민이 어디서 와서 어디로 가는지 흐름을 보여 줘요. 연애 고민이라면 ‘연인’, ‘별’, ‘태양’ 카드가 반가운 신호예요.</p>
 <table class="t"><tr><th>카드</th><th>정방향</th></tr><tr><td>🌞 태양</td><td>성공·기쁨</td></tr><tr><td>💞 연인</td><td>마음이 통하는 선택</td></tr><tr><td>⭐ 별</td><td>희망·회복</td></tr><tr><td>🎡 운명의 수레바퀴</td><td>행운의 전환점</td></tr></table></section>'''
     faq = [('무료 타로는 하루에 몇 번 볼 수 있나요?', '제한은 없어요. 다만 같은 질문을 여러 번 뽑기보다 처음 나온 카드의 메시지를 곱씹어 보는 걸 추천해요.'),
@@ -43,8 +43,8 @@ function show(){var lab=N===1?['오늘의 메시지']:['과거','현재','미래
 function sh(){MG.share('오늘 나온 타로 카드: '+window._c,'오늘 내 타로 카드는 '+window._c+'! 너도 한 장 뽑아봐 🔮',location.origin+'/tarot');MG.ev('mg_share',{page:'tarot'});}
 document.addEventListener('DOMContentLoaded',deal);
 </script>'''.replace('%T%', tj)
-    body = '<div class="center" style="margin-top:-14px">'+IMG('mg-tarot','hero-img','타로 몽글이')+'</div>'+body+'<div class="card"><h3>💘 연애 고민으로 카드를 뽑았다면</h3><div class="grid"><a class="tile t-pink" href="/love" onclick="MG.ev(\'mg_tarot_to\',{p:\'love27\'})">'+IMG('p-love')+'<b>2027 연애·결혼운</b><small>인연이 오는 달·고백 타이밍</small></a><a class="tile t-lav" href="/gunghap" onclick="MG.ev(\'mg_tarot_to\',{p:\'gh\'})">'+IMG('p-gh')+'<b>궁합 보기</b><small>그 사람과 몇 점?</small></a></div></div>'
-    return page('/tarot', '무료 타로 — 오늘의 타로 카드 한 장·연애 타로 | 몽글운세', '질문을 떠올리고 카드를 고르면 오늘의 메시지를 알려 주는 무료 타로. 메이저 아르카나 22장, 정방향·역방향, 과거·현재·미래 3장 스프레드.', '무료 타로 🔮 오늘의 카드', body, js, faq, [('타로', '/tarot')], kw='무료 타로,타로,오늘의 타로,연애 타로,타로카드')
+    body = '<div class="center" style="margin-top:-14px">'+IMG('tg-shh','hero-img','타로 호랭이')+'</div>'+body+'<div class="card"><h3>💘 연애 고민으로 카드를 뽑았다면</h3><div class="grid"><a class="tile t-pink" href="/love" onclick="MG.ev(\'mg_tarot_to\',{p:\'love27\'})">'+IMG('p-love')+'<b>2027 연애·결혼운</b><small>인연이 오는 달·고백 타이밍</small></a><a class="tile t-lav" href="/gunghap" onclick="MG.ev(\'mg_tarot_to\',{p:\'gh\'})">'+IMG('p-gh')+'<b>궁합 보기</b><small>그 사람과 몇 점?</small></a></div></div>'
+    return page('/tarot', '무료 타로 — 오늘의 타로 카드 한 장·연애 타로 | 운세보는 호랭이', '질문을 떠올리고 카드를 고르면 오늘의 메시지를 알려 주는 무료 타로. 메이저 아르카나 22장, 정방향·역방향, 과거·현재·미래 3장 스프레드.', '무료 타로 🔮 오늘의 카드', body, js, faq, [('타로', '/tarot')], kw='무료 타로,타로,오늘의 타로,연애 타로,타로카드')
 
 
 QS = [
@@ -91,19 +91,19 @@ function card(k){MG.shareCard({img:'/img/'+k+'.webp',kicker:'연애 동물 테�
 function sh(k){MG.share('연애할 때 나는 '+R[k][1]+' '+R[k][0],'연애할 때 나는 '+R[k][1]+'래 ㅋㅋ 너는?',location.origin+'/test/love-animal?r='+k);MG.ev('mg_share',{page:'love',r:k});}
 document.addEventListener('DOMContentLoaded',function(){var r=new URLSearchParams(location.search).get('r');if(r&&R[r])show(r,false);});
 </script>'''.replace('%Q%', qj).replace('%R%', rj)
-    return page('/test/love-animal', '연애 테스트 무료 — 연애할 때 나는 어떤 동물? | 몽글운세', '무료 연애 테스트. 8문항으로 알아보는 나의 연애 동물 유형. 직진 리트리버부터 츤데레 고양이까지, 잘 맞는 동물과 어려운 동물도 알려 드려요.', '연애 동물 테스트 🐾', body, js, faq, [('테스트', '/test/love-animal')], og_title='연애할 때 나는 어떤 동물일까? 🐾', kw='연애 테스트,심리테스트,연애 동물 테스트,연애 유형 테스트')
+    return page('/test/love-animal', '연애 테스트 무료 — 연애할 때 나는 어떤 동물? | 운세보는 호랭이', '무료 연애 테스트. 8문항으로 알아보는 나의 연애 동물 유형. 직진 리트리버부터 츤데레 고양이까지, 잘 맞는 동물과 어려운 동물도 알려 드려요.', '연애 동물 테스트 🐾', body, js, faq, [('테스트', '/test/love-animal')], og_title='연애할 때 나는 어떤 동물일까? 🐾', kw='연애 테스트,심리테스트,연애 동물 테스트,연애 유형 테스트')
 
 
 def about():
-    body = '''<section class="card prose"><p>몽글운세는 사주·궁합·신년운세·타로를 누구나 쉽고 귀엽게 즐길 수 있도록 만든 무료 운세 사이트예요.</p>
+    body = '''<section class="card prose"><p>운세보는 호랭이는 사주·궁합·신년운세·타로를 누구나 쉽고 귀엽게 즐길 수 있도록 만든 무료 운세 사이트예요.</p>
 <h2>계산 기준</h2><ul><li>일주: 양력 생년월일로 계산하며 2000년 1월 1일(무오일)과 2024년 1월 1일(갑자일)로 검산해요.</li><li>띠: 입춘 기준으로 봐요. 2월 2일 이전 출생은 앞 해 띠로 계산해요.</li><li>신년·월운: 해는 입춘, 달은 절기를 경계로 바뀌어요.</li></ul>
 <h2>안내</h2><p>모든 풀이는 전통 명리와 타로의 상징을 쉽게 옮긴 재미 콘텐츠예요. 의료·법률·투자 같은 중요한 결정의 근거로 쓰지 말아 주세요.</p></section>'''
-    return page('/about', '몽글운세 소개 | 몽글운세', '몽글운세는 무료 사주·궁합·신년운세·타로를 쉽고 귀엽게 풀어 주는 운세 사이트예요. 계산 기준과 안내를 확인하세요.', '몽글운세 소개', body, '', None, [('소개', '/about')], app=False)
+    return page('/about', '운세보는 호랭이 소개 | 운세보는 호랭이', '운세보는 호랭이는 무료 사주·궁합·신년운세·타로를 쉽고 귀엽게 풀어 주는 운세 사이트예요. 계산 기준과 안내를 확인하세요.', '운세보는 호랭이 소개', body, '', None, [('소개', '/about')], app=False)
 
 
 def privacy():
-    body = '''<section class="card prose"><h2 class="mt0">수집하는 정보</h2><p>몽글운세는 회원가입이 없고, 입력한 생년월일을 서버로 보내거나 저장하지 않아요. 생년월일은 다시 입력하지 않도록 이용자 기기의 브라우저 저장소(localStorage)에만 보관되며, 브라우저 설정에서 언제든 지울 수 있어요.</p>
+    body = '''<section class="card prose"><h2 class="mt0">수집하는 정보</h2><p>운세보는 호랭이는 회원가입이 없고, 입력한 생년월일을 서버로 보내거나 저장하지 않아요. 생년월일은 다시 입력하지 않도록 이용자 기기의 브라우저 저장소(localStorage)에만 보관되며, 브라우저 설정에서 언제든 지울 수 있어요.</p>
 <h2>방문 통계</h2><p>서비스 개선을 위해 Google Analytics로 방문 페이지, 기기 종류 같은 익명 통계를 수집해요. 생년월일은 통계로 보내지 않아요. 어떤 결과 유형(예: 일주 이름, 궁합 점수)이 많이 나왔는지만 익명으로 집계해요.</p>
 <h2>유료 콘텐츠 결제</h2><p>유료 콘텐츠 결제는 외부 결제 서비스(래피드)에서 이루어지며, 결제에 필요한 정보는 해당 서비스의 개인정보처리방침에 따라요.</p>
 <p class="note">시행일: 2026년 12월 15일</p></section>'''
-    return page('/privacy', '개인정보처리방침 | 몽글운세', '몽글운세 개인정보처리방침. 입력한 생년월일은 서버에 저장하지 않고 내 기기에만 남으며, 익명 방문 통계만 수집해요.', '개인정보처리방침', body, '', None, [('개인정보처리방침', '/privacy')], app=False)
+    return page('/privacy', '개인정보처리방침 | 운세보는 호랭이', '운세보는 호랭이 개인정보처리방침. 입력한 생년월일은 서버에 저장하지 않고 내 기기에만 남으며, 익명 방문 통계만 수집해요.', '개인정보처리방침', body, '', None, [('개인정보처리방침', '/privacy')], app=False)

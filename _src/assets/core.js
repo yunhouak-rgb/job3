@@ -1,4 +1,4 @@
-/* 몽글운세 공통 엔진 — 일주 계산(기준일 2000-01-01 = 무오, 검증값 2024-01-01 갑자) */
+/* 운세보는 호랭이 공통 엔진 — 일주 계산(기준일 2000-01-01 = 무오, 검증값 2024-01-01 갑자) */
 var MG={};
 MG.S='갑을병정무기경신임계';MG.B='자축인묘진사오미신유술해';
 MG.HS='甲乙丙丁戊己庚辛壬癸';MG.HB='子丑寅卯辰巳午未申酉戌亥';
@@ -88,12 +88,12 @@ MG.P={
  ny27:{n:'2027 신년운세 12개월 리포트',s:'2027 신년운세',img:'p-ny27',price:4900,url:'https://www.latpeed.com/products/LmLXq',h:['236694ae69a89b01a41960dd8402aa8f71b22fbe442836e7012d16775a888d86','a03d37f6b920a15ac847a468d17584aad3535cb60c5ce03aaf1dc8b6e4acd0af'],page:'/2027'},
  love27:{n:'2027 연애·결혼운 리포트',s:'연애·결혼운',img:'p-love',price:4900,url:'https://www.latpeed.com/products/Bi2UF',h:['2725c621e2dc61614be9e7e6ecc5333aff11eb6dbe49eea6d7aaec1cb51c1d50'],page:'/love'},
  gh:{n:'궁합 상세 리포트',s:'궁합 상세',img:'p-gh',price:4900,url:'https://www.latpeed.com/products/A5j7S',h:['ef8015010043b6a748e5e7159a693c36a42eb9d5d6c6771119d8af465bb2e83e'],page:'/gunghap'},
- bj:{n:'사주 맞춤 행운 부적 (고화질)',s:'맞춤 부적',img:'mg-bok',price:2900,url:'https://www.latpeed.com/products/OLiRk',h:['0f6195d04ac4866fcb91f36a266470cf0179ce457207558545b2b086c8f0e427'],page:'/bujeok'},
- gm:{n:'사주 맞춤 개명 이름 후보 리포트',s:'개명 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/pN3Zb',h:['8ca43f36c5e4281d4694b838ce860803a4c43b30744e7df2373eb1147aba46a8'],page:'/gaemyeong'},
- nm:{n:'사주 맞춤 아기 이름 후보 리포트',s:'아기 이름 후보',img:'mg-love',price:9900,url:'https://www.latpeed.com/products/BhH_V',h:['fac217301d18893a253cbd40cbec0b43f5ae828d30604848e9aa4fc45a078510'],page:'/naming'},
+ bj:{n:'사주 맞춤 행운 부적 (고화질)',s:'맞춤 부적',img:'tg-bag',price:2900,url:'https://www.latpeed.com/products/OLiRk',h:['0f6195d04ac4866fcb91f36a266470cf0179ce457207558545b2b086c8f0e427'],page:'/bujeok'},
+ gm:{n:'사주 맞춤 개명 이름 후보 리포트',s:'개명 이름 후보',img:'tg-up',price:9900,url:'https://www.latpeed.com/products/pN3Zb',h:['8ca43f36c5e4281d4694b838ce860803a4c43b30744e7df2373eb1147aba46a8'],page:'/gaemyeong'},
+ nm:{n:'사주 맞춤 아기 이름 후보 리포트',s:'아기 이름 후보',img:'tg-up',price:9900,url:'https://www.latpeed.com/products/BhH_V',h:['fac217301d18893a253cbd40cbec0b43f5ae828d30604848e9aa4fc45a078510'],page:'/naming'},
  ny27s:{n:'2027 내 운 한 장 요약 카드',s:'2027 요약 카드',img:'p-ny27',price:1900,url:'https://www.latpeed.com/products/312Qe',h:['803bfbd00e0ddcb3f983a336c8442678cce0be6415278de6a3558e02532af6c9'],page:'/2027'},
  fam:{n:'2027 가족 신년운세 리포트 (6명까지)',s:'가족 신년운세',img:'tg-read',price:9900,url:'https://www.latpeed.com/products/rLWSZ',h:['b00eb4813ab05ffcc4a9953dbf30a5af89163774d448c49b8f5f05bb7738fffb'],page:'/family'},
- pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'p-pkg',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
+ pkg:{n:'올인원 3종 패키지',s:'3종 패키지',img:'tg-bag',price:9900,url:'https://www.latpeed.com/products/pzrHX',h:['8b2448e9b7489829be6a05108f3a55af515a911ad0bdd40f344a675befaeb2f9']}
 };
 MG.won=function(n){return n.toLocaleString('ko-KR')+'원';};
 MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0||(['ny27','love27','gh','pkg'].indexOf(k)>=0&&MG.P.pkg.h.indexOf(v)>=0)))return true;if(k==='ny27'&&MG.P.ny27.h.indexOf(MG.load('nf27-unlock'))>=0)return true;if(k==='ny27s'&&MG.unlocked('ny27'))return true;if(k==='ny27'&&MG.unlocked('fam'))return true;return false;};
@@ -108,11 +108,11 @@ MG.payBox=function(k,o){var p=MG.P[k],others=['ny27','love27','gh'].filter(funct
  var btn=p.url?'<a class="btn gold w" href="'+p.url+'" target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\''+k+'\'})">'+(o.cta||'전체 열기')+' →</a><div class="trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 즉시 전용 링크 전달</span><span>1회 결제 '+MG.won(p.price)+'</span></div>'
   :(reserved?'<div class="btn ghost w" aria-disabled="true">출시 알림 신청 완료 💌</div>':'<button class="btn gold w" onclick="MG.reserve(\''+k+'\')">'+(o.cta||'전체 열기')+' — 사전 예약</button><div class="trust"><span>곧 출시 · 출시가 '+MG.won(p.price)+'</span><span>지금은 결제 없이 예약만 받아요</span></div>');
  var pk=MG.P.pkg,sum=MG.P.ny27.price+MG.P.love27.price+MG.P.gh.price;
- return '<div class="pay" id="pay"><div class="pay-top">'+MG.img(p.img,'pay-img',p.n)+'<div><small class="pay-kicker">'+(o.kicker||'몽글 리포트')+'</small><h3>'+o.title+'</h3></div></div>'
+ return '<div class="pay" id="pay"><div class="pay-top">'+MG.img(p.img,'pay-img',p.n)+'<div><small class="pay-kicker">'+(o.kicker||'호랭이 리포트')+'</small><h3>'+o.title+'</h3></div></div>'
   +'<ul class="pay-list">'+o.items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'
   +(o.seasonal?'<p class="pay-season">⏰ '+o.seasonal+'</p>':'')
   +btn+'<div id="res-'+k+'"></div>'
-  +(k==='fam'?'':'<a class="bundle" href="/shop" onclick="MG.ev(\'mg_bundle_click\',{from:\''+k+'\'})">'+MG.img('p-pkg','',' ')+'<span><b>3종 한 번에 '+MG.won(pk.price)+'</b><small>신년운세+연애·결혼운+궁합 상세 · 따로 사면 '+MG.won(sum)+'</small></span><i>›</i></a>')
+  +(k==='fam'?'':'<a class="bundle" href="/shop" onclick="MG.ev(\'mg_bundle_click\',{from:\''+k+'\'})">'+MG.img('tg-bag','',' ')+'<span><b>3종 한 번에 '+MG.won(pk.price)+'</b><small>신년운세+연애·결혼운+궁합 상세 · 따로 사면 '+MG.won(sum)+'</small></span><i>›</i></a>')
   +'<details class="codebox"><summary>이미 구매했어요 (이용 코드 입력)</summary><div class="row"><input class="in" id="code-'+k+'" placeholder="이용 코드" style="flex:1"><button class="btn" onclick="MG.codeBtn(\''+k+'\')">열기</button></div><div class="note" id="cmsg-'+k+'"></div></details>'
   +'<p class="note">재미로 보는 콘텐츠예요. 디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있어요.</p></div>';};
 MG.codeBtn=async function(k){var g=await MG.applyCode(MG.$('code-'+k).value);if(g.length){location.reload();}else MG.$('cmsg-'+k).textContent='코드를 다시 확인해 주세요.';};
@@ -143,7 +143,7 @@ MG.card=async function(o){/* o={img, kicker, title, sub, lines:[], path} */
  c.fillStyle='rgba(255,255,255,.6)';for(var i=0;i<30;i++){c.beginPath();c.arc((i*397)%W,(i*613)%H,6+(i*7)%16,0,7);c.fill();}
  c.fillStyle='#fff';c.shadowColor='rgba(200,140,180,.25)';c.shadowBlur=40;var x=80,y=260,w=W-160,h=1300,r=60;
  c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill();c.shadowColor='transparent';
- c.textAlign='center';c.fillStyle='#d4567a';c.font='44px Jua';c.fillText(o.kicker||'몽글운세',W/2,200);
+ c.textAlign='center';c.fillStyle='#d4567a';c.font='44px Jua';c.fillText(o.kicker||'운세보는 호랭이',W/2,200);
  if(o.img){try{var im=await new Promise(function(r,j){var a=new Image();a.onload=function(){r(a);};a.onerror=j;a.src=o.img;});c.drawImage(im,W/2-230,300,460,460);}catch(e){}}
  c.fillStyle='#4a3b52';c.font='92px Jua';c.fillText(o.title,W/2,880);
  c.fillStyle='#8a7b91';c.font='48px Jua';if(o.sub)c.fillText(o.sub,W/2,960);

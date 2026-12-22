@@ -3,7 +3,7 @@ from p_main import IMG
 
 
 def _parts():
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('mg-love','hero-img','작명 몽글이')}<p style="color:var(--sub);margin:0">아기 사주에 부족한 기운을 채워 주는 이름, 대법원 인명용 한자로 찾아요</p></div>
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('tg-up','hero-img','작명 호랭이')}<p style="color:var(--sub);margin:0">아기 사주에 부족한 기운을 채워 주는 이름, 대법원 인명용 한자로 찾아요</p></div>
 <section class="card">
 <label class="f" for="nb">아기 생년월일 (양력)</label><input class="in" type="date" id="nb" min="1920-01-01" max="2028-12-31">
 <label class="f" for="nt">태어난 시간 <span class="note">(모르면 비워 두세요)</span></label><input class="in" type="time" id="nt">
@@ -13,14 +13,14 @@ def _parts():
 <div id="modeA" style="margin-top:10px"><div class="row"><div style="flex:1"><label class="f" for="n1">이름 첫 글자</label><input class="in" id="n1" maxlength="1" placeholder="예: 서" oninput="fillSel('n1','n1h')"><select class="in" id="n1h" style="margin-top:6px"></select></div><div style="flex:1"><label class="f" for="n2">이름 둘째 글자</label><input class="in" id="n2" maxlength="1" placeholder="예: 윤" oninput="fillSel('n2','n2h')"><select class="in" id="n2h" style="margin-top:6px"></select></div></div></div>
 <div style="margin-top:14px"><button class="btn w" id="go" onclick="run()">이름 풀이 보기 ✍️</button></div></section>
 <div id="out"></div>
-<section class="card prose"><h2 class="mt0">몽글 작명은 이렇게 봐요</h2>
+<section class="card prose"><h2 class="mt0">호랭이 작명은 이렇게 봐요</h2>
 <ul><li><b>사주 오행</b> — 생년월일(과 시간)로 연·월·일(·시) 기둥을 세우고 목·화·토·금·수가 몇 개인지 세요. 달은 절기(입춘·경칩…)로 나눠요.</li>
 <li><b>수리 4격</b> — 한자 획수로 원격(이름 두 글자)·형격(성+첫 글자)·이격(성+끝 글자)·정격(전체)을 만들어 81수 길흉을 봐요. 획수는 성명학에서 쓰는 <b>원획</b>(氵는 水로 4획, 艹는 艸로 6획처럼)으로 세요.</li>
 <li><b>발음오행</b> — 성과 이름 첫소리의 오행이 서로 살려 주는지 봐요. ㄱㅋ 목, ㄴㄷㄹㅌ 화, ㅇㅎ 토, ㅅㅈㅊ 금, ㅁㅂㅍ 수로 보는 다수설 기준이에요.</li></ul>
-<p><b>몽글 점수(100점)</b> = 수리 4격 50점(길 12.5점, 자료마다 다른 수 6점) + 발음 흐름 25점(상생 12.5점, 같은 오행 8점) + 사주 보완 25점(이름 첫소리가 사주에 가장 적은 오행이면 25점).</p>
+<p><b>호랭이 점수(100점)</b> = 수리 4격 50점(길 12.5점, 자료마다 다른 수 6점) + 발음 흐름 25점(상생 12.5점, 같은 오행 8점) + 사주 보완 25점(이름 첫소리가 사주에 가장 적은 오행이면 25점).</p>
 <p class="note">한자 목록은 대법원 전자가족관계등록시스템의 인명용 한자 조회 결과예요. 81수 길흉은 자료마다 다른 수(49·51·58·73·75·77)를 따로 표시했어요. 성명학은 학파마다 기준이 달라요. 재미와 참고용으로 봐 주시고, 출생신고 전에는 대법원 인명용 한자 조회로 한 번 더 확인하세요.</p></section>'''
     faq = [('사주 작명 무료로 볼 수 있나요?', '네. 지은 이름 풀이와 사주 맞춤 이름 후보 3개를 무료로 볼 수 있어요.'),
-           ('어떤 한자를 쓸 수 있나요?', '대법원이 정한 인명용 한자만 출생신고에 쓸 수 있어요. 몽글운세는 대법원 인명용 한자 조회 결과에서 한자를 골라요.'),
+           ('어떤 한자를 쓸 수 있나요?', '대법원이 정한 인명용 한자만 출생신고에 쓸 수 있어요. 운세보는 호랭이는 대법원 인명용 한자 조회 결과에서 한자를 골라요.'),
            ('태어난 시간을 몰라도 되나요?', '네. 시간이 없으면 연·월·일 세 기둥으로 봐요. 시간을 넣으면 시주까지 함께 봐요.'),
            ('획수는 어떻게 세나요?', '성명학에서 쓰는 원획 기준이에요. 氵(삼수변)는 水로 4획, 扌는 手로 4획, 艹는 艸로 6획, 辶는 7획처럼 본래 글자로 세요.')]
     js = r'''<script src="/assets/naming.js"></script><script>
@@ -45,7 +45,7 @@ async function run(){await NM.load();var B=base();if(!B)return;var r=(document.q
   var A=[ah.split('|')[0],+ah.split('|')[1]],Bb=[bh.split('|')[0],+bh.split('|')[1]],sc=NM.score({s:B.sh[1],a:A[1],b:Bb[1],sur:B.sur,n1:a,n2:b,weak:B.w}),g=sc.g;
   var rows=[['원격','이름 두 글자',g.won,'어린 시절'],['형격','성 + 첫 글자',g.hyeong,'청년기'],['이격','성 + 끝 글자',g.i,'중년기'],['정격','전체',g.jeong,'평생·말년']].map(function(x){var t=TAG[NM.suri(x[2])];return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td><span class="tag '+t[1]+'">'+t[0]+'</span></td><td class="note">'+x[3]+'</td></tr>';}).join('');
   var e=sc.e,f1=NM.rel(e[0],e[1]),f2=NM.rel(e[1],e[2]);
-  h+='<div class="card fade"><div class="big"><small>'+B.sur+a+b+' ('+B.sh[0]+A[0]+Bb[0]+')</small><b>몽글 점수 '+sc.total+'점</b><div class="bar" style="max-width:280px;margin:8px auto"><i style="width:'+sc.total+'%"></i></div><small>수리 '+sc.parts.suri+' · 발음 흐름 '+sc.parts.flow+' · 사주 보완 '+sc.parts.bal+'</small></div>'
+  h+='<div class="card fade"><div class="big"><small>'+B.sur+a+b+' ('+B.sh[0]+A[0]+Bb[0]+')</small><b>호랭이 점수 '+sc.total+'점</b><div class="bar" style="max-width:280px;margin:8px auto"><i style="width:'+sc.total+'%"></i></div><small>수리 '+sc.parts.suri+' · 발음 흐름 '+sc.parts.flow+' · 사주 보완 '+sc.parts.bal+'</small></div>'
   +'<h3>🔢 수리 4격 (원획)</h3><p class="note">'+B.sh[0]+' '+B.sh[1]+'획 · '+A[0]+' '+A[1]+'획 · '+Bb[0]+' '+Bb[1]+'획</p><div style="overflow-x:auto"><table class="t"><tr><th>격</th><th>계산</th><th>수</th><th>길흉</th><th>시기</th></tr>'+rows+'</table></div>'
   +'<h3>🗣️ 발음오행</h3><p>'+B.sur+'('+NM.EL[e[0]]+') → '+a+'('+NM.EL[e[1]]+') → '+b+'('+NM.EL[e[2]]+') · '+f1[0]+', '+f2[0]+'</p>'
   +'<h3>🌱 사주 보완</h3><p>'+(sc.parts.bal===25?'이름 첫소리에 아기 사주에 부족한 기운이 들어 있어요.':'이름 첫소리가 사주에 부족한 기운('+B.w.map(function(i){return NM.EL[i];}).join('·')+')과는 거리가 있어요. 아래에서 사주 맞춤 이름을 찾아보세요.')+'</p>'
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromU
 def naming():
     body, faq, js = _parts()
     body += '<p class="center note">어른 이름을 바꾸려면 → <a href="/gaemyeong">개명 이름 추천</a></p>'
-    return page('/naming', '사주 작명 무료 — 아기 이름 풀이 점수·사주 맞춤 이름 | 몽글운세', '무료 사주 작명. 아기 생년월일로 사주에 부족한 오행을 찾고, 대법원 인명용 한자와 원획 수리 4격·발음오행으로 이름 풀이 점수와 사주 맞춤 이름 후보를 보여 드려요.', '사주 작명 ✍️ 아기 이름', body, js, faq, [('사주 작명', '/naming')], og_title='우리 아기 사주에 맞는 이름은? ✍️', kw='사주 작명,사주 작명 무료,아기 이름 작명,이름 풀이,이름 풀이 무료,작명 사이트')
+    return page('/naming', '사주 작명 무료 — 아기 이름 풀이 점수·사주 맞춤 이름 | 운세보는 호랭이', '무료 사주 작명. 아기 생년월일로 사주에 부족한 오행을 찾고, 대법원 인명용 한자와 원획 수리 4격·발음오행으로 이름 풀이 점수와 사주 맞춤 이름 후보를 보여 드려요.', '사주 작명 ✍️ 아기 이름', body, js, faq, [('사주 작명', '/naming')], og_title='우리 아기 사주에 맞는 이름은? ✍️', kw='사주 작명,사주 작명 무료,아기 이름 작명,이름 풀이,이름 풀이 무료,작명 사이트')
 
 
 def gaemyeong():
@@ -78,7 +78,7 @@ def gaemyeong():
          ("나머지 이름 후보 ", "나머지 개명 후보 "), ("이름 후보 전체 보기", "개명 후보 전체 보기"),
          ("📋 출생신고 전 대법원 인명용 한자 재확인 안내", "📋 개명 신청 전 대법원 인명용 한자 재확인 안내"),
          ("최근 대법원 출생신고 상위 이름 목록에 오른 이름", "최근 대법원 출생신고 상위 이름 목록에 오른 요즘 이름"),
-         ("mg_name_rec", "mg_gm_rec"), ("작명 몽글이", "개명 몽글이")]
+         ("mg_name_rec", "mg_gm_rec"), ("작명 호랭이", "개명 호랭이")]
     for a, b in R:
         assert a in body + js, a
         body = body.replace(a, b); js = js.replace(a, b)
@@ -91,10 +91,10 @@ def gaemyeong():
 <p class="note">개명은 가정법원(가족관계등록 관서)에 허가를 신청하는 절차예요. 신청 방법과 필요 서류는 대법원 전자가족관계등록시스템에서 확인해 주세요.</p></section>"""
     body = body + extra + '<p class="center note">아기 이름을 찾는다면 → <a href="/naming">사주 작명</a></p>'
     faq = [('개명 이름 추천 무료로 볼 수 있나요?', '네. 지금 이름 진단과 사주 맞춤 개명 후보 3개를 무료로 볼 수 있어요.'),
-           ('개명할 때 쓸 수 있는 한자는요?', '대법원이 정한 인명용 한자만 쓸 수 있어요. 몽글운세는 대법원 인명용 한자 조회 결과에서 한자를 골라요.'),
+           ('개명할 때 쓸 수 있는 한자는요?', '대법원이 정한 인명용 한자만 쓸 수 있어요. 운세보는 호랭이는 대법원 인명용 한자 조회 결과에서 한자를 골라요.'),
            ('태어난 시간을 몰라도 되나요?', '네. 시간이 없으면 연·월·일 세 기둥으로 봐요. 시간을 넣으면 시주까지 함께 봐요.'),
            ('획수는 어떻게 세나요?', '성명학에서 쓰는 원획 기준이에요. 氵(삼수변)는 水로 4획, 扌는 手로 4획, 艹는 艸로 6획처럼 본래 글자로 세요.')]
-    return page('/gaemyeong', '개명 이름 추천 무료 — 사주 개명 작명·지금 이름 진단 | 몽글운세', '무료 개명 이름 추천. 생년월일로 사주에 부족한 오행을 찾고, 지금 이름을 수리 4격·발음오행으로 진단한 뒤 대법원 인명용 한자로 사주 맞춤 개명 이름 후보를 보여 드려요.', '개명 이름 추천 ✍️ 사주 개명', body, js, faq, [('개명 이름 추천', '/gaemyeong')], og_title='내 사주에 맞는 새 이름은? ✍️', kw='개명 이름 추천,개명 이름,사주 개명,개명 작명,이름 풀이 무료,개명 이름 짓기')
+    return page('/gaemyeong', '개명 이름 추천 무료 — 사주 개명 작명·지금 이름 진단 | 운세보는 호랭이', '무료 개명 이름 추천. 생년월일로 사주에 부족한 오행을 찾고, 지금 이름을 수리 4격·발음오행으로 진단한 뒤 대법원 인명용 한자로 사주 맞춤 개명 이름 후보를 보여 드려요.', '개명 이름 추천 ✍️ 사주 개명', body, js, faq, [('개명 이름 추천', '/gaemyeong')], og_title='내 사주에 맞는 새 이름은? ✍️', kw='개명 이름 추천,개명 이름,사주 개명,개명 작명,이름 풀이 무료,개명 이름 짓기')
 
 
 def pages():

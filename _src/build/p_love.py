@@ -3,7 +3,7 @@ from p_main import BIRTH, GENDER, IMG
 
 
 def love():
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('p-love','hero-img','연애운 몽글이')}<p style="color:var(--sub);margin:0">2027년, 인연은 언제 올까요? 생년월일로 짚어 드려요</p></div>
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('p-love','hero-img','연애운 호랭이')}<p style="color:var(--sub);margin:0">2027년, 인연은 언제 올까요? 생년월일로 짚어 드려요</p></div>
 <section class="card">{BIRTH.format(id='lb')}{GENDER.format(n='lg')}<div style="margin-top:14px"><button class="btn w" onclick="run(true)">2027 연애·결혼운 보기 💘</button></div></section>
 <div id="out"></div>
 <section class="card prose"><h2 class="mt0">사주로 연애운·결혼운은 어떻게 보나요?</h2>
@@ -68,12 +68,12 @@ function run(scroll){var C=ctx();if(!C){if(scroll)alert('생년월일을 넣어 
 function sh(){MG.share('2027년 내 인연이 오는 달은?','2027년 인연이 오는 달이 '+window._n+'개래 💘 너도 봐봐',location.origin+'/love');}
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('lb','lbLate');var g=MG.load('mg-g');if(g){var el=document.querySelector('input[name=lg][value='+g+']');if(el)el.checked=true;}if(MG.$('lb').value)run(false);});
 </script>'''
-    return page('/love', '2027 연애운·결혼운 무료 — 생년월일 사주로 보는 인연 오는 달 | 몽글운세', '생년월일로 무료로 보는 2027년 연애운·결혼운. 나의 도화 여부, 연애 성향, 인연이 들어오는 달과 고백 타이밍, 이별수 주의 달까지 사주로 짚어 드려요.', '2027 연애·결혼운 💘 인연은 언제?', body, js, faq, [('연애·결혼운', '/love')], og_title='2027년, 내 인연이 오는 달은? 💘', kw='연애운,2027 연애운,결혼운 사주,재회운,도화살,연애운 사주 무료')
+    return page('/love', '2027 연애운·결혼운 무료 — 생년월일 사주로 보는 인연 오는 달 | 운세보는 호랭이', '생년월일로 무료로 보는 2027년 연애운·결혼운. 나의 도화 여부, 연애 성향, 인연이 들어오는 달과 고백 타이밍, 이별수 주의 달까지 사주로 짚어 드려요.', '2027 연애·결혼운 💘 인연은 언제?', body, js, faq, [('연애·결혼운', '/love')], og_title='2027년, 내 인연이 오는 달은? 💘', kw='연애운,2027 연애운,결혼운 사주,재회운,도화살,연애운 사주 무료')
 
 
 def shop():
-    body = '''<div class="center" style="margin-top:-14px"><img src="/img/p-pkg.webp" class="hero-img" alt="몽글 선물상자"></div>
-<p class="center" style="color:var(--sub);margin:0">생년월일 하나로 열리는 몽글 리포트. 가입 없이 결제하고 바로 열어요</p>
+    body = '''<div class="center" style="margin-top:-14px"><img src="/img/tg-bag.webp" class="hero-img" alt="선물상자"></div>
+<p class="center" style="color:var(--sub);margin:0">생년월일 하나로 열리는 호랭이 리포트. 가입 없이 결제하고 바로 열어요</p>
 <div id="shop"></div>
 <section class="card prose"><h2 class="mt0">받는 방법</h2><ol><li>원하는 리포트를 골라 결제해요(가입 필요 없음).</li><li>결제하면 전용 링크(이용 코드)가 바로 전달돼요.</li><li>링크를 열고 생년월일을 넣으면 전체 결과가 열려요. 같은 기기에서는 가족·연인 생일도 넣어 볼 수 있어요.</li></ol>
 <p class="note">모든 리포트는 전통 명리를 바탕으로 한 재미 콘텐츠예요. 디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있어요.</p></section>'''
@@ -81,11 +81,11 @@ def shop():
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();
  var D={ny27:'2027년 1~12월 직장·재물·연애·대인운과 좋은 달·조심할 달 요약',love27:'인연이 오는 달·고백 타이밍·이별수·결혼운·재회운·잘 맞는 상대',gh:'끌림의 이유·천간합·싸움 패턴과 화해법·2027 커플 월별 흐름',fam:'6명까지 12개월 가족 달력·가족 사이 관계·부모님께 보내는 선물 링크'};
  var sum=MG.P.ny27.price+MG.P.love27.price+MG.P.gh.price,pk=MG.P.pkg;
- var h='<a class="card shop-card" href="'+(pk.url||'#pk')+'" '+(pk.url?'target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\'pkg\'})" ':'onclick="MG.ev(\'mg_shop_click\',{p:\'pkg\'});MG.reserve(\'pkg\');return false;" ')+'style="background:linear-gradient(160deg,#f3eeff,#ffeef4);border:2px solid #d9ccff">'+MG.img('p-pkg','',pk.n)+'<span><b>올인원 3종 패키지 <span class="ribbon">추천</span></b><small>신년운세 + 연애·결혼운 + 궁합 상세를 한 번에. 코드 하나로 세 리포트가 모두 열려요.</small><span class="pr">'+MG.won(pk.price)+'</span> <small style="display:inline;text-decoration:line-through">'+MG.won(sum)+'</small> <small style="display:inline">따로 살 때보다 '+MG.won(sum-pk.price)+' 아껴요</small></span></a><div id="res-pkg"></div>';
+ var h='<a class="card shop-card" href="'+(pk.url||'#pk')+'" '+(pk.url?'target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\'pkg\'})" ':'onclick="MG.ev(\'mg_shop_click\',{p:\'pkg\'});MG.reserve(\'pkg\');return false;" ')+'style="background:linear-gradient(160deg,#f3eeff,#ffeef4);border:2px solid #d9ccff">'+MG.img('tg-bag','',pk.n)+'<span><b>올인원 3종 패키지 <span class="ribbon">추천</span></b><small>신년운세 + 연애·결혼운 + 궁합 상세를 한 번에. 코드 하나로 세 리포트가 모두 열려요.</small><span class="pr">'+MG.won(pk.price)+'</span> <small style="display:inline;text-decoration:line-through">'+MG.won(sum)+'</small> <small style="display:inline">따로 살 때보다 '+MG.won(sum-pk.price)+' 아껴요</small></span></a><div id="res-pkg"></div>';
  ['ny27','fam','love27','gh'].forEach(function(k){var p=MG.P[k];h+='<a class="card shop-card" href="'+p.page+'" onclick="MG.ev(\'mg_shop_click\',{p:\''+k+'\'})">'+MG.img(p.img,'',p.n)+'<span><b>'+p.n+(MG.unlocked(k)?' <span class="ribbon" style="background:#3fbf9c">열림</span>':'')+'</b><small>'+D[k]+'</small><span class="pr">'+MG.won(p.price)+'</span> <small style="display:inline">· 무료 미리보기 있음</small></span></a>';});
  h+='<details class="card codebox"><summary>이용 코드 입력하기</summary><div class="row"><input class="in" id="code-shop" placeholder="이용 코드" style="flex:1"><button class="btn" onclick="MG.codeBtn(\'shop\')">열기</button></div><div class="note" id="cmsg-shop"></div></details>';
  MG.$('shop').innerHTML=h;MG.ev('mg_shop_view');});
 </script>'''
     faq = [('패키지는 무엇이 다른가요?', '신년운세·연애결혼운·궁합 상세 세 리포트를 코드 하나로 모두 열 수 있어요. 따로 사는 것보다 저렴해요.'),
            ('결제 후 어떻게 보나요?', '결제하면 전용 링크(이용 코드)가 전달되고, 링크를 열면 바로 전체 결과가 열려요.')]
-    return page('/shop', '몽글 상점 — 2027 신년운세·연애운·궁합 리포트 | 몽글운세', '생년월일로 보는 몽글 리포트 모음. 2027 신년운세 12개월, 연애·결혼운, 궁합 상세 리포트와 3종 패키지.', '몽글 상점 🎁', body, js, faq, [('몽글 상점', '/shop')], app=False, kw='신년운세 리포트,연애운 리포트,궁합 리포트')
+    return page('/shop', '호랭이 상점 — 2027 신년운세·연애운·궁합 리포트 | 운세보는 호랭이', '생년월일로 보는 호랭이 리포트 모음. 2027 신년운세 12개월, 연애·결혼운, 궁합 상세 리포트와 3종 패키지.', '호랭이 상점 🎁', body, js, faq, [('호랭이 상점', '/shop')], app=False, kw='신년운세 리포트,연애운 리포트,궁합 리포트')

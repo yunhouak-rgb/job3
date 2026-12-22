@@ -11,7 +11,7 @@ def card(i):
     nm = f'{k}({al})' if al else k
     prv, nxt = C[i - 1] if i > 0 else None, C[i + 1] if i < len(C) - 1 else None
     nav = (f'<a href="/tarot-card/{prv[0]}">← {prv[1]}번 {prv[2]}</a>' if prv else '<span></span>') + (f'<a href="/tarot-card/{nxt[0]}">{nxt[1]}번 {nxt[2]} →</a>' if nxt else '<span></span>')
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('mg-tarot','hero-img','타로 몽글이')}<p style="color:var(--sub);margin:0">메이저 아르카나 {n}번 · {e}</p></div>
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('tg-shh','hero-img','타로 호랭이')}<p style="color:var(--sub);margin:0">메이저 아르카나 {n}번 · {e}</p></div>
 <section class="card answer"><p><b>타로 {nm} 카드 의미</b>는 정방향에서 <b>{up.split('.')[0]}</b>, 역방향에서 <b>{rv.split('.')[0]}</b>입니다. {nm} 카드는 메이저 아르카나 22장 가운데 {n}번 카드입니다.</p></section>
 <section class="card prose"><h2 class="mt0">{k} 카드 그림과 상징</h2><p>{pic} 라이더-웨이트 타로를 기준으로 한 설명이며, 덱마다 그림은 조금씩 다를 수 있습니다.</p>
 <h2>{k} 카드 정방향 의미</h2><p>{up}</p>
@@ -23,7 +23,7 @@ def card(i):
 <section class="card"><h2 class="mt0">다른 타로카드 의미</h2><p>{' '.join(f'<a class="tag soso" href="/tarot-card/{c[0]}">{c[1]} {c[2]}</a>' for c in C)}</p></section>'''
     faq = [(f'타로 {k} 카드 정방향 뜻은?', up), (f'타로 {k} 카드 역방향 뜻은?', rv), (f'{k} 카드는 연애에서 어떤 의미인가요?', love)]
     kw = f'타로 {k},{k} 카드,타로카드 {k} 의미,{k} 카드 뜻,{k} 역방향,{e}' + (f',{al} 카드,타로 {al}' if al else '')
-    return page(f'/tarot-card/{s}', f'타로 {nm} 카드 의미 — 정방향·역방향·연애 해석 | 몽글운세',
+    return page(f'/tarot-card/{s}', f'타로 {nm} 카드 의미 — 정방향·역방향·연애 해석 | 운세보는 호랭이',
                 f'타로카드 {n}번 {nm}({e}) 카드 의미. 정방향은 {up.split(".")[0]}, 역방향은 {rv.split(".")[0]}. 연애·일·돈 해석과 그림 상징까지 정리했습니다.',
                 f'타로 {nm} 카드 의미 🔮', body, '', faq, [('타로카드 의미', '/column/tarot-meaning'), (k, f'/tarot-card/{s}')],
                 og_title=f'타로 {k} 카드, 무슨 뜻일까? 🔮', kw=kw, app=False, og_img='/img/og/col-tarot-meaning.jpg')

@@ -18,7 +18,7 @@ def rel(a, b):
 
 
 def name_gunghap():
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('mg-love','hero-img','이름 궁합 몽글이')}<p style="color:var(--sub);margin:0">어릴 때 공책에 적던 그 이름 궁합, 획수 피라미드로 계산해 드려요</p></div>
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('tg-up','hero-img','이름 궁합 호랭이')}<p style="color:var(--sub);margin:0">어릴 때 공책에 적던 그 이름 궁합, 획수 피라미드로 계산해 드려요</p></div>
 <section class="card"><label class="f" for="na">💗 내 이름</label><input class="in" id="na" maxlength="5" placeholder="예: 김몽글">
 <label class="f" for="nb">💙 상대 이름</label><input class="in" id="nb" maxlength="5" placeholder="예: 이구름">
 <div style="margin-top:14px"><button class="btn w" onclick="run()">이름 궁합 보기 💞</button></div></section>
@@ -48,10 +48,10 @@ function run(){var a=MG.$('na').value.trim().replace(/\s/g,''),b=MG.$('nb').valu
  +pyr(x)+'<div class="row"><button class="btn share" style="flex:1" onclick="card()">📸 결과 카드 저장·공유</button><button class="btn ghost" style="flex:1" onclick="sh()">링크 보내기</button></div></div>'
  +'<div class="card"><h3>🔮 이름 말고 생일로 보면?</h3><p class="note">이름 궁합은 놀이, 사주 궁합은 두 사람의 기운이에요. 생년월일만 넣으면 끌림·다툼·2027년 흐름까지 볼 수 있어요.</p><a class="btn w" href="/gunghap" onclick="MG.ev(\'mg_name_to_gh\')">생년월일 궁합 보기 →</a></div>';
  MG.ev('mg_name_gh',{s:x.score});}
-function card(){var r=window._r;MG.shareCard({img:'/img/mg-love.webp',kicker:'이름 궁합',title:r[0]+' ♥ '+r[1],sub:'획수로 본 우리 궁합',lines:[r[0]+' → '+r[1]+'  '+r[2]+'%',r[1]+' → '+r[0]+'  '+r[3]+'%',msg(Math.round((r[2]+r[3])/2))],path:'/name-gunghap'},'우리 이름 궁합 '+r[2]+'% 나왔어 ㅋㅋ','https://unse.jobok.co.kr/name-gunghap?from=share');}
+function card(){var r=window._r;MG.shareCard({img:'/img/tg-up.webp',kicker:'이름 궁합',title:r[0]+' ♥ '+r[1],sub:'획수로 본 우리 궁합',lines:[r[0]+' → '+r[1]+'  '+r[2]+'%',r[1]+' → '+r[0]+'  '+r[3]+'%',msg(Math.round((r[2]+r[3])/2))],path:'/name-gunghap'},'우리 이름 궁합 '+r[2]+'% 나왔어 ㅋㅋ','https://unse.jobok.co.kr/name-gunghap?from=share');}
 function sh(){var r=window._r;MG.share('이름 궁합 '+r[2]+'%','우리 이름 궁합 '+r[2]+'% 나왔어 ㅋㅋ 너도 해 봐',location.origin+'/name-gunghap?from=share');MG.ev('mg_share',{page:'name'});}
 </script>'''
-    return page('/name-gunghap', '이름 궁합 테스트 — 획수로 보는 이름 궁합 계산기 | 몽글운세', '두 사람 이름만 넣으면 한글 획수 피라미드로 이름 궁합 점수를 계산해 드려요. 내가 좋아하는 마음, 상대가 좋아하는 마음까지 두 방향으로.', '이름 궁합 테스트 💞', body, js, faq, [('이름 궁합', '/name-gunghap')], og_title='우리 이름 궁합 몇 %일까? 💞', kw='이름 궁합,이름 궁합 테스트,이름 궁합 계산기,이름궁합')
+    return page('/name-gunghap', '이름 궁합 테스트 — 획수로 보는 이름 궁합 계산기 | 운세보는 호랭이', '두 사람 이름만 넣으면 한글 획수 피라미드로 이름 궁합 점수를 계산해 드려요. 내가 좋아하는 마음, 상대가 좋아하는 마음까지 두 방향으로.', '이름 궁합 테스트 💞', body, js, faq, [('이름 궁합', '/name-gunghap')], og_title='우리 이름 궁합 몇 %일까? 💞', kw='이름 궁합,이름 궁합 테스트,이름 궁합 계산기,이름궁합')
 
 
 def tti_table():
@@ -66,11 +66,11 @@ def tti_table():
 <section class="card prose"><h2 class="mt0">띠 궁합 용어</h2><ul><li><b>육합</b>: 둘이 짝을 이루는 사이(쥐–소, 호랑이–돼지, 토끼–개, 용–닭, 뱀–원숭이, 말–양)</li><li><b>삼합</b>: 세 띠가 한 팀이 되는 사이(원숭이·쥐·용 / 돼지·토끼·양 / 호랑이·말·개 / 뱀·닭·소)</li><li><b>충</b>: 정반대에서 부딪히는 사이(6살 차이)</li><li><b>원진</b>: 괜히 서운함이 쌓이기 쉬운 사이(쥐–양, 소–말, 호랑이–닭, 토끼–원숭이, 용–돼지, 뱀–개)</li></ul><p class="note">띠는 입춘 기준이에요. 재미로 참고해 주세요.</p></section>'''
     faq = [('띠 궁합이 가장 좋은 조합은?', '전통적으로 육합(짝을 이루는 두 띠)과 삼합(한 팀이 되는 세 띠)을 잘 맞는 궁합으로 봐요.'),
            ('띠 궁합이 나쁘면 헤어져야 하나요?', '아니에요. 띠는 운의 일부일 뿐이에요. 부딪히기 쉬운 지점을 알고 맞춰 가면 돼요.')]
-    return page('/tti-gunghap', '띠 궁합표 — 12띠 잘 맞는 띠·안 맞는 띠 한눈에 | 몽글운세', '쥐띠부터 돼지띠까지 12띠 궁합표. 육합·삼합으로 잘 맞는 띠, 충·원진으로 부딪히기 쉬운 띠를 한눈에 확인하세요.', '띠 궁합표 🐭🐷', body, '', faq, [('띠 궁합표', '/tti-gunghap')], app=False, kw='띠 궁합,띠 궁합표,띠별 궁합,12띠 궁합')
+    return page('/tti-gunghap', '띠 궁합표 — 12띠 잘 맞는 띠·안 맞는 띠 한눈에 | 운세보는 호랭이', '쥐띠부터 돼지띠까지 12띠 궁합표. 육합·삼합으로 잘 맞는 띠, 충·원진으로 부딪히기 쉬운 띠를 한눈에 확인하세요.', '띠 궁합표 🐭🐷', body, '', faq, [('띠 궁합표', '/tti-gunghap')], app=False, kw='띠 궁합,띠 궁합표,띠별 궁합,12띠 궁합')
 
 
 def reunion():
-    body = f'''<div class="center" style="margin-top:-14px">{IMG('mg-sleep','hero-img','재회운 몽글이')}<p style="color:var(--sub);margin:0">다시 연락이 닿기 쉬운 달, 사주로 짚어 볼까요</p></div>
+    body = f'''<div class="center" style="margin-top:-14px">{IMG('tg-bow','hero-img','재회운 호랭이')}<p style="color:var(--sub);margin:0">다시 연락이 닿기 쉬운 달, 사주로 짚어 볼까요</p></div>
 <section class="card">{BIRTH.format(id='rb')}{GENDER.format(n='rg')}<label class="f" for="rx">그 사람 생년월일 (알면)</label><input class="in" type="date" id="rx">
 <div style="margin-top:14px"><button class="btn w" onclick="run()">재회운 보기 🌙</button></div></section>
 <div id="out"></div>
@@ -84,13 +84,13 @@ function run(){var v=MG.$('rb').value,p=MG.parse(v);if(!p){alert('생년월일�
  var ms=MG.M27.map(function(m){var t=MG.ten(st,m[1]),r=MG.brRel(br,m[2]),s=(sp.indexOf(t)>=0?2:0)+(r==='liuhe'?2:r==='sanhe'?1:r==='chung'?-2:r==='wonjin'?-1:0);return{m:m[0],s:s};});
  var good=ms.filter(function(x){return x.s>=2;}),bad=ms.filter(function(x){return x.s<0;}),q=MG.parse(MG.$('rx').value),ex='';
  if(q){var j=MG.dayIdx(q[0],q[1],q[2],false),a=MG.el(st),b=MG.el(j%10);ex=a===b?'같은 오행이라 서로를 잘 알지만 고집이 부딪히기 쉬웠던 사이예요.':(a+1)%5===b||(b+1)%5===a?'오행이 서로 살려 주는 상생 관계예요. 다시 이어질 여지가 있는 흐름으로 봐요.':'오행이 서로 누르는 상극 관계라, 다시 만난다면 예전과 다른 방식이 필요해요.';}
- var h='<div class="card fade"><div class="big">'+MG.img('mg-sleep','res-img')+'<small>'+MG.ilju(st,br)+'</small><b>2027 재회 흐름이 있는 달 '+good.length+'개</b></div>'+(ex?'<p style="margin-top:12px"><b>두 사람의 관계</b> — '+ex+'</p>':'')+'<p class="note">재회 흐름 달과 연락을 서두르지 않을 달은 아래 리포트에서 달별로 확인할 수 있어요.</p></div>';
+ var h='<div class="card fade"><div class="big">'+MG.img('tg-bow','res-img')+'<small>'+MG.ilju(st,br)+'</small><b>2027 재회 흐름이 있는 달 '+good.length+'개</b></div>'+(ex?'<p style="margin-top:12px"><b>두 사람의 관계</b> — '+ex+'</p>':'')+'<p class="note">재회 흐름 달과 연락을 서두르지 않을 달은 아래 리포트에서 달별로 확인할 수 있어요.</p></div>';
  if(MG.unlocked('love27')){h+='<div class="card"><h3>🌙 2027 재회 타이밍</h3><p><b>연락이 닿기 쉬운 달:</b> '+(good.map(function(x){return x.m+'월';}).join(', ')||'뚜렷한 달 없음')+'<br><b>연락을 서두르지 않을 달:</b> '+(bad.map(function(x){return x.m+'월';}).join(', ')||'없음')+'</p><a class="btn ghost w" href="/love">연애·결혼운 전체 보기 →</a></div>';}
  else{h+=MG.payBox('love27',{kicker:'✦ '+MG.ilju(st,br)+' 전용',title:'재회 타이밍이 담긴 2027 연애·결혼운',items:['🌙 재회 연락이 닿기 쉬운 달','⚠️ 연락을 서두르지 않을 달','💘 2027년 월별 연애운 별점과 풀이','💍 결혼 이야기 진전 달 · 잘 맞는 상대'],cta:'재회 타이밍 보기'});MG.sticky('🌙 재회 흐름 달 '+good.length+'개, 언제인지 보기');}
  MG.$('out').innerHTML=h;MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_reunion',{n:good.length});}
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('rb','rbLate');});
 </script>'''
-    return page('/reunion', '재회운 사주 무료 — 2027년 다시 연락 닿기 쉬운 달 | 몽글운세', '생년월일로 무료로 보는 재회운. 2027년 연인을 뜻하는 글자와 일지 합으로 다시 연락이 닿기 쉬운 달을 짚어 드려요. 그 사람 생일을 알면 두 사람의 관계도 함께.', '재회운 🌙 다시 이어질까?', body, js, faq, [('재회운', '/reunion')], kw='재회운,재회운 사주,재회운 사주 무료,재회 시기')
+    return page('/reunion', '재회운 사주 무료 — 2027년 다시 연락 닿기 쉬운 달 | 운세보는 호랭이', '생년월일로 무료로 보는 재회운. 2027년 연인을 뜻하는 글자와 일지 합으로 다시 연락이 닿기 쉬운 달을 짚어 드려요. 그 사람 생일을 알면 두 사람의 관계도 함께.', '재회운 🌙 다시 이어질까?', body, js, faq, [('재회운', '/reunion')], kw='재회운,재회운 사주,재회운 사주 무료,재회 시기')
 
 
 PL_Q = [
@@ -131,13 +131,13 @@ function ans(k){sc[k]=(sc[k]||0)+1;i++;if(i<Q.length)q();else{var best=Object.ke
 function show(k,mine){var r=R[k];if(!r)return;
  MG.$('box').innerHTML='<div class="fade">'+(mine?'':'<p class="center note">친구의 전생이에요 👀</p>')+'<div class="big">'+MG.img(r[3],'res-img',r[1])+'<small>'+(mine?'나의':'친구의')+' 조선시대 전생은</small><b>'+r[0]+' '+r[1]+'</b></div><p style="margin-top:14px">'+r[2]+'</p>'
  +(mine?'<div class="row"><button class="btn share" style="flex:1" onclick="card(\''+k+'\')">📸 결과 카드 저장·공유</button><button class="btn ghost" style="flex:1" onclick="sh(\''+k+'\')">링크 보내기</button></div>':'<button class="btn w" onclick="start()">나도 전생 보기</button>')
- +'<div class="card" style="margin-top:14px"><h3>전생 말고 이번 생 2027년은?</h3><div class="grid"><a class="tile t-yel" href="/2027" onclick="MG.ev(\'mg_pl_to\',{p:\'ny27\'})">'+MG.img('p-ny27','tile-img')+'<b>2027 신년운세</b><small>1~3월 무료</small></a><a class="tile t-pink" href="/bujeok" onclick="MG.ev(\'mg_pl_to\',{p:\'bj\'})">'+MG.img('mg-bok','tile-img')+'<b>행운 부적</b><small>무료 배경화면</small></a></div></div></div>';
+ +'<div class="card" style="margin-top:14px"><h3>전생 말고 이번 생 2027년은?</h3><div class="grid"><a class="tile t-yel" href="/2027" onclick="MG.ev(\'mg_pl_to\',{p:\'ny27\'})">'+MG.img('p-ny27','tile-img')+'<b>2027 신년운세</b><small>1~3월 무료</small></a><a class="tile t-pink" href="/bujeok" onclick="MG.ev(\'mg_pl_to\',{p:\'bj\'})">'+MG.img('tg-bag','tile-img')+'<b>행운 부적</b><small>무료 배경화면</small></a></div></div></div>';
  if(mine)MG.ev('mg_pl_done',{r:k});}
 function card(k){var r=R[k];MG.shareCard({img:'/img/'+r[3]+'.webp',kicker:'조선시대 전생 테스트',title:r[0]+' '+r[1],sub:'나의 전생은…',lines:[r[2].split('. ')[0]+'.'],path:'/test/past-life'},'내 전생 '+r[1]+'이래 ㅋㅋ','https://unse.jobok.co.kr/test/past-life?r='+k);}
 function sh(k){MG.share('나의 조선시대 전생은 '+R[k][1],'내 전생 '+R[k][1]+'이래 ㅋㅋ 너는?',location.origin+'/test/past-life?r='+k);MG.ev('mg_share',{page:'pastlife',r:k});}
 document.addEventListener('DOMContentLoaded',function(){var r=new URLSearchParams(location.search).get('r');if(r&&R[r])show(r,false);});
 </script>'''.replace('%Q%', qj).replace('%R%', rj)
-    return page('/test/past-life', '조선시대 전생 테스트 — 나의 전생은 임금? 장군? | 몽글운세', '10문항으로 알아보는 나의 조선시대 전생. 임금·장군·선비·의원·화원·주막 주인·보부상·포졸 중 나는 누구였을까?', '조선시대 전생 테스트 👑', body, js, faq, [('테스트', '/test/love-animal'), ('전생 테스트', '/test/past-life')], og_title='나의 조선시대 전생은? 👑', kw='전생 테스트,조선시대 전생 테스트,나의 전생 테스트,심리테스트')
+    return page('/test/past-life', '조선시대 전생 테스트 — 나의 전생은 임금? 장군? | 운세보는 호랭이', '10문항으로 알아보는 나의 조선시대 전생. 임금·장군·선비·의원·화원·주막 주인·보부상·포졸 중 나는 누구였을까?', '조선시대 전생 테스트 👑', body, js, faq, [('테스트', '/test/love-animal'), ('전생 테스트', '/test/past-life')], og_title='나의 조선시대 전생은? 👑', kw='전생 테스트,조선시대 전생 테스트,나의 전생 테스트,심리테스트')
 
 
 def pages():
