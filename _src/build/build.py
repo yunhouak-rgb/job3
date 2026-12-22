@@ -1,14 +1,14 @@
 import os, sys, re
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
-import p_main, p_2027, p_more, p_love, p_bujeok, p_zodiac, p_extra, p_tojeong, p_column, p_naming, p_son, p_dream, p_cal, p_game, p_mse, p_tcard, p_guardian, intl, shutil
+import p_main, p_2027, p_more, p_love, p_bujeok, p_zodiac, p_extra, p_tojeong, p_column, p_naming, p_son, p_dream, p_cal, p_game, p_mse, p_tcard, p_guardian, p_year, p_family, intl, shutil
 
 OUT = os.environ.get('OUT', '/home/claude/mgit')
 shutil.copytree(os.path.join(os.path.dirname(__file__), '..', 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
 pages = {
     'index.html': p_main.index(), 'saju.html': p_main.saju(), 'today.html': p_main.today(),
     '2027.html': p_2027.ny2027(), 'gunghap.html': p_more.gunghap(), 'tarot.html': p_more.tarot(),
-    'test/love-animal.html': p_more.love_test(), 'love.html': p_love.love(), 'shop.html': p_love.shop(), **p_bujeok.pages(), **p_zodiac.pages(), **p_extra.pages(), **p_tojeong.pages(), **p_column.pages(), **p_naming.pages(), **p_son.pages(), **p_dream.pages(), **p_cal.pages(), **p_game.pages(), **p_mse.pages(), **p_tcard.pages(), **p_guardian.pages(), **intl.pages(), 'about.html': p_more.about(), 'privacy.html': p_more.privacy(),
+    'test/love-animal.html': p_more.love_test(), 'love.html': p_love.love(), 'shop.html': p_love.shop(), **p_bujeok.pages(), **p_zodiac.pages(), **p_extra.pages(), **p_tojeong.pages(), **p_column.pages(), **p_naming.pages(), **p_son.pages(), **p_dream.pages(), **p_cal.pages(), **p_game.pages(), **p_mse.pages(), **p_tcard.pages(), **p_guardian.pages(), **p_year.pages(), **p_family.pages(), **intl.pages(), 'about.html': p_more.about(), 'privacy.html': p_more.privacy(),
 }
 NAVER = os.environ.get('NAVER_VERIFY', '')
 for fn, html in pages.items():
@@ -18,13 +18,14 @@ for fn, html in pages.items():
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(html)
 
-pri = {'tojeong.html': '0.9', 'naming.html': '0.9', 'gaemyeong.html': '0.9', 'son-eomneun-nal.html': '0.9', 'kkumhaemong.html': '0.9', 'calendar-2027.html': '0.9', 'unse-ppopgi.html': '0.9', 'manseryeok.html': '0.9', **{k: '0.7' for k in p_tcard.pages()}, 'lunar-converter.html': '0.9', **{k: '0.7' for k in p_dream.pages() if k.startswith('kkum/')}, **{k: '0.7' for k in p_column.pages()}, **{k: ('0.8' if k.endswith('index.html') else '0.7') for k in intl.pages()}, **{k: '0.8' for k in p_extra.pages()}, **{k: '0.8' for k in p_bujeok.pages()}, **{k: '0.7' for k in p_zodiac.pages()}, 'index.html': '1.0', '2027.html': '0.9', 'love.html': '0.9', 'shop.html': '0.6', 'saju.html': '0.9', 'gunghap.html': '0.9', 'today.html': '0.8', 'tarot.html': '0.8', 'test/love-animal.html': '0.7', 'test/guardian.html': '0.9', **{k: '0.6' for k in p_guardian.pages() if k.startswith('test/guardian/')}, 'about.html': '0.3', 'privacy.html': '0.2'}
+pri = {'year.html': '0.9', 'family.html': '0.9', 'tojeong.html': '0.9', 'naming.html': '0.9', 'gaemyeong.html': '0.9', 'son-eomneun-nal.html': '0.9', 'kkumhaemong.html': '0.9', 'calendar-2027.html': '0.9', 'unse-ppopgi.html': '0.9', 'manseryeok.html': '0.9', **{k: '0.7' for k in p_tcard.pages()}, 'lunar-converter.html': '0.9', **{k: '0.7' for k in p_dream.pages() if k.startswith('kkum/')}, **{k: '0.7' for k in p_column.pages()}, **{k: ('0.8' if k.endswith('index.html') else '0.7') for k in intl.pages()}, **{k: '0.8' for k in p_extra.pages()}, **{k: '0.8' for k in p_bujeok.pages()}, **{k: '0.7' for k in p_zodiac.pages()}, 'index.html': '1.0', '2027.html': '0.9', 'love.html': '0.9', 'shop.html': '0.6', 'saju.html': '0.9', 'gunghap.html': '0.9', 'today.html': '0.8', 'tarot.html': '0.8', 'test/love-animal.html': '0.7', 'test/guardian.html': '0.9', **{k: '0.6' for k in p_guardian.pages() if k.startswith('test/guardian/')}, 'about.html': '0.3', 'privacy.html': '0.2'}
 import json, hashlib, datetime
 LMF = os.path.join(os.path.dirname(__file__), '..', 'lastmod.json')
 try: LM = json.load(open(LMF))
 except Exception: LM = {}
 NOW = datetime.date.today().isoformat()
-def _norm(h): return re.sub(r'<meta name="naver-site-verification"[^>]*>', '', h)
+# 제목·설명·본문이 바뀐 경우에만 수정일을 올린다(메뉴·스크립트 변경은 제외)
+def _norm(h): return ''.join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<main.*?</main>|</main>.*?</html>', h, re.S)[:3])
 urls = []
 for fn, pr in pri.items():
     loc = SITE + '/' + ('' if fn == 'index.html' else fn[:-10] if fn.endswith('/index.html') else fn[:-5])

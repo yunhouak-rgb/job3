@@ -79,10 +79,10 @@ def shop():
 <p class="note">모든 리포트는 전통 명리를 바탕으로 한 재미 콘텐츠예요. 디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있어요.</p></section>'''
     js = r'''<script>
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();
- var D={ny27:'2027년 1~12월 직장·재물·연애·대인운과 좋은 달·조심할 달 요약',love27:'인연이 오는 달·고백 타이밍·이별수·결혼운·재회운·잘 맞는 상대',gh:'끌림의 이유·천간합·싸움 패턴과 화해법·2027 커플 월별 흐름'};
+ var D={ny27:'2027년 1~12월 직장·재물·연애·대인운과 좋은 달·조심할 달 요약',love27:'인연이 오는 달·고백 타이밍·이별수·결혼운·재회운·잘 맞는 상대',gh:'끌림의 이유·천간합·싸움 패턴과 화해법·2027 커플 월별 흐름',fam:'6명까지 12개월 가족 달력·가족 사이 관계·부모님께 보내는 선물 링크'};
  var sum=MG.P.ny27.price+MG.P.love27.price+MG.P.gh.price,pk=MG.P.pkg;
  var h='<a class="card shop-card" href="'+(pk.url||'#pk')+'" '+(pk.url?'target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\'pkg\'})" ':'onclick="MG.ev(\'mg_shop_click\',{p:\'pkg\'});MG.reserve(\'pkg\');return false;" ')+'style="background:linear-gradient(160deg,#f3eeff,#ffeef4);border:2px solid #d9ccff">'+MG.img('p-pkg','',pk.n)+'<span><b>올인원 3종 패키지 <span class="ribbon">추천</span></b><small>신년운세 + 연애·결혼운 + 궁합 상세를 한 번에. 코드 하나로 세 리포트가 모두 열려요.</small><span class="pr">'+MG.won(pk.price)+'</span> <small style="display:inline;text-decoration:line-through">'+MG.won(sum)+'</small> <small style="display:inline">따로 살 때보다 '+MG.won(sum-pk.price)+' 아껴요</small></span></a><div id="res-pkg"></div>';
- ['ny27','love27','gh'].forEach(function(k){var p=MG.P[k];h+='<a class="card shop-card" href="'+p.page+'" onclick="MG.ev(\'mg_shop_click\',{p:\''+k+'\'})">'+MG.img(p.img,'',p.n)+'<span><b>'+p.n+(MG.unlocked(k)?' <span class="ribbon" style="background:#3fbf9c">열림</span>':'')+'</b><small>'+D[k]+'</small><span class="pr">'+MG.won(p.price)+'</span> <small style="display:inline">· 무료 미리보기 있음</small></span></a>';});
+ ['ny27','fam','love27','gh'].forEach(function(k){var p=MG.P[k];h+='<a class="card shop-card" href="'+p.page+'" onclick="MG.ev(\'mg_shop_click\',{p:\''+k+'\'})">'+MG.img(p.img,'',p.n)+'<span><b>'+p.n+(MG.unlocked(k)?' <span class="ribbon" style="background:#3fbf9c">열림</span>':'')+'</b><small>'+D[k]+'</small><span class="pr">'+MG.won(p.price)+'</span> <small style="display:inline">· 무료 미리보기 있음</small></span></a>';});
  h+='<details class="card codebox"><summary>이용 코드 입력하기</summary><div class="row"><input class="in" id="code-shop" placeholder="이용 코드" style="flex:1"><button class="btn" onclick="MG.codeBtn(\'shop\')">열기</button></div><div class="note" id="cmsg-shop"></div></details>';
  MG.$('shop').innerHTML=h;MG.ev('mg_shop_view');});
 </script>'''

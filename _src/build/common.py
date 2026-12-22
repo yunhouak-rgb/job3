@@ -6,7 +6,7 @@ TODAY = '2026-12-15'
 
 MASCOT = '''<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="mgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe9f1"/></linearGradient></defs><path d="M28 78c-14 0-22-9-22-20 0-10 8-18 18-19 2-15 14-26 30-26 12 0 22 6 27 16 3-1 6-2 9-2 13 0 24 11 24 25s-11 26-25 26z" fill="url(#mgg)" stroke="#f3b7c9" stroke-width="3"/><circle cx="46" cy="54" r="5" fill="#4a3b52"/><circle cx="74" cy="54" r="5" fill="#4a3b52"/><circle cx="47.5" cy="52.3" r="1.6" fill="#fff"/><circle cx="75.5" cy="52.3" r="1.6" fill="#fff"/><path d="M54 62q6 6 12 0" stroke="#4a3b52" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="64" rx="6" ry="3.5" fill="#ffb3c7" opacity=".8"/><ellipse cx="84" cy="64" rx="6" ry="3.5" fill="#ffb3c7" opacity=".8"/><path d="M96 20l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#ffd66b"/></svg>'''
 
-NAV = [('/', '홈', '🏠'), ('/2027', '신년운세', '🧧'), ('/tojeong', '토정비결', '📜'), ('/kkumhaemong', '꿈해몽', '🌙'), ('/naming', '작명', '✍️'), ('/love', '연애운', '💘'), ('/gunghap', '궁합', '💞'), ('/bujeok', '부적', '🧧'), ('/saju', '사주', '🌙'), ('/manseryeok', '만세력', '🗓'), ('/today', '오늘운세', '☀️'), ('/tarot', '타로', '🔮'), ('/test/guardian', '테스트', '🐾'), ('/name-gunghap', '이름궁합', '💌'), ('/columns', '칼럼', '📚'), ('/shop', '상점', '🎁')]
+NAV = [('/', '홈', '🏠'), ('/2027', '신년운세', '🧧'), ('/year', '출생연도별', '🐯'), ('/family', '가족운세', '🏡'), ('/tojeong', '토정비결', '📜'), ('/kkumhaemong', '꿈해몽', '🌙'), ('/naming', '작명', '✍️'), ('/love', '연애운', '💘'), ('/gunghap', '궁합', '💞'), ('/bujeok', '부적', '🧧'), ('/saju', '사주', '🌙'), ('/manseryeok', '만세력', '🗓'), ('/today', '오늘운세', '☀️'), ('/tarot', '타로', '🔮'), ('/test/guardian', '테스트', '🐾'), ('/name-gunghap', '이름궁합', '💌'), ('/columns', '칼럼', '📚'), ('/shop', '상점', '🎁')]
 TAB = ['/', '/2027', '/test/guardian', '/gunghap', '/today', '/shop']
 
 
@@ -17,7 +17,7 @@ RAWOG = "https://raw.githubusercontent.com/yunhouak-rgb/job3/mongle-site"
 
 
 def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_title=None, app=True, kw='', og_img=None):
-    ny27b = '' if path.startswith(('/2027', '/shop', '/404', '/privacy', '/about')) else '<section class="card center ny27b" style="background:linear-gradient(135deg,#fff3e6,#ffe9f1)"><b style="font-size:1.08rem">🧧 2027 정미년, 내 운이 강한 달은?</b><p style="margin:6px 0 10px;color:var(--sub)">생년월일만 넣으면 1~3월 운세를 무료로 바로 보여 드려요</p><a class="btn w" href="/2027" onclick="MG.ev(\'mg_ny27_banner\',{from:location.pathname})">무료로 2027 운세 보기 →</a></section>'
+    ny27b = '' if path.startswith(('/2027', '/year', '/family', '/shop', '/404', '/privacy', '/about')) else '<section class="card center ny27b" style="background:linear-gradient(135deg,#fff3e6,#ffe9f1)"><b style="font-size:1.08rem">🧧 2027 정미년, 내 운이 강한 달은?</b><p style="margin:6px 0 10px;color:var(--sub)">생년월일만 넣으면 1~3월 운세를 무료로 바로 보여 드려요</p><a class="btn w" href="/2027" onclick="MG.ev(\'mg_ny27_banner\',{from:location.pathname})">무료로 2027 운세 보기 →</a></section>'
     url = SITE + (path if path != '/' else '/')
     alt = ''
     if path in INTL:
@@ -63,7 +63,7 @@ def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_titl
 <link rel="stylesheet" href="/assets/style.css">
 {ldh}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA}',(function(){{var q=new URLSearchParams(location.search),u=[];q.forEach(function(v,k){{if(k.indexOf('utm_')===0)u.push(k+'='+encodeURIComponent(v));}});var r=document.referrer;if(r.indexOf(location.origin)===0)r=r.split(/[?#]/)[0];return {{page_location:location.origin+location.pathname+(u.length?'?'+u.join('&'):''),page_referrer:r}};}})());</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">{MASCOT}{NAME}</a><nav class="menu">{nav}</nav></div></header>
 <main class="wrap">{crumb}

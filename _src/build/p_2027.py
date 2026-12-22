@@ -24,7 +24,7 @@ def ny2027():
     faq = [('2027년 신년운세는 언제부터 적용되나요?', '사주에서는 입춘(2027년 2월 4일 무렵)부터 정미년으로 봐요. 월운도 절기를 기준으로 바뀌어서 양력 날짜와 며칠 차이가 날 수 있어요.'),
            ('무료로 어디까지 볼 수 있나요?', '내 일주, 2027년 한 해 총평, 띠와 2027년의 관계, 1~3월 월별 운세는 무료예요. 친구에게 공유하면 4월도 열려요.'),
            ('12개월 전체는 어떻게 보나요?', '1회 결제로 12개월 월별 운세와 직장·재물·연애운 좋은 달, 조심할 달 요약을 볼 수 있어요. 결제 후 받은 이용 코드를 넣으면 바로 열려요.'),
-           ('가족 운세도 볼 수 있나요?', '네. 이용 코드를 넣은 기기에서는 생년월일만 바꿔 넣으면 가족의 12개월 운세도 볼 수 있어요.')]
+           ('가족 운세도 볼 수 있나요?', '네. 이용 코드를 넣은 기기에서는 생년월일만 바꿔 넣으면 가족의 12개월 운세도 볼 수 있어요. 온 가족을 표 하나로 보거나 부모님께 링크로 보내려면 <a href="/family">가족 신년운세</a>를 이용해 주세요.')]
     js = r'''<script>
 var LAST=null;
 var TG={
@@ -63,8 +63,9 @@ var TIP={
 function rel(b){var h=[1,0,11,10,9,8,7,6,5,4,3,2],d=LB;if(h[d]===b)return '💞 내 일지와 합이 드는 달 — 사람 덕에 일이 풀리기 쉬워요';if((d+6)%12===b)return '🌪️ 내 일지와 충이 되는 달 — 이동·변동이 생기기 쉬우니 일정에 여유를 두세요';if(d===b)return '🪞 내 일지와 같은 글자의 달 — 내 고집이 또렷해지는 때예요';return '';}
 var LB=0;
 var ZREL=['원진 — 가까운 사이 오해를 조심할 흐름','충(축미충) — 이동·변동이 큰 흐름','뚜렷한 합·충 없음 — 일간 흐름이 더 크게 작용','삼합(해묘미) — 사람 운이 붙는 흐름','뚜렷한 합·충 없음 — 무난한 흐름','방합(사오미) — 흐름을 타기 쉬운 해','육합(오미합) — 협력·인연에 힘이 붙는 흐름','본명년 — 자기 띠의 해','뚜렷한 합·충 없음 — 일간 흐름이 더 크게 작용','뚜렷한 합·충 없음 — 무난한 흐름','형·파 — 계획·약속이 어긋나기 쉬운 흐름','삼합(해묘미) — 사람을 통해 기회가 오는 흐름'];
+function TN(i){return i===10?'개':MG.ANI[i][1];}
 function zq(i,b){document.querySelectorAll('.zpick button').forEach(function(x){x.classList.toggle('on',x===b);});var sam=i===11||i===3||i===7;
- MG.$('zqo').innerHTML='<div class="mdo" style="margin-top:12px"><b>'+MG.ANI[i][1]+'띠 × 2027 양의 해</b><br>'+ZREL[i]+(sam?'<br>🎉 2027년이 삼재 마지막 해(날삼재)예요':'')+'<br><small>1월~입춘 전 출생은 앞 해 띠예요</small></div><p style="margin:12px 0 8px">같은 '+MG.ANI[i][1]+'띠라도 태어난 날에 따라 좋은 달이 달라요.</p><button class="btn gold w" onclick="zgo()">내 생일로 월별 운세 보기 (무료)</button>';MG.ev('mg_zq',{z:i});}
+ MG.$('zqo').innerHTML='<div class="mdo" style="margin-top:12px"><b>'+TN(i)+'띠 × 2027 양의 해</b><br>'+ZREL[i]+(sam?'<br>🎉 2027년이 삼재 마지막 해(날삼재)예요':'')+'<br><small>1월~입춘 전 출생은 앞 해 띠예요</small></div><p style="margin:12px 0 8px">같은 '+TN(i)+'띠라도 태어난 날에 따라 좋은 달이 달라요.</p><button class="btn gold w" onclick="zgo()">내 생일로 월별 운세 보기 (무료)</button>';MG.ev('mg_zq',{z:i});}
 function zgo(){var t=MG.$('nbT')||MG.$('nb');if(MG.$('nb').value){calc(true);return;}t.scrollIntoView({block:'center'});t.focus({preventScroll:true});}
 var MONTHS=[[1,7,1],[2,8,2],[3,9,3],[4,0,4],[5,1,5],[6,2,6],[7,3,7],[8,4,8],[9,5,9],[10,6,10],[11,7,11],[12,8,0]];
 var AX=['직장','재물','연애','대인'];
@@ -82,7 +83,7 @@ function sumHtml(S){return '<div class="card"><h3>🧭 2027년 한눈에 보기<
    +'<li><b>지출·큰 결정 조심할 달:</b> '+(S.cau.join(', ')||'없음')+'</li><li><b>말조심할 달:</b> '+(S.talk.join(', ')||'없음')+'</li>'
    +'<li><b>가장 힘이 실리는 분기:</b> '+(S.bq+1)+'분기('+(S.bq*3+1)+'~'+(S.bq*3+3)+'월)</li></ul>'
    +'<button class="btn w" style="margin-top:12px" onclick="wall()">📱 배경화면 카드로 저장</button></div>';}
-var LS=null,LN='';
+var LS=null,LN='',GIFT=null;
 function wall(){if(!LS)return;var c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');
  var g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#fff1f6');g.addColorStop(.6,'#f3edff');g.addColorStop(1,'#fff6ec');x.fillStyle=g;x.fillRect(0,0,1080,1920);
  x.fillStyle='#43354b';x.textAlign='center';x.font='bold 64px sans-serif';x.fillText('2027 정미년',540,330);x.font='bold 88px sans-serif';x.fillStyle='#e8654f';x.fillText(LN+'의 한 해',540,450);
@@ -92,17 +93,17 @@ function wall(){if(!LS)return;var c=document.createElement('canvas');c.width=108
  var a=document.createElement('a');a.download='2027-'+LN+'.png';a.href=c.toDataURL('image/png');a.click();MG.ev('mg27_wall');}
 function calc(scroll){
  var v=MG.$('nb').value,p=MG.parse(v),out=MG.$('out');if(!p){if(scroll)alert('생년월일을 넣어 주세요');return;}
- var late=MG.$('nbLate').checked;MG.rememberBirth(v,late);
+ var late=MG.$('nbLate').checked,own=!!(GIFT&&GIFT.b===v),U=own||MG.unlocked('ny27');if(!own)MG.rememberBirth(v,late);
  var idx=MG.dayIdx(p[0],p[1],p[2],late),st=idx%10,br=idx%12;LAST=st;LB=br;
  var yt=MG.ten(st,3),rows=MONTHS.map(function(r){return [r,MG.ten(st,r[1])];}),nm=MG.ilju(st,br);
  var html='<div class="card fade"><div class="big">'+MG.img('z'+br,'res-img')+'<small>나의 일주</small><b>'+nm+' · '+MG.animal(st,br)+'</b><div class="chips"><span class="chip">2027 = '+TG[yt][0]+'의 해</span></div></div>'
   +'<h3 style="margin-top:16px">🧧 2027 정미년 총평</h3><p>'+YEAR[yt]+'</p>';
  var zb=MG.zodiac(p[0],p[1],p[2]);
  var sam=(zb===11||zb===3||zb===7)?' · <b>2027년 날삼재</b>':'';
- html+='<h3>'+MG.ANI[zb][0]+' '+MG.ANI[zb][1]+'띠 × 2027 양</h3><p>'+ZREL[zb]+sam+'</p><p class="note">띠는 입춘 기준이에요(1월~입춘 전 출생은 앞 해 띠, 입춘 당일 출생은 시각에 따라 다를 수 있어요).</p></div>';
+ html+='<h3>'+MG.ANI[zb][0]+' '+TN(zb)+'띠 × 2027 양</h3><p>'+ZREL[zb]+sam+'</p><p class="note">띠는 입춘 기준이에요(1월~입춘 전 출생은 앞 해 띠, 입춘 당일 출생은 시각에 따라 다를 수 있어요).</p></div>';
  var shared=MG.load('nf27-shared')==='1';
  LS=summ(rows);LN=nm;
- if(MG.unlocked('ny27')){
+ if(U){
   html+='<div class="card"><h3>📅 2027년 월별 운세 (1~12월)</h3>'+rows.map(function(x){return full(x[0],x[1]);}).join('')+'</div>'+sumHtml(LS);
  }else{
   var open=function(i){return i<3||(shared&&i<4);},c={a:0,b:0,d:0};rows.forEach(function(x){var a=TG[x[1]][1];if(a[0]>=4)c.a++;if(a[1]>=4)c.b++;if(a[2]>=4)c.d++;});
@@ -116,11 +117,12 @@ function calc(scroll){
  }
  html+='<p class="note" style="margin-top:12px">일간과 해·달 천간의 십신 관계로 풀이한 재미 콘텐츠이며 미래를 예측하지 않아요. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있어요.</p>';
  out.innerHTML=html;if(scroll)out.scrollIntoView({behavior:'smooth'});
- if(!MG.unlocked('ny27')&&MG.$('pay'))MG.sticky('🔓 '+nm+' 2027년 12개월 전체 보기');else MG.unsticky();
- if(MG.unlocked('ny27'))out.insertAdjacentHTML('beforeend',MG.crossSell('ny27'));
+ if(!U&&MG.$('pay'))MG.sticky('🔓 '+nm+' 2027년 12개월 전체 보기');else MG.unsticky();
+ if(own){}else out.insertAdjacentHTML('beforeend','<a class="card shop-card" href="/family" onclick="MG.ev(\'mg_2027_fam\')"><img src="/img/tg-read.webp" alt="" loading="lazy"><span><b>부모님·배우자·아이는 어떤 해일까?</b><small>생일만 넣으면 가족 달력 1~3월을 무료로 보여 드려요</small></span></a>');
+ if(U&&!own)out.insertAdjacentHTML('beforeend',MG.crossSell('ny27'));
  MG.ev('mg27_calc',{year_god:yt});}
 function shareUnlock(){MG.share('2027 정미년, 내 운이 강한 달은?','생년월일만 넣으면 2027년 월별 운세를 알려줘요 🧧',location.origin+'/2027',function(){MG.save('nf27-shared','1');MG.ev('mg27_share_unlock');calc();});}
-document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('nb','nbLate');if(MG.$('nb').value)calc(false);});
+document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();GIFT=await MG.readGift();if(GIFT){MG.$('nb').value=GIFT.b;var gt=document.createElement('p');gt.className='card center';gt.style.background='#fff8e9';gt.style.scrollMarginTop='76px';gt.innerHTML='<b style="font-size:1.15rem"></b><br>가족이 보낸 2027년 12개월 운세예요. 아래로 내려서 보세요.';gt.firstChild.textContent='🎁 '+(GIFT.n==='나'?'':GIFT.n+', ')+'선물이 도착했어요';MG.$('out').before(gt);MG.ev('mg_gift_open');calc(false);gt.scrollIntoView({block:'start'});return;}MG.fillBirth('nb','nbLate');if(MG.$('nb').value)calc(false);});
 </script>
 '''
     return page('/2027', '2027 신년운세 무료 — 정미년 월별 운세 (생년월일) | 몽글운세', '2027 정미년 신년운세를 생년월일로 무료 확인. 내 일주로 보는 한 해 총평, 띠별 관계·삼재, 1~3월 월별 직장·재물·연애운까지.', '2027 신년운세 🧧 정미년 내 운은?', body, js, faq, [('2027 신년운세', '/2027')], og_title='2027 정미년, 내 운이 강한 달은? 🧧', kw='2027 신년운세,2027 운세,신년운세 무료,정미년 운세,2027 삼재')
