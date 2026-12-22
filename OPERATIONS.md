@@ -1525,3 +1525,7 @@ cd job3-site && cat OPERATIONS.md
 - tomorrow-learning-card 상단 '2027년 개편 예정' 박스(id nca-note), 역링크 4편(내일배움카드·국민취업지원제도·취준생 지원금·정부 일자리 지원), 근로·서류 허브 카드, sitemap·rss
 - 이미지: 이 환경에 CJK 글꼴이 없어 webp 카드 대신 SVG 일정 도표 1개(steps_fig). 글꼴 있는 환경에서 카드 추가 가능
 - 세부안(2027 상반기) 발표 시 금액·시행일 반영. 재측정 2027-01-20(새 글·내일배움카드 글 세션)
+## 2026-12-22 (11) 유튜브 채널 주제 확대
+- 「면접관 노트」 → 「인사팀 노트」(@insateam_note, ID 동일 UCHQmH0YqdrUZS5ospnGSNhw). 채용·교육·조직문화 전반
+- 배너 교체, 설명 변경, 프로필 링크 → https://jobok.co.kr/tools?utm_source=youtube
+- 업로드 대기: 심리적 안전감 3분 본편(가로), 면접 쇼츠 2·3화. 하루 업로드 한도 → 전화 인증 또는 24시간 대기
