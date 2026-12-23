@@ -10,7 +10,7 @@ def family():
 .prs{border:1.5px solid #f0ddd0;border-radius:18px;padding:12px;margin-top:10px;background:#fff}
 .cmp td:first-child{white-space:normal}.cmp td,.cmp th{text-align:center}.cmp td:first-child,.cmp th:first-child{text-align:left}
 </style>
-<div class="center" style="margin-top:-10px"><img src="/img/tg-read.webp" width="180" height="176" alt="두루마리를 읽는 호랑이" style="width:180px;height:auto"></div>
+<div class="center"><img class="hero-img" src="/img/tg-read.webp" width="180" height="176" alt="두루마리를 읽는 호랑이"></div>
 <p class="center" style="color:var(--sub);margin:4px 0 0">가족 생일을 넣으면 누구에게 언제 힘이 실리는지<br>한 장으로 모아 드려요</p>
 <section class="card" id="fi"><h2 class="mt0" style="font-size:1.15rem">우리 가족 생일 (양력, 6명까지)</h2><div id="fl"></div><div class="fq" id="fq"></div>
 <button class="btn gold w" style="margin-top:14px" onclick="run(true)">우리 가족 2027년 보기 (무료)</button>

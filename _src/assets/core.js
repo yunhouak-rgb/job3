@@ -80,7 +80,7 @@ MG.animal=function(st,br){return MG.ACOL[MG.el(st)]+' '+MG.ANI[br][1];};
 MG.todayKST=function(){var n=new Date(Date.now()+9*3600000);return[n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate()];};
 document.addEventListener('DOMContentLoaded',function(){
  var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
- document.querySelectorAll('nav.menu a,.tabbar a').forEach(function(a){var h=a.getAttribute('href').replace(/\/$/,'')||'/';if(h===p||(h!=='/'&&p.indexOf(h)===0))a.classList.add('on');});
+ document.querySelectorAll('nav.menu a,html:not([lang=ko]) .tabbar a').forEach(function(a){var h=a.getAttribute('href').replace(/\/$/,'')||'/';if(h===p||(h!=='/'&&p.indexOf(h)===0))a.classList.add('on');});
 });
 
 /* ===== 판매 시스템 ===== */
@@ -169,3 +169,10 @@ MG.inviteToast=function(){if(document.documentElement.lang!=='ko')return;var q=n
 /* 가족 리포트 선물 링크: /2027#g=<호칭·생일>.<확인값> — 그 생일의 신년운세만 열린다 */
 MG.readGift=async function(){var m=location.hash.match(/^#g=([\w-]+)\.([0-9a-f]{16})$/);if(!m)return null;try{if((await MG.hash(m[1]+'|'+MG.P.fam.h[0])).slice(0,16)!==m[2])return null;var s=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),o=JSON.parse(new TextDecoder().decode(Uint8Array.from(s,function(c){return c.charCodeAt(0);})));return MG.parse(o.b)?{n:String(o.n||'').slice(0,6),b:o.b}:null;}catch(e){return null;}};
 document.addEventListener('DOMContentLoaded',function(){try{MG.inviteToast();}catch(e){}});
+
+/* 전체 메뉴(모바일·태블릿) */
+MG.menu=function(o){var m=MG.$('allmenu'),b=document.querySelector('.mbtn');if(!m)return;var open=o===undefined?m.hidden:o;m.hidden=!open;document.documentElement.classList.toggle('mopen',open);if(b)b.setAttribute('aria-expanded',open);if(open){MG.ev('mg_menu_open',{p:location.pathname});var c=m.querySelector('.amh button');c&&c.focus();}else if(b)b.focus({preventScroll:true});};
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var m=MG.$('allmenu');if(m&&!m.hidden)MG.menu(false);else if(document.activeElement&&document.activeElement.closest('.gnb'))document.activeElement.blur();});
+document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.snb [aria-current]');if(c){var p=c.closest('.in');p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2;}});
+/* 그림 저장: 휴대폰은 공유창(사진에 저장), PC는 내려받기 */
+MG.saveImg=function(c,name){c.toBlob(function(b){var f;try{f=new File([b],name,{type:'image/png'});}catch(e){}var dl=function(){var a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(b);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},9e3);};if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(e){if(e.name!=='AbortError')dl();});else dl();},'image/png');};

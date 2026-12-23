@@ -1,5 +1,5 @@
 import json, importlib
-from common import SITE, GA, MASCOT, TODAY
+from common import SITE, GA, MASCOT, TG, TODAY
 
 LANGS = ['en', 'ja', 'zh', 'es', 'pt', 'id', 'vi', 'th', 'tr']
 HL = {'zh': 'zh-Hant'}
@@ -80,7 +80,7 @@ def ipage(l, s, body, js='', extra_t=None):
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA}',(function(){{var q=new URLSearchParams(location.search),u=[];q.forEach(function(v,k){{if(k.indexOf('utm_')===0)u.push(k+'='+encodeURIComponent(v));}});var r=document.referrer;if(r.indexOf(location.origin)===0)r=r.split(/[?#]/)[0];return {{page_location:location.origin+location.pathname+(u.length?'?'+u.join('&'):''),page_referrer:r,content_group:'intl-{l}'}};}})());</script>
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="{path(l, '')}">{MASCOT}{d['name']}</a><nav class="menu">{nav}</nav>{sel}</div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{path(l, '')}">{TG}{d['name']}</a><nav class="menu">{nav}</nav>{sel}</div></header>
 <main class="wrap">{crumb}
 <div class="hero"><h1>{h1}</h1></div>
 <p class="center" style="color:var(--sub);margin-top:-14px">{P['lead']}</p>

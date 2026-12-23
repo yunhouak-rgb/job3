@@ -38,7 +38,7 @@ def year_page():
 .yres{{border-radius:22px;padding:16px;margin-top:16px}}.yres .top{{display:flex;align-items:center;gap:12px}}.yres .top img{{width:104px;height:auto;flex:none}}.yres .top b.g{{font-family:Jua;font-weight:400;font-size:1.5rem;display:block;line-height:1.25}}
 .mdsel{{display:flex;gap:8px}}.mdsel select{{flex:1;font:inherit;font-size:1.1rem;padding:13px 10px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}}
 </style>
-<div class="center" style="margin-top:-10px"><img src="/img/tg-fan.webp" width="190" height="175" alt="부채 든 호랑이" style="width:190px;height:auto"></div>
+<div class="center"><img class="hero-img" src="/img/tg-fan.webp" width="190" height="175" alt="부채 든 호랑이"></div>
 <p class="center" style="color:var(--sub);margin:4px 0 0">태어난 해만 누르세요. 합인지, 무난인지, 속도 조절인지 바로 나와요</p>
 <section class="card"><div class="ydec" id="dec">{tabs}</div><div class="ygrid" id="yg"></div>
 <label class="chk" style="margin-top:12px"><input type="checkbox" id="early" onchange="if(Y)pick(Y)"> 1월 1일~입춘(2월 4일 무렵) 전에 태어났어요</label>

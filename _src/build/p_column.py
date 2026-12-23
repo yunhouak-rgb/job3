@@ -616,6 +616,13 @@ def pages():
         h = f()
         others = ''.join(f'<li><a href="/column/{s2}">{t2}</a> — {d2}</li>' for s2, _, t2, d2 in ARTS if s2 != s)
         out[f'column/{s}.html'] = h.replace('{OTHERS:' + s + '}', others)
-    hub = '<section class="card"><ul class="col-list">' + ''.join(f'<li><a href="/column/{s}"><b>{t}</b></a><br><span class="note">{d}</span></li>' for s, _, t, d in ARTS) + '</ul></section>'
-    out['columns.html'] = page('/columns', '운세 칼럼 — 2027 삼재·띠·토정비결 정리 | 운세보는 호랭이', '2027 삼재띠, 2027년 띠와 정미년 뜻, 띠별 나이표, 토정비결 보는 법까지 운세 궁금증을 쉽게 정리한 운세보는 호랭이 칼럼이에요.', '운세 칼럼 📚', hub, '', None, [('칼럼', '/columns')], app=False)
+    C = {s: (t, d) for s, _, t, d in ARTS}
+    sec = [('2027 정미년 운세', 'p-ny27', ['samjae-2027', 'ilgan-2027', '2027-tti', 'tti-age-2027', 'jeongmi-2027', 'tojeong-2027', '2027-unse-prompt']),
+           ('명절·연휴·날짜', 'tg-up', ['seollal-2027', 'sunrise-2027', 'holidays-2027', 'chuseok-2027', 'dongji-2026']),
+           ('궁합·사주 공부', 'p-gh', ['gunghap-howto', '60gapja']), ('꿈·타로', 'tg-shh', ['taemong', 'tarot-meaning']), ('이름', 'tg-read', ['inmyeong-hanja'])]
+    used = [x for _, _, l in sec for x in l]
+    left = [s for s in C if s not in used]
+    if left: sec.append(('더 읽기', 'tg-bow', left))
+    hub = '<div class="hubs">' + ''.join(f'<section class="card"><h2 class="mt0"><img src="/img/{p}.webp" alt="" width="56" height="54" loading="lazy">{n}</h2><ul class="rd">' + ''.join(f'<li><a href="/column/{s}">{C[s][0]}<small>{C[s][1]}</small></a></li>' for s in l) + '</ul></section>' for n, p, l in sec) + '</div>'
+    out['columns.html'] = page('/columns', '운세 칼럼 — 2027 삼재·띠·토정비결 정리 | 운세보는 호랭이', '2027 삼재띠, 2027년 띠와 정미년 뜻, 띠별 나이표, 토정비결 보는 법까지 운세 궁금증을 쉽게 정리한 운세보는 호랭이 칼럼이에요.', '읽을거리', '<p class="center" style="color:var(--sub)">운세·명절·이름, 궁금한 것부터 골라 읽어 보세요</p>' + hub, '', None, [('읽을거리', '/columns')], app=False)
     return out

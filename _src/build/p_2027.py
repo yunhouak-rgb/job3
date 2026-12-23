@@ -85,12 +85,24 @@ function sumHtml(S){return '<div class="card"><h3>🧭 2027년 한눈에 보기<
    +'<button class="btn w" style="margin-top:12px" onclick="wall()">📱 배경화면 카드로 저장</button></div>';}
 var LS=null,LN='',GIFT=null;
 function wall(){if(!LS)return;var c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');
- var g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#fff1f6');g.addColorStop(.6,'#f3edff');g.addColorStop(1,'#fff6ec');x.fillStyle=g;x.fillRect(0,0,1080,1920);
- x.fillStyle='#43354b';x.textAlign='center';x.font='bold 64px sans-serif';x.fillText('2027 정미년',540,330);x.font='bold 88px sans-serif';x.fillStyle='#e8654f';x.fillText(LN+'의 한 해',540,450);
+ var g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#fbe6c6');g.addColorStop(1,'#f3e7d3');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.fillStyle='#33466b';x.textAlign='center';x.font='bold 64px sans-serif';x.fillText('2027 정미년',540,330);x.font='bold 88px sans-serif';x.fillStyle='#e8654f';x.fillText(LN+'의 한 해',540,450);
  var L=[['💼 직장운 좋은 달',LS.job],['💰 재물운 좋은 달',LS.money],['💗 연애운 좋은 달',LS.love],['🤝 사람 운 좋은 달',LS.ppl],['⚠️ 지출 조심할 달',LS.cau],['🤐 말조심할 달',LS.talk]],y=600;
- L.forEach(function(r){x.fillStyle='#ffffff';x.beginPath();x.roundRect?x.roundRect(110,y,860,150,40):x.rect(110,y,860,150);x.fill();x.fillStyle='#8a6b8f';x.font='bold 40px sans-serif';x.textAlign='left';x.fillText(r[0],160,y+65);x.fillStyle='#43354b';x.font='bold 52px sans-serif';x.fillText(r[1].join(' · ')||'—',160,y+128);y+=180;});
+ L.forEach(function(r){x.fillStyle='#ffffff';x.beginPath();x.roundRect?x.roundRect(110,y,860,150,40):x.rect(110,y,860,150);x.fill();x.fillStyle='#7a7163';x.font='bold 40px sans-serif';x.textAlign='left';x.fillText(r[0],160,y+65);x.fillStyle='#43354b';x.font='bold 52px sans-serif';x.fillText(r[1].join(' · ')||'—',160,y+128);y+=180;});
  x.textAlign='center';x.fillStyle='#43354b';x.font='bold 50px sans-serif';x.fillText('가장 힘이 실리는 때: '+(LS.bq+1)+'분기 ('+(LS.bq*3+1)+'~'+(LS.bq*3+3)+'월)',540,y+80);
- var a=document.createElement('a');a.download='2027-'+LN+'.png';a.href=c.toDataURL('image/png');a.click();MG.ev('mg27_wall');}
+ MG.saveImg(c,'2027-'+LN+'.png');MG.ev('mg27_wall');}
+/* 무료 1~3월 배경화면: 위쪽 1/4은 잠금화면 시계 자리로 비워 둔다 */
+async function wall3(){if(!R3)return;var F='Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif',c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');
+ x.fillStyle='#f8ebd5';x.fillRect(0,0,1080,1920);x.fillStyle='#fbdcae';x.beginPath();x.arc(540,1990,760,0,7);x.fill();
+ x.textAlign='center';x.fillStyle='#c4472f';x.font='800 42px '+F;x.fillText(LN+' · 2027 정미년',540,520);x.fillStyle='#33466b';x.font='800 76px '+F;x.fillText('나의 1월·2월·3월',540,612);
+ R3.forEach(function(r,i){var y=670+i*224,g=TG[r[1]];x.fillStyle='#fffdf8';x.beginPath();x.roundRect?x.roundRect(80,y,920,204,34):x.rect(80,y,920,204);x.fill();
+  x.fillStyle='#33466b';x.beginPath();x.roundRect?x.roundRect(110,y+34,136,136,30):x.rect(110,y+34,136,136);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='800 62px '+F;x.fillText(r[0][0]+'월',178,y+124);
+  x.textAlign='left';x.fillStyle='#2c3142';fit(x,g[2],284,y+88,680,'800',46,F);x.fillStyle='#6b6356';fit(x,TIP[r[1]][0],284,y+148,680,'600',34,F);});
+ var im=new Image();im.src='/img/tg-fan.webp';try{await im.decode();x.drawImage(im,330,1374,420,420*im.naturalHeight/im.naturalWidth);}catch(e){}
+ x.fillStyle='#33466b';x.fillRect(0,1752,1080,168);x.textAlign='center';x.fillStyle='#fff';x.font='800 44px '+F;x.fillText('unse.jobok.co.kr',540,1822);x.fillStyle='#d3dbea';x.font='600 30px '+F;x.fillText('운세보는 호랭이 · 생일로 보는 2027 달력',540,1872);
+ MG.saveImg(c,'2027-1-3.png');MG.ev('mg27_wall_free');}
+function fit(x,t,l,y,w,wt,s,F){do{x.font=wt+' '+s+'px '+F;s-=2;}while(x.measureText(t).width>w&&s>22);x.fillText(t,l,y);}
+var R3=null;
 function calc(scroll){
  var v=MG.$('nb').value,p=MG.parse(v),out=MG.$('out');if(!p){if(scroll)alert('생년월일을 넣어 주세요');return;}
  var late=MG.$('nbLate').checked,own=!!(GIFT&&GIFT.b===v),U=own||MG.unlocked('ny27');if(!own)MG.rememberBirth(v,late);
@@ -102,13 +114,13 @@ function calc(scroll){
  var sam=(zb===11||zb===3||zb===7)?' · <b>2027년 날삼재</b>':'';
  html+='<h3>'+MG.ANI[zb][0]+' '+TN(zb)+'띠 × 2027 양</h3><p>'+ZREL[zb]+sam+'</p><p class="note">띠는 입춘 기준이에요(1월~입춘 전 출생은 앞 해 띠, 입춘 당일 출생은 시각에 따라 다를 수 있어요).</p></div>';
  var shared=MG.load('nf27-shared')==='1';
- LS=summ(rows);LN=nm;
+ LS=summ(rows);LN=nm;R3=rows.slice(0,3);
  if(U){
   html+='<div class="card"><h3>📅 2027년 월별 운세 (1~12월)</h3>'+rows.map(function(x){return full(x[0],x[1]);}).join('')+'</div>'+sumHtml(LS);
  }else{
   var open=function(i){return i<3||(shared&&i<4);},c={a:0,b:0,d:0};rows.forEach(function(x){var a=TG[x[1]][1];if(a[0]>=4)c.a++;if(a[1]>=4)c.b++;if(a[2]>=4)c.d++;});
   html+='<div class="card" id="cal"><h3>📅 '+nm+'의 2027 운세 달력</h3><div class="grid g3 center" style="grid-template-columns:repeat(3,1fr);margin:6px 0 10px"><div class="tile t-yel" style="padding:10px"><b>'+c.a+'개월</b><small>직장운 강한 달</small></div><div class="tile t-mint" style="padding:10px"><b>'+c.b+'개월</b><small>재물운 강한 달</small></div><div class="tile t-pink" style="padding:10px"><b>'+c.d+'개월</b><small>연애운 강한 달</small></div></div>'
-   +'<p class="note">내 재물운이 가장 강한 달은 <b>?월</b>, 큰 결정을 미루면 좋은 달은 <b>?월</b> 🔒<br>'+(shared?'1~4월':'1~3월')+'은 무료로 열어 두었어요.</p>'+rows.map(function(x,i){return open(i)?full(x[0],x[1],'무료'):lockr(x[0],x[1]);}).join('')+'</div>'
+   +'<p class="note">내 재물운이 가장 강한 달은 <b>?월</b>, 큰 결정을 미루면 좋은 달은 <b>?월</b> 🔒<br>'+(shared?'1~4월':'1~3월')+'은 무료로 열어 두었어요.</p>'+rows.map(function(x,i){return open(i)?full(x[0],x[1],'무료'):lockr(x[0],x[1]);}).join('')+'<button class="btn ghost w" style="margin-top:14px" onclick="wall3()">무료 1~3월을 폰 배경화면으로 저장</button></div>'
    +(shared?'':'<div class="card center"><b>친구에게 공유하면 4월을 바로 열어 드려요 💌</b><p class="note">카카오톡·인스타·문자 등 공유창으로 보내요. PC에서는 링크가 복사돼요.</p><button class="btn ghost w" onclick="shareUnlock()">공유하고 4월 열기</button></div>')
    +(MG.unlocked('ny27s')?sumHtml(LS):'')
    +MG.tiers({from:'2027',kicker:'✦ '+nm+' 전용',title:nm+'의 4월~12월, 이어서 볼까요?',seasonal:'사주에서 새해는 입춘(2027년 2월 4일)에 시작돼요. 한 해 계획은 입춘 전에 세워 두세요.',cta:'12개월 전체 보기'});

@@ -1,4 +1,5 @@
 from common import *
+import nav as NV
 
 BIRTH = '''<label class="f" for="{id}">생년월일 (양력)</label><input class="in" type="date" id="{id}" min="1920-01-01" max="2026-12-31" value="">
 <label class="chk"><input type="checkbox" id="{id}Late"> 밤 11시 30분 이후에 태어났어요</label>'''
@@ -16,35 +17,34 @@ IMG = lambda n, c='tile-img', a='': f'<img src="/img/{n}.webp" class="{c}" alt="
 
 
 def index():
-    body = f'''<div class="hhero"><img src="/img/tg-fan.webp" width="190" height="175" alt="부채 든 호랭이" fetchpriority="high"><div class="tx"><span class="k">2027 정미년</span><h2>내년, 나는<br>어떤 해일까?</h2><p>태어난 해만 눌러도<br>호랭이가 바로 풀어 드려요</p></div></div>
-<div class="qgo"><a class="main" href="/year" onclick="MG.ev('mg_home_cta',{{p:'year'}})"><b>태어난 해로<br>보기</b><small>10초 · 무료</small></a><a href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})"><b>생일로<br>2027 달력</b><small>1~3월 무료</small></a><a href="/family" onclick="MG.ev('mg_home_cta',{{p:'fam'}})"><b>우리 가족<br>한 장 운세</b><small>6명까지</small></a></div>
-<section class="card" id="me" style="display:none"></section>
-<section class="card" id="bx"><h2 class="mt0">🌙 생일만 넣고 바로 보기</h2>{BIRTH.format(id='hb')}
-<div style="margin-top:14px"><button class="btn w" onclick="go()">내 사주 동물 보기</button></div></section>
-<section><h2 class="gh">🧧 2027 신년</h2><div class="grid g3"><a class="tile t-yel" href="/year">{IMG('tg-fan')}<b>출생연도별 2027 <span class="badge">NEW</span></b><small>합·무난·속도 조절</small></a><a class="tile t-mint" href="/family">{IMG('tg-read')}<b>가족 신년운세 <span class="badge">NEW</span></b><small>온 가족을 한 장으로</small></a><a class="tile t-yel" href="/2027">{IMG('p-ny27')}<b>2027 신년운세 <span class="badge">HOT</span></b><small>월별 직장·재물·연애운</small></a><a class="tile t-yel" href="/tojeong">{IMG('tg-bag')}<b>2027 토정비결</b><small>144괘 중 내 괘는?</small></a><a class="tile t-pink" href="/love">{IMG('p-love')}<b>연애·결혼운</b><small>2027 인연이 오는 달</small></a><a class="tile t-mint" href="/son-eomneun-nal">{IMG('z1')}<b>2027 손없는날</b><small>이사 날짜 확인</small></a></div></section>
-<section><h2 class="gh">🐾 재미 테스트</h2><div class="grid g3"><a class="tile t-lav" href="/test/guardian">{IMG('z7')}<b>2027 수호동물 <span class="badge">NEW</span></b><small>친구랑 궁합까지</small></a><a class="tile t-pink" href="/test/love-animal">{IMG('fox')}<b>연애 동물 테스트</b><small>연애할 때 나는?</small></a><a class="tile t-yel" href="/test/past-life">{IMG('pl-king')}<b>조선 전생 테스트</b><small>나의 전생은?</small></a><a class="tile t-mint" href="/unse-ppopgi">{IMG('tg-shh')}<b>운세 뽑기</b><small>하루 한 번 포춘쿠키</small></a></div></section>
-<section><h2 class="gh">💞 연애·궁합</h2><div class="grid g3"><a class="tile t-lav" href="/gunghap">{IMG('p-gh')}<b>궁합 보기</b><small>두 사람 궁합 점수</small></a><a class="tile t-pink" href="/name-gunghap">{IMG('tg-up')}<b>이름 궁합</b><small>획수로 보는 궁합</small></a><a class="tile t-yel" href="/tti-gunghap">{IMG('z6')}<b>띠 궁합표</b><small>12띠 한눈에</small></a><a class="tile t-lav" href="/reunion">{IMG('tg-bow')}<b>재회운</b><small>다시 연락 닿는 달</small></a></div></section>
-<section><h2 class="gh">🌙 사주·만세력</h2><div class="grid g3"><a class="tile t-mint" href="/saju">{IMG('tg-read')}<b>무료 사주풀이</b><small>일주 동물·타고난 성격</small></a><a class="tile t-yel" href="/today">{IMG('tg-fan')}<b>오늘의 운세</b><small>오늘 일진 점수</small></a><a class="tile t-lav" href="/manseryeok">{IMG('z4')}<b>무료 만세력</b><small>사주 여덟 글자·대운</small></a><a class="tile t-pink" href="/lunar-converter">{IMG('rabbit')}<b>음력 양력 변환</b><small>음력 생일 계산</small></a></div></section>
-<section><h2 class="gh">🔮 꿈해몽·타로</h2><div class="grid g3"><a class="tile t-lav" href="/kkumhaemong">{IMG('tg-bow')}<b>꿈해몽 사전</b><small>꿈 48가지 풀이</small></a><a class="tile t-pink" href="/tarot">{IMG('tg-shh')}<b>무료 타로</b><small>카드 한 장 메시지</small></a></div></section>
-<section><h2 class="gh">✍️ 이름·부적</h2><div class="grid g3"><a class="tile t-pink" href="/naming">{IMG('tg-up')}<b>사주 작명</b><small>아기 이름 추천</small></a><a class="tile t-lav" href="/gaemyeong">{IMG('bj-wish')}<b>개명 이름 추천</b><small>지금 이름 진단</small></a><a class="tile t-yel" href="/bujeok">{IMG('bj-money')}<b>부적 만들기</b><small>행운 배경화면</small></a><a class="tile t-mint" href="/shop">{IMG('tg-bag')}<b>호랭이 상점</b><small>리포트 모아 보기</small></a></div></section>
-'''
-    body += f'''<section class="card"><h2 class="mt0">🔥 많이 찾는 글</h2><ul class="lk">
-<li><a href="/column/gunghap-howto">궁합 보는법 — 12띠 궁합표·원진살 띠</a></li><li><a href="/manseryeok">무료 만세력 — 사주 여덟 글자·대운</a></li><li><a href="/column/tarot-meaning">타로카드 의미 총정리 (메이저 22장)</a></li><li><a href="/column/dongji-2026">2026 동지 날짜·시간, 올해는 중동지</a></li><li><a href="/column/sunrise-2027">2027 새해 일출 시간 지역별</a></li><li><a href="/lunar-converter">음력 양력 변환기 (음력 생일 계산)</a></li><li><a href="/kkumhaemong">꿈해몽 풀이사전 48가지</a></li><li><a href="/column/seollal-2027">2027 설날 연휴 총정리</a></li></ul>
-<p style="margin:8px 0 0"><b>인기 꿈해몽</b> {' '.join(f'<a class="tag soso" href="/kkum/{a}">{b}</a>' for a, b in [('die','죽는 꿈'),('teeth','이빨 빠지는 꿈'),('poop','똥꿈'),('snake','뱀꿈'),('pig','돼지꿈'),('mom','엄마 꿈'),('shoes','신발 꿈'),('ex','전남친 꿈'),('cry','우는 꿈'),('fight','싸우는 꿈')])}</p>
-<p style="margin:8px 0 0"><b>타로카드 의미</b> {' '.join(f'<a class="tag soso" href="/tarot-card/{a}">{b}</a>' for a, b in [('death','죽음'),('tower','탑'),('devil','악마'),('lovers','연인'),('star','별'),('sun','태양'),('moon','달'),('fool','바보')])}</p></section>
+    dec = ''.join(f'<button type="button" data-d="{d}" onclick="hdec({d})">{n}</button>' for d, n in [(1940, '40년대'), (1950, '50년대'), (1960, '60년대'), (1970, '70년대'), (1980, '80년대'), (1990, '90년대'), (2000, '2000년대'), (2010, '2010년대')])
+    pic = {'ny': 'tg-fan', 'sj': 'tg-read', 'gh': 'p-gh', 'dr': 'tg-shh', 'nm': 'tg-up', 'ts': 'tg-wow'}
+    lead = {'ny': '정미년, 양의 해를 미리 보기', 'sj': '태어난 날로 보는 나', 'gh': '그 사람과 나 사이', 'dr': '어젯밤 꿈, 오늘의 카드', 'nm': '좋은 이름과 행운 그림', 'ts': '1분이면 끝나는 테스트'}
+    cats = ''.join(f'''<section class="cat"><a class="ch" href="{h}"><img src="/img/{pic[k]}.webp" alt="" width="84" height="80" loading="lazy"><span><b>{n}</b><small>{lead[k]}</small></span></a><ul>{''.join(f'<li><a href="{a}">{b}</a></li>' for a, b, _ in items[:6])}</ul></section>''' for k, n, h, items in NV.GROUPS)
+    body = f'''<section class="hh"><div class="ht"><span class="k">2027 정미년 · 붉은 양의 해</span><h1>2027년, 나는<br>어떤 해일까?</h1><p>회원가입 없이 무료로 보는 사주·궁합·신년운세</p><img src="/img/tg-fan.webp" width="400" height="370" alt="부채를 든 호랭이" fetchpriority="high"></div>
+<div class="hc"><h2>태어난 해를 누르세요</h2><div class="hd" id="hd">{dec}</div><div class="hy" id="hy"></div><div class="ho"><span>생일을 알면 달마다 볼 수 있어요</span><a href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})">생일로 열두 달 보기</a></div></div></section>
+<div id="me" class="hme" hidden></div>
+<h2 class="ht2">무엇이 궁금하세요?</h2><div class="cats">{cats}</div>
+<h2 class="ht2">무료로 먼저 보고, 더 궁금하면 리포트로</h2><p class="hs">모두 1회 결제이고 가입이 필요 없어요. 앞부분은 무료로 볼 수 있어요.</p>
+<div class="reps"><a href="/2027" onclick="MG.ev('mg_home_rep',{{p:'ny27'}})"><img src="/img/tg-fan.webp" alt="" width="120" height="111" loading="lazy"><b>2027 신년운세 12개월</b><span>달마다 직장·재물·연애운과 해볼 일, 조심할 일</span><i>4,900원 · 1~3월 무료</i></a><a href="/family" onclick="MG.ev('mg_home_rep',{{p:'fam'}})"><img src="/img/tg-read.webp" alt="" width="120" height="117" loading="lazy"><b>가족 신년운세</b><span>6명까지 표 하나로, 부모님께는 링크로 선물</span><i>9,900원 · 1~3월 무료</i></a><a href="/gunghap" onclick="MG.ev('mg_home_rep',{{p:'gh'}})"><img src="/img/p-gh.webp" alt="" width="120" height="112" loading="lazy"><b>궁합 상세</b><span>끌리는 이유, 자주 싸우는 지점과 화해하는 법</span><i>4,900원 · 점수 무료</i></a></div>
+<div class="h2col"><section class="card"><h2 class="mt0">많이 찾는 꿈</h2><div class="kw">{''.join(f'<a href="/kkum/{a}">{b}</a>' for a, b in [('die','죽는 꿈'),('teeth','이빨 빠지는 꿈'),('poop','똥꿈'),('snake','뱀꿈'),('pig','돼지꿈'),('mom','엄마 꿈'),('shoes','신발 꿈'),('ex','전남친 꿈'),('cry','우는 꿈'),('fight','싸우는 꿈')])}<a class="all" href="/kkumhaemong">48가지 전체 보기</a></div>
+<h2>타로카드 의미</h2><div class="kw">{''.join(f'<a href="/tarot-card/{a}">{b}</a>' for a, b in [('death','죽음'),('tower','탑'),('devil','악마'),('lovers','연인'),('star','별'),('sun','태양'),('moon','달'),('fool','바보')])}<a class="all" href="/column/tarot-meaning">22장 전체 보기</a></div>
+<h2>띠별 2027년 운세</h2><div class="kw">{''.join(f'<a href="/tti/{x}">{n}띠</a>' for x, n in [('rat','쥐'),('ox','소'),('tiger','호랑이'),('rabbit','토끼'),('dragon','용'),('snake','뱀'),('horse','말'),('goat','양'),('monkey','원숭이'),('rooster','닭'),('dog','개'),('pig','돼지')])}</div></section>
+<section class="card"><h2 class="mt0">읽을거리</h2><ul class="rd"><li><a href="/column/samjae-2027">2027년 삼재띠 총정리</a></li><li><a href="/column/ilgan-2027">정미년 일간별 운세</a></li><li><a href="/column/gunghap-howto">궁합 보는 법과 원진살 띠</a></li><li><a href="/column/seollal-2027">2027 설날 연휴 총정리</a></li><li><a href="/column/sunrise-2027">2027 새해 일출 시간 지역별</a></li><li><a href="/column/holidays-2027">2027년 공휴일 총정리</a></li></ul><a class="btn ghost w" href="/columns">읽을거리 전체 보기</a></section></div>
 <section class="card prose"><h2 class="mt0">운세보는 호랭이는 이렇게 봐요</h2>
-<p>사주는 태어난 날의 천간과 지지(일주)를 중심으로 풀어요. 일주는 60가지가 있어서 같은 띠라도 사람마다 결과가 달라져요. 운세보는 호랭이는 생년월일로 일주를 계산하고, 그 일주와 2027년(정미년)·이달·오늘의 기운이 어떤 관계인지 십신으로 읽어 쉬운 말로 풀어 드려요.</p>
-<p>궁합은 두 사람의 일간 오행이 서로 살려 주는지(상생), 같은지(비화), 누르는지(상극)를 보고, 일지와 띠의 합·충·원진을 더해 점수로 보여 드려요. 연애·결혼운은 배우자를 뜻하는 글자와 도화가 2027년 어느 달에 들어오는지 짚어 드려요.</p>
-<p>모든 풀이는 전통 명리와 타로의 상징을 바탕으로 한 재미 콘텐츠예요. 미래를 단정하지 않고, 한 번쯤 나를 돌아보는 계기로 즐겨 주세요.</p></section>'''
+<p>사주는 태어난 날의 천간과 지지(일주)를 중심으로 풀어요. 일주는 60가지가 있어서 같은 띠라도 사람마다 결과가 달라져요. 생년월일로 일주를 계산하고, 그 일주와 2027년(정미년)·이달·오늘의 기운이 어떤 관계인지 십신으로 읽어 쉬운 말로 풀어 드려요.</p>
+<p>궁합은 두 사람의 일간 오행이 서로 살려 주는지(상생), 같은지(비화), 누르는지(상극)를 보고, 일지와 띠의 합·충·원진을 더해 점수로 보여 드려요.</p>
+<p>모든 풀이는 전통 명리와 타로의 상징을 바탕으로 한 재미 콘텐츠예요. 미래를 단정하지 않아요.</p></section>'''
     faq = [('무료로 볼 수 있는 운세는 무엇인가요?', '사주풀이(일주 동물·성격), 궁합 점수, 오늘의 운세, 타로, 연애 동물 테스트는 모두 무료예요. 2027 신년운세와 연애·결혼운도 첫 부분은 무료로 볼 수 있어요.'),
            ('태어난 시간을 몰라도 되나요?', '네. 운세보는 호랭이는 생년월일로 일주를 계산해요. 밤 11시 30분 이후에 태어났다면 체크해 주세요. 전통 방식에 따라 다음 날 일주로 계산해요.'),
            ('음력 생일만 알아요.', '입력은 양력 기준이에요. 음력 생일은 양력으로 바꿔서 넣어 주세요. 같은 음력 날짜라도 해마다 양력 날짜가 달라요.'),
            ('입력한 생일은 저장되나요?', '서버로 보내지 않아요. 다른 메뉴에서 다시 입력하지 않도록 내 기기(브라우저)에만 잠깐 기억해요.')]
     js = '''<script>
-document.addEventListener('DOMContentLoaded',function(){var v=MG.fillBirth('hb','hbLate');if(v&&MG.parse(v)){var p=MG.parse(v),late=MG.load('mg-late')==='1',q='?b='+v+(late?'&late=1':'');
- MG.$('me').innerHTML='<h2 class="mt0">📌 '+p[0]+'.'+('0'+p[1]).slice(-2)+'.'+('0'+p[2]).slice(-2)+' 생일로 바로 보기</h2><div class="grid g3" style="grid-template-columns:repeat(3,1fr)"><a class="tile t-yel" href="/today'+q+'" onclick="MG.ev(\\'mg_home_me\\',{p:\\'today\\'})"><b>☀️ 오늘의 운세</b></a><a class="tile t-pink" href="/2027" onclick="MG.ev(\\'mg_home_me\\',{p:\\'ny27\\'})"><b>🧧 2027 운세</b></a><a class="tile t-mint" href="/saju'+q+'" onclick="MG.ev(\\'mg_home_me\\',{p:\\'saju\\'})"><b>🌙 내 사주</b></a></div><p class="note center" style="margin:8px 0 0"><a href="#" onclick="MG.$(\\'bx\\').style.display=\\'\\';MG.$(\\'me\\').style.display=\\'none\\';return false">다른 생일로 보기</a></p>';
- MG.$('me').style.display='';MG.$('bx').style.display='none';}});
-function go(){var v=MG.$('hb').value;if(!MG.parse(v)){alert('생년월일을 넣어 주세요');return;}MG.rememberBirth(v,MG.$('hbLate').checked);MG.ev('mg_home_go');location.href='/saju?b='+v+(MG.$('hbLate').checked?'&late=1':'');}
+var ZN=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+function hdec(d){document.querySelectorAll('#hd button').forEach(function(b){var o=+b.dataset.d===d;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);if(o){var p=b.parentNode;p.scrollLeft=b.offsetLeft-p.offsetLeft-p.clientWidth/2+b.clientWidth/2;}});
+ var h='';for(var y=d;y<d+10;y++)h+='<a href="/year?y='+y+'" onclick="MG.ev(\\'mg_home_cta\\',{p:\\'year\\'})">'+y+'<small>'+ZN[(y-4)%12]+'띠</small></a>';MG.$('hy').innerHTML=h;}
+document.addEventListener('DOMContentLoaded',function(){var v=MG.load('mg-birth'),p=v&&MG.parse(v);hdec(p&&p[0]>=1940&&p[0]<2020?Math.floor(p[0]/10)*10:1970);
+ if(p){var q='?b='+v+(MG.load('mg-late')==='1'?'&late=1':'');MG.$('me').innerHTML='<b>'+p[0]+'.'+('0'+p[1]).slice(-2)+'.'+('0'+p[2]).slice(-2)+' 생일로 이어 보기</b><a href="/2027">2027 달력</a><a href="/today'+q+'">오늘의 운세</a><a href="/saju'+q+'">내 사주</a>';MG.$('me').hidden=false;}});
 </script>'''
     return page('/', '무료 사주·오늘의 운세·궁합 — 2027 신년운세 무료 사이트 | 운세보는 호랭이', '회원가입 없이 쓰는 무료 사주 사이트. 생년월일만 넣으면 무료 사주풀이, 오늘의 운세, 궁합 점수, 2027 신년운세, 토정비결, 꿈해몽, 타로까지 바로 봐요.', '무료로 운세보는 호랭이', body, js, faq, None, app=False, kw='무료 사주,무료 사주 사이트,오늘의 운세,궁합,신년운세 무료,2027 신년운세,무료 운세,타로')
 
