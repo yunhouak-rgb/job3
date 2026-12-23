@@ -130,7 +130,7 @@ function calc(scroll){
  html+='<p class="note" style="margin-top:12px">일간과 해·달 천간의 십신 관계로 풀이한 재미 콘텐츠이며 미래를 예측하지 않아요. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있어요.</p>';
  out.innerHTML=html;if(scroll)out.scrollIntoView({behavior:'smooth'});
  if(!U&&MG.$('pay'))MG.sticky('🔓 '+nm+' 2027년 12개월 전체 보기');else MG.unsticky();
- if(own){}else out.insertAdjacentHTML('beforeend','<a class="card shop-card" href="/family" onclick="MG.ev(\'mg_2027_fam\')"><img src="/img/tg-read.webp" alt="" loading="lazy"><span><b>부모님·배우자·아이는 어떤 해일까?</b><small>생일만 넣으면 가족 달력 1~3월을 무료로 보여 드려요</small></span></a>');
+ if(own){}else if(MG.dSeol()>0)out.insertAdjacentHTML('beforeend',MG.seolCard('2027'));else out.insertAdjacentHTML('beforeend','<a class="card shop-card" href="/family" onclick="MG.ev(\'mg_2027_fam\')"><img src="/img/tg-read.webp" alt="" loading="lazy"><span><b>부모님·배우자·아이는 어떤 해일까?</b><small>생일만 넣으면 가족 달력 1~3월을 무료로 보여 드려요</small></span></a>');
  if(U&&!own)out.insertAdjacentHTML('beforeend',MG.crossSell('ny27'));
  MG.ev('mg27_calc',{year_god:yt});}
 function shareUnlock(){MG.share('2027 정미년, 내 운이 강한 달은?','생년월일만 넣으면 2027년 월별 운세를 알려줘요 🧧',location.origin+'/2027',function(){MG.save('nf27-shared','1');MG.ev('mg27_share_unlock');calc();});}

@@ -23,6 +23,7 @@ def index():
     cats = ''.join(f'''<section class="cat"><a class="ch" href="{h}"><img src="/img/{pic[k]}.webp" alt="" width="84" height="80" loading="lazy"><span><b>{n}</b><small>{lead[k]}</small></span></a><ul>{''.join(f'<li><a href="{a}">{b}</a></li>' for a, b, _ in items[:6])}</ul></section>''' for k, n, h, items in NV.GROUPS)
     body = f'''<section class="hh"><div class="ht"><span class="k">2027 정미년 · 붉은 양의 해<b class="dip" hidden></b></span><h1>2027년, 나는<br>어떤 해일까?</h1><p>회원가입 없이 무료로 보는 사주·궁합·신년운세</p><img src="/img/tg-fan.webp" width="400" height="370" alt="부채를 든 호랭이" fetchpriority="high"></div>
 <div class="hc"><h2>태어난 해를 누르세요</h2><div class="hd" id="hd">{dec}</div><div class="hy" id="hy"></div><div class="ho"><span>생일을 알면 달마다 볼 수 있어요</span><a href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})">생일로 열두 달 보기</a></div></div></section>
+<div data-seol="home" hidden></div>
 <div id="me" class="hme" hidden></div>
 <h2 class="ht2">무엇이 궁금하세요?</h2><div class="cats">{cats}</div>
 <h2 class="ht2">무료로 먼저 보고, 더 궁금하면 리포트로</h2><p class="hs">모두 1회 결제이고 가입이 필요 없어요. 앞부분은 무료로 볼 수 있어요.</p>

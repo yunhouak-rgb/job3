@@ -12,6 +12,7 @@ def family():
 </style>
 <div class="center"><img class="hero-img" src="/img/tg-read.webp" width="180" height="176" alt="두루마리를 읽는 호랑이"></div>
 <p class="center" style="color:var(--sub);margin:4px 0 0">가족 생일을 넣으면 누구에게 언제 힘이 실리는지<br>한 장으로 모아 드려요</p>
+<p class="center" style="margin:8px 0 0"><span class="seolb">🧧 설 선물로 부모님께 보내기 좋아요 <b class="dseol" hidden></b></span></p>
 <section class="card" id="fi"><h2 class="mt0" style="font-size:1.15rem">우리 가족 생일 (양력, 6명까지)</h2><div id="fl"></div><div class="fq" id="fq"></div>
 <button class="btn gold w" style="margin-top:14px" onclick="run(true)">우리 가족 2027년 보기 (무료)</button>
 <p class="note center" style="margin:10px 0 0">가입 없음 · 생일은 이 기기에만 저장돼요 · <a href="#" onclick="demo();return false">예시 가족으로 먼저 보기</a></p></section>
