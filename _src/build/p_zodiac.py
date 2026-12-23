@@ -42,7 +42,7 @@ def zpage(z):
            (f'2027년에 {n}띠는 삼재인가요?', ('네. 2027년은 돼지·토끼·양띠의 삼재가 끝나는 날삼재예요.' if sam else f'아니요. 2027년 삼재띠는 돼지·토끼·양띠(날삼재)예요. {n}띠는 해당하지 않아요.')),
            (f'{n}띠는 몇 년생인가요?', f'최근 출생 연도로는 {yrs_txt}년생이에요. 1월~2월 초 출생은 입춘 기준으로 앞 해 띠일 수 있어요.')]
     js = '''<script>function go(){var v=MG.$('zb').value;if(!MG.parse(v)){alert('생년월일을 넣어 주세요');return;}MG.rememberBirth(v,MG.$('zbLate').checked);MG.ev('mg_zodiac_go',{z:%d});location.href='/2027';}document.addEventListener('DOMContentLoaded',function(){MG.fillBirth('zb','zbLate');});</script>''' % z
-    _t=f'2027 {n}띠 운세 — {yrs_txt}년생 정미년 신년운세 | 운세보는 호랭이'
+    _t = f"2027 {n}띠 운세 — {'·'.join(str(y)[2:] for y in ys if 1954 <= y <= 2001)}년생 신년운세 | 운세보는 호랭이"
     _t=_t if len(_t)<=60 else _t.replace('정미년 ','')
     return page(f'/tti/{s}', _t, f'2027년 정미년 {n}띠 운세. {n}띠와 양(未)의 관계({rel}), 삼재 여부, 출생 연도표와 생년월일로 보는 월별 운세까지.', f'2027 {n}띠 운세 {"🐭🐮🐯🐰🐲🐍🐴🐑🐵🐔🐶🐷"[z]}', body, js, faq, [('2027 신년운세', '/2027'), (f'{n}띠', f'/tti/{s}')], app=False, kw=f'2027 {n}띠 운세,{n}띠 운세,{n}띠 2027,{n}띠 신년운세')
 

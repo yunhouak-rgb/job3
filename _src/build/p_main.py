@@ -47,7 +47,7 @@ function hdec(d){document.querySelectorAll('#hd button').forEach(function(b){var
 document.addEventListener('DOMContentLoaded',function(){var v=MG.load('mg-birth'),p=v&&MG.parse(v);hdec(p&&p[0]>=1940&&p[0]<2020?Math.floor(p[0]/10)*10:1970);
  if(p){var q='?b='+v+(MG.load('mg-late')==='1'?'&late=1':'');MG.$('me').innerHTML='<b>'+p[0]+'.'+('0'+p[1]).slice(-2)+'.'+('0'+p[2]).slice(-2)+' 생일로 이어 보기</b><a href="/2027">2027 달력</a><a href="/today'+q+'">오늘의 운세</a><a href="/saju'+q+'">내 사주</a>';MG.$('me').hidden=false;}});
 </script>'''
-    return page('/', '무료 사주·오늘의 운세·궁합 — 2027 신년운세 무료 사이트 | 운세보는 호랭이', '회원가입 없이 쓰는 무료 사주 사이트. 생년월일만 넣으면 무료 사주풀이, 오늘의 운세, 궁합 점수, 2027 신년운세, 토정비결, 꿈해몽, 타로까지 바로 봐요.', '무료로 운세보는 호랭이', body, js, faq, None, app=False, kw='무료 사주,무료 사주 사이트,오늘의 운세,궁합,신년운세 무료,2027 신년운세,무료 운세,타로')
+    return page('/', '무료 사주 사이트 — 2027 운세·오늘의 운세·궁합 | 운세보는 호랭이', '회원가입 없이 쓰는 무료 사주 사이트. 생년월일만 넣으면 무료 사주풀이, 오늘의 운세, 궁합 점수, 2027 신년운세, 토정비결, 꿈해몽, 타로까지 바로 봐요.', '무료로 운세보는 호랭이', body, js, faq, None, app=False, kw='무료 사주,무료 사주 사이트,오늘의 운세,궁합,신년운세 무료,2027 신년운세,무료 운세,타로')
 
 
 def saju():
