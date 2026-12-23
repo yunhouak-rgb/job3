@@ -9,7 +9,7 @@ shutil.copytree(os.path.join(os.path.dirname(__file__), '..', 'assets'), os.path
 def _h(m):
     import hashlib
     return m.group(0) + '?v=' + hashlib.md5(open(os.path.join(OUT, m.group(0)[1:]), 'rb').read()).hexdigest()[:8]
-IV='v4'  # 그림을 같은 이름으로 바꿨을 때만 올린다
+IV='v5'  # 그림을 같은 이름으로 바꿨을 때만 올린다
 def ver(h):
     h = re.sub(r'(src=\\?["\'])(/img/[a-z0-9-]+\.webp)(?=\\?["\'])', lambda m: m.group(1) + m.group(2) + '?' + IV, h)
     return re.sub(r'(?<=["\'])/assets/[a-z0-9]+\.(?:css|js)(?=["\'])', _h, h)

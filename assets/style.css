@@ -360,3 +360,4 @@ html[lang=ko] :is(.shop-card,.bundle,.tile,.teaser,.big,.tcard,.month) b,html[la
 @media(max-width:700px){.hubs{grid-template-columns:minmax(0,1fr)}}
 .ydec{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important;overflow:visible!important}.ydec button{border-radius:9px!important;padding:9px 0!important;white-space:nowrap}
 .rd li:last-child{border:0}
+.bj-pick img{height:180px;width:auto;margin:0 auto;display:block;object-fit:contain}html[lang=ko] .hero .hero-img.bjh{width:86px;margin:14px 28px 14px 0;align-self:center}@media(max-width:560px){.bj-pick img{height:150px}html[lang=ko] .hero .hero-img.bjh{width:66px;margin:0 12px 14px 0}}

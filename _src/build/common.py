@@ -23,7 +23,7 @@ def header(h1, body):
     img = lead = by = ''
     m = re.search(r'<p class="center note" style="margin-top:-12px">(.*?)</p>', body, re.S)
     if m and m.start() < 3000: by = f'<p class="by">{m.group(1)}</p>'; body = body.replace(m.group(0), '', 1)
-    m = re.search(r'<div class="center"[^>]*>\s*(<img[^>]*>)\s*((?:<p[^>]*>(?:(?!</?div).)*?</p>)?)\s*</div>', body, re.S)
+    m = re.search(r'<div class="center"[^>]*>\s*(<img[^>]*>)\s*((?:<p[^>]*>(?:(?!</?(?:div|button|p)\b).)*?</p>)?)\s*</div>', body, re.S)
     if m and 'hero-img' in m.group(1) and len(re.sub('<(script|style).*?</\\1>', '', body[:m.start()], flags=re.S)) < 900:
         img = m.group(1).replace(' loading="lazy"', ''); lead = m.group(2); body = body.replace(m.group(0), '', 1)
     if not lead:
