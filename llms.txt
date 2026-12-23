@@ -1,0 +1,19 @@
+# 운세보는 호랭이 (unse.jobok.co.kr)
+
+> 가입 없이 쓰는 무료 운세 사이트. 사주·2027 신년운세·궁합·토정비결·만세력 계산기와 꿈해몽·타로 풀이, 2027년 날짜 정보를 제공한다. 모든 풀이는 전통 명리·타로 상징을 바탕으로 한 재미 콘텐츠다.
+
+## 계산 기준
+- 해는 입춘, 달은 절기를 경계로 바뀐다. 2027년 입춘은 2월 4일 오전 10시 46분(한국천문연구원).
+- 음양력 변환은 한국천문연구원 자료 기준.
+- 인명용 한자는 대법원 전자가족관계등록시스템 기준.
+
+## 주요 페이지
+- [2027 신년운세](https://unse.jobok.co.kr/2027): 정미년 붉은 양의 해, 생년월일로 보는 월별 운세
+- [2027 띠별 운세](https://unse.jobok.co.kr/year): 출생연도별 합·충·삼재
+- [만세력](https://unse.jobok.co.kr/manseryeok): 사주팔자 여덟 글자·오행·대운 계산기
+- [2027 토정비결](https://unse.jobok.co.kr/tojeong) · [조견표](https://unse.jobok.co.kr/column/tojeong-2027)
+- [꿈해몽 풀이사전](https://unse.jobok.co.kr/kkumhaemong): 48가지 꿈 상황별 풀이
+- [도화살 확인](https://unse.jobok.co.kr/dohwasal) · [역마살 확인](https://unse.jobok.co.kr/yeokmasal) · [사주 오행](https://unse.jobok.co.kr/ohaeng)
+- [2027 입춘](https://unse.jobok.co.kr/column/ipchun-2027) · [2027 삼재띠](https://unse.jobok.co.kr/column/samjae-2027) · [2027 손없는날](https://unse.jobok.co.kr/son-eomneun-nal) · [2027 달력](https://unse.jobok.co.kr/calendar-2027)
+- [궁합](https://unse.jobok.co.kr/gunghap) · [띠 궁합표](https://unse.jobok.co.kr/tti-gunghap) · [타로카드 의미](https://unse.jobok.co.kr/column/tarot-meaning)
+- [소개와 계산 기준](https://unse.jobok.co.kr/about)

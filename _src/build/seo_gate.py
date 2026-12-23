@@ -48,6 +48,7 @@ def check(pages, SITE):
                 if _x.get('@type') == 'FAQPage':
                     _q = [sq(e['name']).replace('길몽인가요흉몽인가요', '길몽인가요') for e in _x['mainEntity']]
                     if len(_q) != len(set(_q)): E.append(f'{u}: 자주 묻는 질문이 겹침')
+        if 'class="card answer"' not in h and u not in ('/privacy',): E.append(f'{u}: 한 줄 답(answer) 상자 없음')
         if not DESC[0] <= len(d) <= DESC[1]: E.append(f'{u}: 설명 {len(d)}자')
         k = KW.get(u)
         if not k: E.append(f'{u}: kw_map.json에 검증된 키워드가 없음'); continue

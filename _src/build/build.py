@@ -22,6 +22,11 @@ pages = {
 for k in list(pages):
     if k.startswith('test/guardian/'): pages[k] = pages[k].replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1)
 NAVER = os.environ.get('NAVER_VERIFY', '')
+import geo
+for _fn in list(pages):
+    _p = '/' + re.sub(r'(index)?\.html$', '', _fn).rstrip('/')
+    pages[_fn] = geo.inject(_p or '/', pages[_fn])
+open(os.path.join(OUT, 'llms.txt'), 'w').write(geo.LLMS)
 import seo_gate
 _err = seo_gate.check(pages, SITE)
 if _err:
@@ -54,6 +59,17 @@ for fn, pr in pri.items():
     elif LM[fn][0] != hsh: LM[fn] = [hsh, NOW]
     urls.append(f'<url><loc>{loc}</loc><lastmod>{LM[fn][1]}</lastmod><priority>{pr}</priority></url>')
 json.dump(LM, open(LMF, 'w'))
+# 최신성 표시: 스키마 dateModified와 화면의 업데이트 날짜를 sitemap lastmod와 똑같이 맞춘다
+for fn, pr in pri.items():
+    d = LM[fn][1]; fp = os.path.join(OUT, fn); h = open(fp, encoding='utf-8').read()
+    if '"dateModified"' in h: h = re.sub(r'"dateModified": ?"[0-9-]+"', f'"dateModified": "{d}"', h)
+    else:
+        loc = SITE + '/' + ('' if fn == 'index.html' else fn[:-5])
+        wp = {"@context": "https://schema.org", "@type": "WebPage", "url": loc, "dateModified": d, "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": NAME, "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": NAME, "url": SITE + "/about"}}
+        h = h.replace('</head>', '<script type="application/ld+json">' + json.dumps(wp, ensure_ascii=False) + '</script></head>', 1)
+    if '<html lang="ko' in h and 'class="upd"' not in h:
+        h = h.replace('</main>', f'<p class="note center upd">마지막 업데이트 {d} · <a href="/about">운세보는 호랭이 편집팀</a></p></main>', 1)
+    open(fp, 'w', encoding='utf-8').write(h)
 SM = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>'
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(SM)
 open(os.path.join(OUT, 'sitemap-pages.xml'), 'w').write(SM)
