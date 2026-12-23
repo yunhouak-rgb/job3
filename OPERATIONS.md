@@ -1559,4 +1559,5 @@ cd job3-site && cat OPERATIONS.md
 - GA: deep_report_view → deep_report_open → deep_report_submit (src)
 - 시트에 테스트 행 2개(TEST-삭제해도됨, TEST2-삭제해도됨) 있음
 - 안내 문구: 신청 후 2일 안에 결제 안내 메일. 알림은 예약 작업 trig_014YgWpv4zmr8dYh3WHcgUNW(매일 20:47 KST, 최근 24시간 신청 행 → 푸시)
+- 결제 상품: 래피드 2bY3I '2027 취업 심화 리포트' 19,000원(기타 상품: 구매 후 3일 내 고객 취소 가능, 판매자 14일 내 처리). 구매 시 생년월일·단계/직무·회사/궁금한 것 3문항 수집, 상세에 '결제 후 7일 안에 PDF' 명시
 - 재측정 2027-01-05: 유료 결과 열람(job_fortune_unlock·saju_unlock) 대비 view·open·submit
