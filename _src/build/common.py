@@ -39,7 +39,8 @@ def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_titl
     if path == '/':
         ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + '/', "inLanguage": "ko"})
     ldh = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)
-    nav = ''.join(f'<a href="{h}">{n}</a>' for h, n, _ in NAV)
+    MAIN = ['/2027', '/year', '/family', '/gunghap', '/tojeong', '/kkumhaemong']
+    nav = ''.join(f'<a href="{h}">{n}</a>' for h, n, _ in NAV if h in MAIN) + '<details class="more"><summary>전체 메뉴</summary><div class="dd">' + ''.join(f'<a href="{h}"><span>{e}</span>{n}</a>' for h, n, e in NAV if h not in MAIN and h != '/') + '</div></details><a class="shopbtn" href="/shop">상점</a>'
     tab = ''.join(f'<a href="{h}"><span>{e}</span>{n}</a>' for h, n, e in NAV if h in TAB)
     crumb = ''
     if crumbs:

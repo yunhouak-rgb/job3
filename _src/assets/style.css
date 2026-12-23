@@ -223,3 +223,33 @@ footer{border-top:1px solid #e3d4bd}
 @media(min-width:560px){.hhero img{width:190px}.hhero h2{font-size:1.75rem}}
 
 header.top .wrap{gap:14px}nav.menu{scrollbar-width:none}nav.menu::-webkit-scrollbar{display:none}
+
+/* PC 상단 메뉴 */
+header.top .wrap{max-width:1080px}
+nav.menu{overflow:visible;align-items:center;gap:2px}
+nav.menu>a{font-size:.95rem;color:#3d4459;font-weight:700;padding:8px 12px}
+nav.menu details.more{position:relative}
+nav.menu details.more summary{list-style:none;cursor:pointer;font-size:.95rem;font-weight:700;color:#3d4459;padding:8px 12px;border-radius:999px}
+nav.menu details.more summary::-webkit-details-marker{display:none}
+nav.menu details.more summary:after{content:" ▾";font-size:.75rem}
+nav.menu details.more[open] summary,nav.menu details.more summary:hover{background:#ece2d0}
+nav.menu .dd{position:absolute;right:0;top:44px;width:340px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fffdf8;border:1px solid #e3d4bd;border-radius:16px;padding:10px;box-shadow:0 14px 34px rgba(80,60,30,.16);z-index:50}
+nav.menu .dd a{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:.92rem;font-weight:600;color:#2c3142;padding:9px 10px;border-radius:10px}
+nav.menu .dd a:hover{background:#f6ecdc}
+nav.menu a.shopbtn{background:var(--red);color:#fff;margin-left:6px}
+nav.menu a.shopbtn:hover,nav.menu a.shopbtn.on{background:#a83a25;color:#fff}
+/* 가격 3단 */
+.tiers{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+@media(min-width:560px){.tiers{grid-template-columns:1fr 1.15fr 1fr;align-items:stretch}}
+.tier{position:relative;background:#fffdf8;border:1.5px solid #e2cfb2;border-radius:16px;padding:14px;display:flex;flex-direction:column}
+.tier.rec{border:2.5px solid var(--red);box-shadow:0 8px 22px rgba(196,71,47,.14)}
+.tier .rb{position:absolute;top:-11px;left:14px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 8px}
+.tier .nm{font-weight:800;color:var(--navy);font-size:1rem}
+.tier .pr{font-size:1.45rem;font-weight:900;color:#2c3142;margin:2px 0}
+.tier ul{list-style:none;padding:0;margin:6px 0 12px;font-size:.84rem;color:#4b4a52;flex:1}
+.tier li{padding:3px 0 3px 18px;position:relative}.tier li:before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
+.tier .btn{padding:12px 10px;font-size:.98rem}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px;text-align:center;font-size:.76rem;color:#5b5244}
+.steps3 div{background:#fff;border:1px dashed #d9c3a0;border-radius:12px;padding:8px 4px}.steps3 b{display:block;font-size:1.1rem;color:var(--red)}
+
+@media(max-width:559px){.tier.rec{order:-1}}
