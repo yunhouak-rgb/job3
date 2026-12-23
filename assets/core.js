@@ -102,7 +102,7 @@ MG.applyCode=async function(raw){var c=(raw||'').trim().toUpperCase();if(!c)retu
  else Object.keys(MG.P).forEach(function(k){if(MG.P[k].h.indexOf(h)>=0){MG.save('mg-u-'+k,h);got.push(k);if(k==='ny27')MG.save('nf27-unlock',h);}});
  if(got.length)MG.ev('mg_unlock',{p:got.join(',')});return got;};
 MG.codeFromUrl=async function(){var q=new URLSearchParams(location.search).get('code');if(q){var g=await MG.applyCode(q);if(g.length){history.replaceState(null,'',location.pathname);return true;}}return false;};
-MG.img=function(n,cls,alt){return '<img src="/img/'+n+'.webp" alt="'+(alt||'')+'" class="'+(cls||'')+'" loading="lazy" decoding="async">';};
+MG.img=function(n,cls,alt){return '<img src="/img/'+n+'.webp?v4" alt="'+(alt||'')+'" class="'+(cls||'')+'" loading="lazy" decoding="async">';};
 // 결제 박스: k=상품키, o={title, items:[...], note, seasonal}
 MG.payBox=function(k,o){var p=MG.P[k],others=['ny27','love27','gh'].filter(function(x){return x!==k;}),reserved=MG.load('mg-res-'+k);
  var btn=p.url?'<a class="btn gold w" href="'+p.url+'" target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\''+k+'\'})">'+(o.cta||'전체 열기')+' →</a><div class="trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 즉시 전용 링크 전달</span><span>1회 결제 '+MG.won(p.price)+'</span></div>'
