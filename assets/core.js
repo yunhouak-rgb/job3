@@ -117,7 +117,7 @@ MG.payBox=function(k,o){var p=MG.P[k],others=['ny27','love27','gh'].filter(funct
   +'<p class="note">재미로 보는 콘텐츠예요. 디지털 콘텐츠 특성상 이용 코드를 확인한 뒤에는 청약철회가 제한될 수 있어요.</p></div>';};
 /* 가격 3단 비교 (신년운세 결제 화면) */
 MG.tiers=function(o){var T=[['ny27s','요약 카드',['좋은 달·조심할 달 한 장','배경화면 저장']],['ny27','12개월 전체 리포트',['1~12월 직장·재물·연애·대인운','달마다 해볼 일·조심할 일','요약 카드 포함']],['fam','가족 리포트',['가족 6명 12개월 표 하나로','부모님께 보내는 선물 링크','개인 리포트 포함']]];
- var h='<div class="pay" id="pay"><small class="pay-kicker">'+(o.kicker||'')+'</small><h3>'+o.title+'</h3>'+(o.seasonal?'<p class="pay-season" style="margin-top:8px">⏰ '+o.seasonal+'</p>':'')+'<div class="tiers">';
+ var dd=MG.dIpchun(),h='<div class="pay" id="pay"><small class="pay-kicker">'+(o.kicker||'')+'</small><h3>'+o.title+'</h3>'+(o.seasonal?'<p class="pay-season" style="margin-top:8px">⏰ '+o.seasonal+(dd>0?' <b>입춘까지 D-'+dd+'</b>':'')+'</p>':'')+'<div class="tiers">';
  T.forEach(function(t){var p=MG.P[t[0]];if(!p||!p.url)return;var rec=t[0]==='ny27';h+='<div class="tier'+(rec?' rec':'')+'">'+(rec?'<span class="rb">추천</span>':'')+'<span class="nm">'+t[1]+'</span><span class="pr">'+MG.won(p.price)+'</span><ul>'+t[2].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><a class="btn '+(rec?'gold':'ghost')+' w" href="'+p.url+'" target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\''+t[0]+'\',from:\''+(o.from||'')+'\'})">'+(rec?(o.cta||'전체 열기'):'선택')+'</a></div>';});
  h+='</div><div class="steps3"><div><b>1</b>가입 없이 결제</div><div><b>2</b>전용 링크 바로 도착</div><div><b>3</b>누르면 바로 열림</div></div>'
   +'<details class="codebox"><summary>이미 구매했어요 (이용 코드 입력)</summary><div class="row"><input class="in" id="code-ny27" placeholder="이용 코드" style="flex:1"><button class="btn" onclick="MG.codeBtn(\'ny27\')">열기</button></div><div class="note" id="cmsg-ny27"></div></details>'
@@ -176,3 +176,8 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var m
 document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.snb [aria-current]');if(c){var p=c.closest('.in');p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2;}});
 /* 그림 저장: 휴대폰은 공유창(사진에 저장), PC는 내려받기 */
 MG.saveImg=function(c,name){c.toBlob(function(b){var f;try{f=new File([b],name,{type:'image/png'});}catch(e){}var dl=function(){var a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(b);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},9e3);};if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(e){if(e.name!=='AbortError')dl();});else dl();},'image/png');};
+/* 입춘(2027-02-04 10:46 KST)까지 남은 날 */
+MG.dIpchun=function(){var t=Date.UTC(2027,1,4,1,46),n=Date.now();return n<t?Math.ceil((t-n)/864e5):0;};
+document.addEventListener('DOMContentLoaded',function(){var d=MG.dIpchun();document.querySelectorAll('.dip').forEach(function(e){if(d>0){e.textContent='입춘까지 D-'+d;e.hidden=false;}});});
+/* 직장운 → 좋은 취업의 취업 사주(실제 판매 상품)로 연결 */
+MG.xjob=function(n,from){return '<a class="xjob" href="https://jobok.co.kr/tools/job-saju?utm_source=unse&utm_medium=cross&utm_campaign='+from+'" target="_blank" rel="noopener" onclick="MG.ev(\'mg_cross_job\',{from:\''+from+'\'})"><b>취업·이직을 준비하고 있다면</b><span>'+(n?'직장운이 강한 달이 '+n+'개월 보여요. ':'')+'서류·면접에 힘이 실리는 달을 2027년 13개월로 따로 볼 수 있어요.</span><i>취업 사주 무료로 보기 →</i></a>';};

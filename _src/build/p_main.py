@@ -21,7 +21,7 @@ def index():
     pic = {'ny': 'tg-fan', 'sj': 'tg-read', 'gh': 'p-gh', 'dr': 'tg-shh', 'nm': 'tg-up', 'ts': 'tg-wow'}
     lead = {'ny': '정미년, 양의 해를 미리 보기', 'sj': '태어난 날로 보는 나', 'gh': '그 사람과 나 사이', 'dr': '어젯밤 꿈, 오늘의 카드', 'nm': '좋은 이름과 행운 그림', 'ts': '1분이면 끝나는 테스트'}
     cats = ''.join(f'''<section class="cat"><a class="ch" href="{h}"><img src="/img/{pic[k]}.webp" alt="" width="84" height="80" loading="lazy"><span><b>{n}</b><small>{lead[k]}</small></span></a><ul>{''.join(f'<li><a href="{a}">{b}</a></li>' for a, b, _ in items[:6])}</ul></section>''' for k, n, h, items in NV.GROUPS)
-    body = f'''<section class="hh"><div class="ht"><span class="k">2027 정미년 · 붉은 양의 해</span><h1>2027년, 나는<br>어떤 해일까?</h1><p>회원가입 없이 무료로 보는 사주·궁합·신년운세</p><img src="/img/tg-fan.webp" width="400" height="370" alt="부채를 든 호랭이" fetchpriority="high"></div>
+    body = f'''<section class="hh"><div class="ht"><span class="k">2027 정미년 · 붉은 양의 해<b class="dip" hidden></b></span><h1>2027년, 나는<br>어떤 해일까?</h1><p>회원가입 없이 무료로 보는 사주·궁합·신년운세</p><img src="/img/tg-fan.webp" width="400" height="370" alt="부채를 든 호랭이" fetchpriority="high"></div>
 <div class="hc"><h2>태어난 해를 누르세요</h2><div class="hd" id="hd">{dec}</div><div class="hy" id="hy"></div><div class="ho"><span>생일을 알면 달마다 볼 수 있어요</span><a href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})">생일로 열두 달 보기</a></div></div></section>
 <div id="me" class="hme" hidden></div>
 <h2 class="ht2">무엇이 궁금하세요?</h2><div class="cats">{cats}</div>
@@ -76,7 +76,7 @@ function run(){var v=MG.$('sb').value,p=MG.parse(v);if(!p){alert('생년월일�
  +'<div class="row" style="margin-top:12px"><button class="btn share" style="flex:1" onclick="card()">📸 결과 카드 저장·공유</button><button class="btn ghost" style="flex:1" onclick="sh()">링크 보내기</button></div><a class="btn w" style="margin-top:8px" href="/gunghap">친구랑 궁합 보러 가기 💞</a></div>'
  +'<div class="card"><h3>✨ '+nm+'의 2027년이 궁금하다면</h3><div class="grid">'
  +'<a class="tile t-yel" href="/2027" onclick="MG.ev(\\'mg_saju_to\\',{p:\\'ny27\\'})">'+MG.img('p-ny27','tile-img')+'<b>2027 신년운세</b><small>1~3월 무료 · 운이 강한 달</small></a>'
- +'<a class="tile t-pink" href="/love" onclick="MG.ev(\\'mg_saju_to\\',{p:\\'love27\\'})">'+MG.img('p-love','tile-img')+'<b>연애·결혼운</b><small>2027 인연이 오는 달</small></a></div></div>';
+ +'<a class="tile t-pink" href="/love" onclick="MG.ev(\\'mg_saju_to\\',{p:\\'love27\\'})">'+MG.img('p-love','tile-img')+'<b>연애·결혼운</b><small>2027 인연이 오는 달</small></a></div></div>'+MG.xjob(0,'saju');
  MG.$('out').innerHTML=h;MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_saju',{ilju:nm});
  window._r=nm+' '+MG.animal(st,br);window._c={br:br,nm:nm,an:MG.animal(st,br),k:dm.k};}
 function card(){var c=window._c;MG.shareCard({img:'/img/z'+c.br+'.webp',kicker:'나의 일주 동물',title:c.an,sub:c.nm,lines:c.k.map(function(x){return '#'+x;})},'나는 '+c.an+'래! 너는 무슨 동물이야?','https://unse.jobok.co.kr/saju?from=share');}

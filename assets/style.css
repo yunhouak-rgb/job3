@@ -361,3 +361,5 @@ html[lang=ko] :is(.shop-card,.bundle,.tile,.teaser,.big,.tcard,.month) b,html[la
 .ydec{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important;overflow:visible!important}.ydec button{border-radius:9px!important;padding:9px 0!important;white-space:nowrap}
 .rd li:last-child{border:0}
 .bj-pick img{height:180px;width:auto;margin:0 auto;display:block;object-fit:contain}html[lang=ko] .hero .hero-img.bjh{width:86px;margin:14px 28px 14px 0;align-self:center}@media(max-width:560px){.bj-pick img{height:150px}html[lang=ko] .hero .hero-img.bjh{width:66px;margin:0 12px 14px 0}}
+.xjob{display:block;text-decoration:none;margin:14px 0;background:#fffdf8;border:2px solid #33466b;border-radius:16px;padding:16px 18px}.xjob b{display:block;color:#33466b;font-size:1.05rem}.xjob span{display:block;color:#5b5244;font-size:.93rem;margin:4px 0 8px;line-height:1.5}.xjob i{font-style:normal;font-weight:800;color:#c4472f}.xjob:hover{background:#f7eedf}
+.dip{display:inline-block;margin-left:8px;background:#c4472f;color:#fff;border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:800}.dip[hidden]{display:none}
