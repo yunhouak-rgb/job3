@@ -1561,3 +1561,8 @@ cd job3-site && cat OPERATIONS.md
 - 안내 문구: 신청 후 2일 안에 결제 안내 메일. 알림은 예약 작업 trig_014YgWpv4zmr8dYh3WHcgUNW(매일 20:47 KST, 최근 24시간 신청 행 → 푸시)
 - 결제 상품: 래피드 2bY3I '2027 취업 심화 리포트' 19,000원(기타 상품: 구매 후 3일 내 고객 취소 가능, 판매자 14일 내 처리). 구매 시 생년월일·단계/직무·회사/궁금한 것 3문항 수집, 상세에 '결제 후 7일 안에 PDF' 명시
 - 재측정 2027-01-05: 유료 결과 열람(job_fortune_unlock·saju_unlock) 대비 view·open·submit
+
+## 2026-12-23 (3) 취업 진단 홍보 쇼츠
+- 색면 타이포(A형) 29초, '자소서 열 번 고쳐도 떨어진다면' → 5칸(자기 이해·기업·직무·자소서·면접·멘탈) → 40문항 10분 → 프로필 링크
+- 유튜브 https://youtube.com/shorts/KzMQ_Vr-VYw (인사팀 노트, 설명에 /diagnosis?utm_source=youtube), 인스타 릴스 DhRX6WfzfnM(AI 레이블)
+- 재측정: 12/25 형식 비교 때 함께, 2027-01-05 GA diagnosis utm_source=youtube/instagram 유입
