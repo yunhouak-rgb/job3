@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://unse.jobok.co.kr/sitemap.xml
-Sitemap: https://unse.jobok.co.kr/sitemap-pages.xml

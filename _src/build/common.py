@@ -58,7 +58,7 @@ def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_titl
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     if path == '/':
-        ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + '/', "inLanguage": "ko"})
+        ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + '/', "inLanguage": "ko"}); ld.append({"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": SITE + '/', "logo": SITE + '/img/tg-logo.webp', "description": "가입 없이 쓰는 무료 운세 사이트. 사주·궁합·신년운세 계산기와 꿈해몽·타로 풀이", "sameAs": ["https://www.instagram.com/mongle.unse/", "https://www.threads.com/@mongle.unse", "https://www.youtube.com/@mongleunse"]})
     ldh = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)
     crumb = ''
     if crumbs:
@@ -80,6 +80,10 @@ def page(path, title, desc, h1, body, scripts='', faq=None, crumbs=None, og_titl
 <meta name="theme-color" content="#f6eee1">
 <!-- NAVER_VERIFY --><meta name="google-site-verification" content="tyzMlyTqUZjNMoar2ssAm8Mp-3mXF2uvJRkgolnlAYs">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Batang:wght@700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Batang:wght@700&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/style.css">
 {ldh}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>

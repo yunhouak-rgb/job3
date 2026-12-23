@@ -70,9 +70,21 @@ for fn, pr in pri.items():
     if '<html lang="ko' in h and 'class="upd"' not in h:
         h = h.replace('</main>', f'<p class="note center upd">마지막 업데이트 {d} · <a href="/about">운세보는 호랭이 편집팀</a></p></main>', 1)
     open(fp, 'w', encoding='utf-8').write(h)
-SM = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>'
+# 사이트맵: 인덱스(sitemap.xml) + 묶음별 파일. 서치콘솔에서 묶음별 색인 현황을 따로 볼 수 있다
+def _grp(u):
+    p = u[len(SITE):]
+    for k, pre in (('dream', ('/kkum',)), ('tarot', ('/tarot-card', '/tarot', '/column/tarot')), ('column', ('/column',)), ('year', ('/tti', '/year', '/2027', '/family', '/tojeong', '/son-eomneun-nal', '/calendar-2027')), ('intl', ('/en', '/ja', '/zh', '/es', '/pt', '/id', '/vi', '/th', '/tr'))):
+        if p.startswith(pre): return k
+    return 'service'
+_G = {}
+for x in urls: _G.setdefault(_grp(re.search(r'<loc>(.*?)</loc>', x).group(1)), []).append(x)
+for os_ in [f for f in os.listdir(OUT) if f.startswith('sitemap-') and f.endswith('.xml')]: os.remove(os.path.join(OUT, os_))
+for k, v in _G.items():
+    open(os.path.join(OUT, f'sitemap-{k}.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(v) + '</urlset>')
+SM = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<sitemap><loc>{SITE}/sitemap-{k}.xml</loc><lastmod>{max(re.findall(r"<lastmod>(.*?)</lastmod>", "".join(v)))}</lastmod></sitemap>' for k, v in sorted(_G.items())) + '</sitemapindex>'
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(SM)
-open(os.path.join(OUT, 'sitemap-pages.xml'), 'w').write(SM)
+open(os.path.join(OUT, 'sitemap-pages.xml'), 'w').write(SM)  # 예전에 제출한 주소가 끊기지 않게 같은 인덱스를 둔다(주소 중복 아님)
+print('sitemap', {k: len(v) for k, v in _G.items()})
 # RSS (네이버 서치어드바이저 RSS 제출용)
 items = []
 for fn in sorted([k for k in pri if k.startswith(('column/', 'kkum/', 'tarot-card/', 'tti/')) or k in ('manseryeok.html', 'lunar-converter.html', 'unse-ppopgi.html', 'calendar-2027.html', 'son-eomneun-nal.html', 'dohwasal.html', 'yeokmasal.html', 'ohaeng.html', 'year.html', '2027.html', 'tojeong.html', 'kkumhaemong.html')], key=lambda k: LM[k][1], reverse=True)[:200]:
@@ -81,7 +93,7 @@ for fn in sorted([k for k in pri if k.startswith(('column/', 'kkum/', 'tarot-car
     dt = datetime.datetime.fromisoformat(LM[fn][1]).strftime('%a, %d %b %Y 09:00:00 +0900')
     items.append(f'<item><title>{t}</title><link>{loc}</link><guid>{loc}</guid><description>{d}</description><pubDate>{dt}</pubDate></item>')
 open(os.path.join(OUT, 'rss.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>운세보는 호랭이</title><link>' + SITE + '/</link><description>무료 운세·꿈해몽·타로·만세력</description><language>ko</language>' + ''.join(items) + '</channel></rss>')
-open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-pages.xml\n')
+open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 nf = page('/404', '페이지를 찾을 수 없어요 | 운세보는 호랭이', '요청한 페이지가 없어요.', '앗, 길을 잃었어요 ☁️', '<section class="card center"><p>찾는 페이지가 없어요.</p><a class="btn" href="/">홈으로 가기</a></section>', '', None, None, app=False)
 nf=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',nf)
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(ver(nf))

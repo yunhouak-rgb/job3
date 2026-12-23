@@ -49,6 +49,8 @@ def check(pages, SITE):
                     _q = [sq(e['name']).replace('길몽인가요흉몽인가요', '길몽인가요') for e in _x['mainEntity']]
                     if len(_q) != len(set(_q)): E.append(f'{u}: 자주 묻는 질문이 겹침')
         if 'class="card answer"' not in h and u not in ('/privacy',): E.append(f'{u}: 한 줄 답(answer) 상자 없음')
+        _mm = re.search(r'<main[^>]*>(.*?)</main>', h, re.S)
+        if 'class="card answer"' in h and (not _mm or 'class="card answer"' not in _mm.group(1) or re.search(r'<div class="hero[^"]*">(?:(?!</h1>).)*</h1>(?:(?!</div>).)*class="card answer"', _mm.group(1), re.S)): E.append(f'{u}: 한 줄 답 상자 위치가 본문 밖이거나 제목 칸 안')
         if not DESC[0] <= len(d) <= DESC[1]: E.append(f'{u}: 설명 {len(d)}자')
         k = KW.get(u)
         if not k: E.append(f'{u}: kw_map.json에 검증된 키워드가 없음'); continue

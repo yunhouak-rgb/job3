@@ -21,7 +21,7 @@ def index():
     pic = {'ny': 'tg-fan', 'sj': 'tg-read', 'gh': 'p-gh', 'dr': 'tg-shh', 'nm': 'tg-up', 'ts': 'tg-wow'}
     lead = {'ny': '정미년, 양의 해를 미리 보기', 'sj': '태어난 날로 보는 나', 'gh': '그 사람과 나 사이', 'dr': '어젯밤 꿈, 오늘의 카드', 'nm': '좋은 이름과 행운 그림', 'ts': '1분이면 끝나는 테스트'}
     cats = ''.join(f'''<section class="cat"><a class="ch" href="{h}"><img src="/img/{pic[k]}.webp" alt="" width="84" height="80" loading="lazy"><span><b>{n}</b><small>{lead[k]}</small></span></a><ul>{''.join(f'<li><a href="{a}">{b}</a></li>' for a, b, _ in items[:6])}</ul></section>''' for k, n, h, items in NV.GROUPS)
-    body = f'''<section class="hh"><div class="ht"><span class="k">2027 정미년 · 붉은 양의 해<b class="dip" hidden></b></span><h1>2027년, 나는<br>어떤 해일까?</h1><p>회원가입 없이 무료로 보는 사주·궁합·신년운세</p><img src="/img/tg-fan.webp" width="400" height="370" alt="부채를 든 호랭이" fetchpriority="high"></div>
+    body = f'''<section class="hh"><div class="ht"><span class="k">2027 정미년 · 붉은 양의 해<b class="dip" hidden></b></span><h1><small class="h1k">무료 사주·2027 신년운세</small>2027년, 나는<br>어떤 해일까?</h1><p>회원가입 없이 무료로 보는 사주·궁합·신년운세</p><img src="/img/tg-fan.webp" width="400" height="370" alt="부채를 든 호랭이" fetchpriority="high"></div>
 <div class="hc"><h2>태어난 해를 누르세요</h2><div class="hd" id="hd">{dec}</div><div class="hy" id="hy"></div><div class="ho"><span>생일을 알면 달마다 볼 수 있어요</span><a href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})">생일로 열두 달 보기</a></div></div></section>
 <div data-seol="home" hidden></div>
 <div id="me" class="hme" hidden></div>

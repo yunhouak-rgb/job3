@@ -88,4 +88,7 @@ document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromU
 </script>'''
     faq = [('패키지는 무엇이 다른가요?', '신년운세·연애결혼운·궁합 상세 세 리포트를 코드 하나로 모두 열 수 있어요. 따로 사는 것보다 저렴해요.'),
            ('결제 후 어떻게 보나요?', '결제하면 전용 링크(이용 코드)가 전달되고, 링크를 열면 바로 전체 결과가 열려요.')]
+    import json as _j
+    _P = [('2027 신년운세 12개월 리포트', 4900, 'LmLXq', '/2027'), ('2027 연애·결혼운 리포트', 4900, 'Bi2UF', '/love'), ('궁합 상세 리포트', 4900, 'A5j7S', '/gunghap'), ('2027 가족 신년운세 리포트 (6명까지)', 9900, 'rLWSZ', '/family'), ('사주 맞춤 아기 이름 후보 리포트', 9900, 'BhH_V', '/naming'), ('사주 맞춤 개명 이름 후보 리포트', 9900, 'pN3Zb', '/gaemyeong'), ('사주 맞춤 행운 부적 (고화질)', 2900, 'OLiRk', '/bujeok'), ('올인원 3종 패키지', 9900, 'pzrHX', '/shop'), ('2027 내 운 한 장 요약 카드', 1900, '312Qe', '/2027')]
+    body = '<script type="application/ld+json">' + _j.dumps({"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Product", "name": n, "brand": {"@type": "Brand", "name": NAME}, "url": SITE + pg, "offers": {"@type": "Offer", "price": str(pr), "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://www.latpeed.com/products/" + k}}} for i, (n, pr, k, pg) in enumerate(_P)]}, ensure_ascii=False) + '</script>' + body
     return page('/shop', '호랭이 상점 — 2027 신년운세·연애운·궁합 리포트 | 운세보는 호랭이', '생년월일로 보는 호랭이 리포트 모음. 2027 신년운세 12개월, 연애·결혼운, 궁합 상세 리포트와 3종 패키지.', '호랭이 상점 🎁', body, js, faq, [('호랭이 상점', '/shop')], app=False, kw='신년운세 리포트,연애운 리포트,궁합 리포트')

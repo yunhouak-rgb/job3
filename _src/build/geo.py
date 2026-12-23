@@ -41,10 +41,17 @@ def inject(path, h):
     a = ANS.get(path)
     if not a or 'class="card answer"' in h: return h
     box = f'<section class="card answer"><p style="margin:0">{a}</p></section>'
+    if path == '/' and '<div data-seol="home"' in h: return h.replace('<div data-seol="home"', box + '\n<div data-seol="home"', 1)
     if '<div id="out"></div>' in h: return h.replace('<div id="out"></div>', '<div id="out"></div>\n' + box, 1)
-    m = re.search(r'<div class="hero pic">.*?</div></div>|<div class="hero[^"]*">.*?</div>', h, re.S)
-    if m: return h[:m.end()] + '\n' + box + h[m.end():]
-    return h.replace('</h1>', '</h1>' + box, 1) if '<main' in h else h
+    m = re.search(r'<div class="hero[^"]*">', h)
+    if m:  # 제목 띠 div가 닫히는 자리를 깊이를 세어 찾는다
+        dep, i = 0, m.start()
+        for t in re.finditer(r'<div\b|</div>', h[m.start():]):
+            dep += 1 if t.group(0) == '<div' else -1
+            if dep == 0:
+                e = m.start() + t.end(); return h[:e] + '\n' + box + h[e:]
+    m = re.search(r'<main[^>]*>', h)
+    return h[:m.end()] + box + h[m.end():] if m else h
 
 
 LLMS = """# 운세보는 호랭이 (unse.jobok.co.kr)
