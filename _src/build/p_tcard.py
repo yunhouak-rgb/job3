@@ -23,7 +23,7 @@ def card(i):
 <section class="card"><h2 class="mt0">다른 타로카드 의미</h2><p>{' '.join(f'<a class="tag soso" href="/tarot-card/{c[0]}">{c[1]} {c[2]}</a>' for c in C)}</p></section>'''
     faq = [(f'타로 {k} 카드 정방향 뜻은?', up), (f'타로 {k} 카드 역방향 뜻은?', rv), (f'{k} 카드는 연애에서 어떤 의미인가요?', love)]
     kw = f'타로 {k},{k} 카드,타로카드 {k} 의미,{k} 카드 뜻,{k} 역방향,{e}' + (f',{al} 카드,타로 {al}' if al else '')
-    return page(f'/tarot-card/{s}', f'타로 {nm} 카드 의미 — 정방향·역방향·연애 해석 | 운세보는 호랭이',
+    return page(f'/tarot-card/{s}', f'타로 {nm} 카드 의미 — 정방향·역방향' + ('·연애 해석' if len(nm) <= 12 else '') + ' | 운세보는 호랭이',
                 f'타로카드 {n}번 {nm}({e}) 카드 의미. 정방향은 {up.split(".")[0]}, 역방향은 {rv.split(".")[0]}. 연애·일·돈 해석과 그림 상징까지 정리했습니다.',
                 f'타로 {nm} 카드 의미 🔮', body, '', faq, [('타로카드 의미', '/column/tarot-meaning'), (k, f'/tarot-card/{s}')],
                 og_title=f'타로 {k} 카드, 무슨 뜻일까? 🔮', kw=kw, app=False, og_img='/img/og/col-tarot-meaning.jpg')

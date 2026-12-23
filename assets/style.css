@@ -367,3 +367,5 @@ html[lang=ko] :is(.shop-card,.bundle,.tile,.teaser,.big,.tcard,.month) b,html[la
 .seolt{display:flex!important;align-items:center;gap:10px;margin-top:12px;text-align:left;text-decoration:none;border-radius:18px;padding:12px}.seolt img{width:64px;height:auto;flex:none}.seolt small{display:block}
 [data-seol]{margin:16px 0 0}[data-seol] .shop-card{margin:0}
 .seolb{display:inline-block;background:#fde3d6;color:#8a3a20;font-weight:800;font-size:.9rem;border-radius:999px;padding:6px 14px}.seolb b{margin-left:4px;color:#b5452f}
+
+.ychips{display:flex;flex-wrap:wrap;gap:8px}.ychips .chip{display:inline-block;background:#fbe6c6;color:#33466b;font-weight:800;border-radius:999px;padding:9px 15px;text-decoration:none}.prose h3[id^=y]{scroll-margin-top:120px}.tip{background:#fbf0e3;border-radius:14px;padding:12px 14px}

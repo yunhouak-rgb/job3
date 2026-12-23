@@ -43,6 +43,7 @@ def year_page():
 <section class="card"><div class="ydec" id="dec">{tabs}</div><div class="ygrid" id="yg"></div>
 <label class="chk" style="margin-top:12px"><input type="checkbox" id="early" onchange="if(Y)pick(Y)"> 1월 1일~입춘(2월 4일 무렵) 전에 태어났어요</label>
 <div id="yo" aria-live="polite"></div></section>
+<section class="card prose"><h2 class="mt0">띠별 운세 자세히 보기</h2><p>띠를 누르면 출생연도별 풀이와 좋은 달, 궁합, 삼재를 볼 수 있어요.</p><p class="ychips"><a class="chip" href="/tti/rat">쥐띠</a> <a class="chip" href="/tti/ox">소띠</a> <a class="chip" href="/tti/tiger">호랑이띠</a> <a class="chip" href="/tti/rabbit">토끼띠</a> <a class="chip" href="/tti/dragon">용띠</a> <a class="chip" href="/tti/snake">뱀띠</a> <a class="chip" href="/tti/horse">말띠</a> <a class="chip" href="/tti/goat">양띠</a> <a class="chip" href="/tti/monkey">원숭이띠</a> <a class="chip" href="/tti/rooster">닭띠</a> <a class="chip" href="/tti/dog">개띠</a> <a class="chip" href="/tti/pig">돼지띠</a></p></section>
 <section class="card prose"><h2 class="mt0">2027년 출생연도별 한눈에 보기</h2><p>2027년은 양(未)의 해예요. 전통 띠 관계에서 양과 합이 드는 띠는 말·돼지·토끼, 부딪히거나 어긋난다고 보는 띠는 소·쥐·개예요. 나머지는 뚜렷한 합이나 충이 없는 띠와 자기 띠의 해를 맞은 양띠예요.</p>{table}
 <p class="note">1월 1일부터 입춘 전에 태어난 사람은 앞 해의 띠로 봐요. 입춘 날짜는 해마다 2월 3~5일 사이로 달라요.</p></section>'''
     faq = [('2027년에 합이 드는 출생연도는 언제인가요?', '말띠(1954·1966·1978·1990·2002년생), 돼지띠(1959·1971·1983·1995·2007년생), 토끼띠(1963·1975·1987·1999·2011년생)예요. 말은 양과 육합, 돼지와 토끼는 양과 삼합으로 봐요.'),
@@ -71,7 +72,7 @@ function goCal(){var m=+MG.$('ym').value,d=+MG.$('yd').value;if(!m||!d){MG.$(m?'
 function shareY(){MG.ev('mg_year_share');var z=(Y-4)%12;MG.share(Y+'년생 2027년은?',Y+'년생('+YD.zn[z]+'띠) 2027년은 '+YD.gn[YD.g[z]][0]+'래. 너도 태어난 해 눌러 봐',location.origin+'/year?y='+Y);}
 document.addEventListener('DOMContentLoaded',function(){var q=+new URLSearchParams(location.search).get('y'),b=MG.parse(MG.load('mg-birth')),y=q>=1940&&q<=2020?q:0;dec(y?Math.floor(Math.min(y,2019)/10)*10:b&&b[0]>=1940&&b[0]<2021?Math.floor(Math.min(b[0],2019)/10)*10:1970);if(y)pick(y);});
 </script>'''
-    return page('/year', '2027 띠별 운세 — 출생연도로 보는 합·충·삼재 | 운세보는 호랭이', '태어난 해만 누르면 2027 양의 해와 합이 드는지, 무난한지, 속도를 조절할 해인지 바로 확인. 1946~2020년생 출생연도표와 삼재띠, 생일로 보는 월별 달력까지.', '2027년, 내 출생연도는?', body, js, faq, [('출생연도별 2027', '/year')], og_title='2027년 내 출생연도는 합? 무난? 속도 조절?', kw='2027 출생연도별 운세,2027 띠별 운세,2027년 띠 궁합,2027 삼재띠', og_img='/img/og/year.jpg')
+    return page('/year', '2027 띠별 운세 — 출생연도로 보는 합·충·삼재 | 운세보는 호랭이', '2027 띠별 운세를 출생연도로 바로 확인. 태어난 해만 누르면 양의 해와 합이 드는지, 무난한지, 속도를 조절할 해인지 바로 확인. 1946~2020년생 출생연도표와 삼재띠, 생일로 보는 월별 달력까지.', '2027 띠별 운세', body, js, faq, [('출생연도별 2027', '/year')], og_title='2027년 내 출생연도는 합? 무난? 속도 조절?', kw='2027 출생연도별 운세,2027 띠별 운세,2027년 띠 궁합,2027 삼재띠', og_img='/img/og/year.jpg')
 
 
 def pages():

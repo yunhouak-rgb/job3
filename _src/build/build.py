@@ -22,6 +22,12 @@ pages = {
 for k in list(pages):
     if k.startswith('test/guardian/'): pages[k] = pages[k].replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1)
 NAVER = os.environ.get('NAVER_VERIFY', '')
+import seo_gate
+_err = seo_gate.check(pages, SITE)
+if _err:
+    print('SEO 검사 실패', len(_err)); print('\n'.join(_err[:80]))
+    if not os.environ.get('SKIP_GATE'): sys.exit(1)
+print('SEO 검사 통과') if not _err else None
 for fn, html in pages.items():
     if NAVER:
         html = html.replace('<!-- NAVER_VERIFY -->', f'<meta name="naver-site-verification" content="{NAVER}">')

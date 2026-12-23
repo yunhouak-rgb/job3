@@ -69,7 +69,13 @@ def dpage(i):
 <p class="note center">꿈해몽은 전통 상징 풀이를 모은 것이라 책과 지역마다 다를 수 있어요. 재미와 참고용으로 봐 주세요.</p>'''
     faq = [(f'{n}은 길몽인가요?', summ.split('. ')[0] + '.')] + [(f'{a}은 무슨 뜻인가요?', b) for a, b in cases[:3]]
     first = cases[0][0]
-    return page(f'/kkum/{s}', _dt(kw, cases), f'{kw} 무료 풀이. {summ[:70]} {first}, {cases[1][0]} 등 상황별 뜻을 정리했어요.', f'{kw} 🌙', body, '', faq, [('꿈해몽', '/kkumhaemong'), (n, f'/kkum/{s}')], og_title=f'{n}, 길몽일까? 🌙', kw=f'{kw},{n},{n} 해몽,{n} 뜻,꿈해몽', app=False, og_img=f'/img/og/kkum-{s}.jpg')
+    return page(f'/kkum/{s}', _dt(kw, cases), _dd(kw, summ, cases), f'{kw} 🌙', body, '', faq, [('꿈해몽', '/kkumhaemong'), (n, f'/kkum/{s}')], og_title=f'{n}, 길몽일까? 🌙', kw=f'{kw},{n},{n} 해몽,{n} 뜻,꿈해몽', app=False, og_img=f'/img/og/kkum-{s}.jpg')
+
+
+def _dd(kw, summ, cases):
+    s = summ.split('. ')[0].rstrip('.') + '.'
+    a = f'{kw} 무료 풀이. {s} {cases[0][0]}, {cases[1][0]} 등 상황별 뜻을 정리했어요.'
+    return a if len(a) <= 130 else f'{kw} 무료 풀이. {s} {cases[0][0]} 등 상황별 뜻을 정리했어요.'
 
 
 def _dt(kw, cases):

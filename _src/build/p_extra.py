@@ -90,7 +90,7 @@ function run(){var v=MG.$('rb').value,p=MG.parse(v);if(!p){alert('생년월일�
  MG.$('out').innerHTML=h;MG.$('out').scrollIntoView({behavior:'smooth'});MG.ev('mg_reunion',{n:good.length});}
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('rb','rbLate');});
 </script>'''
-    return page('/reunion', '재회운 사주 무료 — 2027년 다시 연락 닿기 쉬운 달 | 운세보는 호랭이', '생년월일로 무료로 보는 재회운. 2027년 연인을 뜻하는 글자와 일지 합으로 다시 연락이 닿기 쉬운 달을 짚어 드려요. 그 사람 생일을 알면 두 사람의 관계도 함께.', '재회운 🌙 다시 이어질까?', body, js, faq, [('재회운', '/reunion')], kw='재회운,재회운 사주,재회운 사주 무료,재회 시기')
+    return page('/reunion', '재회운 사주 무료 — 2027년 다시 연락 닿기 쉬운 달 | 운세보는 호랭이', '재회운 사주를 생년월일로 무료로 보세요. 2027년 연인을 뜻하는 글자와 일지 합으로 다시 연락이 닿기 쉬운 달을 짚어 드려요. 그 사람 생일을 알면 두 사람의 관계도 함께.', '재회운 🌙 다시 이어질까?', body, js, faq, [('재회운', '/reunion')], kw='재회운,재회운 사주,재회운 사주 무료,재회 시기')
 
 
 PL_Q = [
