@@ -1567,3 +1567,8 @@ cd job3-site && cat OPERATIONS.md
 - 색면 타이포(A형) 29초, '자소서 열 번 고쳐도 떨어진다면' → 5칸(자기 이해·기업·직무·자소서·면접·멘탈) → 40문항 10분 → 프로필 링크
 - 유튜브 https://youtube.com/shorts/KzMQ_Vr-VYw (인사팀 노트, 설명에 /diagnosis?utm_source=youtube), 인스타 릴스 DhRX6WfzfnM(AI 레이블)
 - 재측정: 12/25 형식 비교 때 함께, 2027-01-05 GA diagnosis utm_source=youtube/instagram 유입
+
+## 2026-12-23 (4) 취업 진단 '직접 해보기' 쇼츠
+- 실제 /diagnosis 화면 캡처(모바일 360px, 예시 응답, 시트 전송 차단)로 문항 선택→40/40→결과(135점 B, 5영역 막대·레이더, 약한 영역·무료 1단계 액션) 순서 30초. 상단 검정 띠 헤드라인 + 폰 프레임
+- 유튜브 https://youtube.com/shorts/kIVGF6Xqbgk , 인스타 릴스 DhSNijITlTe (AI 레이블). 설명·캡션에 '영상 속 결과는 예시 응답' 명시
+- 업로드 전 활성 채널이 '우리집 노후 숫자'였음 → 인사팀 노트로 전환 후 업로드, 끝나고 다시 되돌림
