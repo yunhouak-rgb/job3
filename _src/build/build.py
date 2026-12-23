@@ -5,6 +5,11 @@ import p_main, p_2027, p_more, p_love, p_bujeok, p_zodiac, p_extra, p_tojeong, p
 
 OUT = os.environ.get('OUT', '/home/claude/mgit')
 shutil.copytree(os.path.join(os.path.dirname(__file__), '..', 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
+# 디자인·스크립트 파일 주소에 내용 해시를 붙여, 배포 직후 옛 파일이 섞이지 않게 한다
+def _h(m):
+    import hashlib
+    return m.group(0) + '?v=' + hashlib.md5(open(os.path.join(OUT, m.group(0)[1:]), 'rb').read()).hexdigest()[:8]
+def ver(h): return re.sub(r'(?<=["\'])/assets/[a-z0-9]+\.(?:css|js)(?=["\'])', _h, h)
 pages = {
     'index.html': p_main.index(), 'saju.html': p_main.saju(), 'today.html': p_main.today(),
     '2027.html': p_2027.ny2027(), 'gunghap.html': p_more.gunghap(), 'tarot.html': p_more.tarot(),
@@ -16,7 +21,7 @@ for fn, html in pages.items():
         html = html.replace('<!-- NAVER_VERIFY -->', f'<meta name="naver-site-verification" content="{NAVER}">')
     p = os.path.join(OUT, fn)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, 'w', encoding='utf-8').write(html)
+    open(p, 'w', encoding='utf-8').write(ver(html))
 
 pri = {'year.html': '0.9', 'family.html': '0.9', 'tojeong.html': '0.9', 'naming.html': '0.9', 'gaemyeong.html': '0.9', 'son-eomneun-nal.html': '0.9', 'kkumhaemong.html': '0.9', 'calendar-2027.html': '0.9', 'unse-ppopgi.html': '0.9', 'manseryeok.html': '0.9', **{k: '0.7' for k in p_tcard.pages()}, 'lunar-converter.html': '0.9', **{k: '0.7' for k in p_dream.pages() if k.startswith('kkum/')}, **{k: '0.7' for k in p_column.pages()}, **{k: ('0.8' if k.endswith('index.html') else '0.7') for k in intl.pages()}, **{k: '0.8' for k in p_extra.pages()}, **{k: '0.8' for k in p_bujeok.pages()}, **{k: '0.7' for k in p_zodiac.pages()}, 'index.html': '1.0', '2027.html': '0.9', 'love.html': '0.9', 'shop.html': '0.6', 'saju.html': '0.9', 'gunghap.html': '0.9', 'today.html': '0.8', 'tarot.html': '0.8', 'test/love-animal.html': '0.7', 'test/guardian.html': '0.9', **{k: '0.6' for k in p_guardian.pages() if k.startswith('test/guardian/')}, 'about.html': '0.3', 'privacy.html': '0.2'}
 import json, hashlib, datetime
@@ -51,7 +56,7 @@ open(os.path.join(OUT, 'rss.xml'), 'w').write('<?xml version="1.0" encoding="UTF
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-pages.xml\n')
 nf = page('/404', '페이지를 찾을 수 없어요 | 운세보는 호랭이', '요청한 페이지가 없어요.', '앗, 길을 잃었어요 ☁️', '<section class="card center"><p>찾는 페이지가 없어요.</p><a class="btn" href="/">홈으로 가기</a></section>', '', None, None, app=False)
 nf=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',nf)
-open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(nf)
+open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(ver(nf))
 # 정적 호스팅 공통 리다이렉트(Cloudflare Pages/Netlify)
 open(os.path.join(OUT, 'googleacc0b96bdeb95685.html'), 'w').write('google-site-verification: googleacc0b96bdeb95685.html')
 print('built', len(pages), 'pages ->', os.path.abspath(OUT))
