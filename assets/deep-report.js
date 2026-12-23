@@ -18,14 +18,14 @@ window.deepReportHTML=function(src){
   css();
   var done=false;try{done=localStorage.getItem('dr-req')==='1';}catch(e){}
   setTimeout(function(){ev('deep_report_view',{src:src});},0);
-  if(done) return '<div class="dr" id="drBox"><small>✦ 심화 리포트</small><div class="dr-ok">신청이 접수되어 있습니다. 이메일로 결제 안내와 작성 일정을 보내 드립니다.</div></div>';
+  if(done) return '<div class="dr" id="drBox"><small>✦ 심화 리포트</small><div class="dr-ok">신청이 접수되어 있습니다. 2일 안에 이메일로 결제 안내와 작성 일정을 보내 드립니다.</div></div>';
   return '<div class="dr" id="drBox" data-src="'+src+'"><small>✦ 더 깊게 보고 싶다면</small>'
   +'<h3>내 상황을 넣어 직접 풀어 주는<br>2027 취업 심화 리포트</h3>'
   +'<ul><li>지원하려는 직무·회사와 지금 단계(서류·면접·대기)를 반영</li>'
   +'<li>2027년 월별로 어디에 힘을 줄지 구체적인 일정표</li>'
   +'<li>내 성향에서 나오는 자소서 소재와 면접 강점 문장</li>'
   +'<li>지금 고민 한 가지에 대한 인사담당자 관점 답변</li></ul>'
-  +'<div class="dr-p"><b>'+PRICE+'</b><span>신청 후 이메일로 결제 안내 · 결제 확인 후 작성해 PDF로 발송</span></div>'
+  +'<div class="dr-p"><b>'+PRICE+'</b><span>신청 후 2일 안에 이메일로 결제 안내 · 결제 확인 후 작성해 PDF로 발송</span></div>'
   +'<button type="button" class="dr-btn" onclick="drOpen()">심화 리포트 신청하기</button>'
   +'<div class="dr-f" id="drForm">'
   +'<label for="drEmail">받을 이메일 (필수)</label><input type="email" id="drEmail" placeholder="name@example.com" autocomplete="email">'
@@ -50,6 +50,6 @@ window.drSubmit=function(){
   try{fetch(URL_,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(e){}
   try{localStorage.setItem('dr-req','1');}catch(e){}
   ev('deep_report_submit',{src:src});
-  if(box) box.innerHTML='<small>✦ 심화 리포트</small><div class="dr-ok"><b>신청이 접수됐습니다.</b><br>'+em+' 로 결제 안내와 작성 일정을 보내 드립니다. 메일이 안 보이면 스팸함도 확인해 주세요.</div>';
+  if(box) box.innerHTML='<small>✦ 심화 리포트</small><div class="dr-ok"><b>신청이 접수됐습니다.</b><br>'+em+' 로 2일 안에 결제 안내와 작성 일정을 보내 드립니다. 메일이 안 보이면 스팸함도 확인해 주세요.</div>';
 };
 })();

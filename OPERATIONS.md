@@ -1558,4 +1558,5 @@ cd job3-site && cat OPERATIONS.md
 - 개인정보처리방침 1-2 추가(시행일 12-23): 발송 후 6개월, 미결제 시 안내 1회 후 30일 안 파기
 - GA: deep_report_view → deep_report_open → deep_report_submit (src)
 - 시트에 테스트 행 2개(TEST-삭제해도됨, TEST2-삭제해도됨) 있음
+- 안내 문구: 신청 후 2일 안에 결제 안내 메일. 알림은 예약 작업 trig_014YgWpv4zmr8dYh3WHcgUNW(매일 20:47 KST, 최근 24시간 신청 행 → 푸시)
 - 재측정 2027-01-05: 유료 결과 열람(job_fortune_unlock·saju_unlock) 대비 view·open·submit
