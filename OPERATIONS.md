@@ -1551,3 +1551,11 @@ cd job3-site && cat OPERATIONS.md
 - 운영자 지시: 취업 영상 콘텐츠는 전자책 「채용절벽을 뚫는 취업 근육 키우기」(드라이브 PDF 88쪽) 내용 기준
 - 1편(6장 진부한 표현): 유튜브 https://youtube.com/shorts/h0IrlALRlTU , 인스타 https://www.instagram.com/insateam_note/reel/DhRMhlyzRT1/
 - 형식 테스트: A 색면 타이포 / B 노트·펜 일러스트(면접 1~3화) / C 메신저 화면극 / D 실사 장면 사진 / E 면접관 1인칭 질문 카드. 형식당 2편, 30초 안팎, 48시간 지표(조회·평균 시청 비율·구독)로 비교
+
+## 2026-12-23 (2) 취업운 심화 리포트 19,000원 수요 테스트
+- 유료 결과지(tools/job-fortune 상세 풀이, tools/job-saju 잠금 해제 화면) 하단에 '심화 리포트 신청하기' 카드. 공용 assets/deep-report.js
+- 결제 전 신청만 받음: 이메일(필수)·지원 직무·회사·궁금한 것(선택)·생년월일(화면 입력값) → 진단 시트(10pIbqGx…) 행, jobPeriod '[심화리포트 신청 19,000원]', referrer deep_report:<페이지>, openAnswer1~3. 신청 후 운영자가 결제 안내 메일 → 결제 확인 후 작성·PDF 발송
+- 개인정보처리방침 1-2 추가(시행일 12-23): 발송 후 6개월, 미결제 시 안내 1회 후 30일 안 파기
+- GA: deep_report_view → deep_report_open → deep_report_submit (src)
+- 시트에 테스트 행 2개(TEST-삭제해도됨, TEST2-삭제해도됨) 있음
+- 재측정 2027-01-05: 유료 결과 열람(job_fortune_unlock·saju_unlock) 대비 view·open·submit

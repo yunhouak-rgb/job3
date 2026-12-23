@@ -421,7 +421,8 @@ function calc(){
      +'<div class="sj-card"><h3 style="margin:0 0 8px;">면접에서 쓰기 좋은 강점 문장</h3><ul style="margin:0;padding-left:18px;line-height:1.8;">'+dm[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
      +'<h3 style="margin:14px 0 8px;">자소서 소재를 찾는 질문</h3><ul style="margin:0;padding-left:18px;line-height:1.8;">'+dm[4].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
      +'<p style="margin:12px 0 0;"><b>잘 맞는 자리:</b> '+dm[5]+'</p></div>'
-     +'<div class="sj-card" style="background:#fffdf7;"><b>보너스</b> — 같은 코드로 <a href="/tools/new-year-job-luck-2027" style="color:var(--gold);font-weight:700;">2027 신년 직장운 12개월</a>(입사 후 이직·승진·연봉운)과 <a href="/tools/job-fortune" style="color:var(--gold);font-weight:700;">오늘의 취업운 상세</a>도 열립니다.</div>';
+     +'<div class="sj-card" style="background:#fffdf7;"><b>보너스</b> — 같은 코드로 <a href="/tools/new-year-job-luck-2027" style="color:var(--gold);font-weight:700;">2027 신년 직장운 12개월</a>(입사 후 이직·승진·연봉운)과 <a href="/tools/job-fortune" style="color:var(--gold);font-weight:700;">오늘의 취업운 상세</a>도 열립니다.</div>'
+     +(window.deepReportHTML?deepReportHTML('job-saju'):'');
   } else {
     var shared=(function(){try{return localStorage.getItem('sj-shared')==='1';}catch(e){return false;}})();
     var shareIx=-1; for(var k=base+1;k<rows.length;k++){if(freeIx.indexOf(k)<0){shareIx=k;break;}}
@@ -455,5 +456,6 @@ function shareUnlock(){ var u=location.origin+location.pathname; var data={title
 document.addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search).get('code');if(q)applyCode(q);calc();});
 
 </script>
+<script src="/assets/deep-report.js" defer></script>
 </body>
 </html>

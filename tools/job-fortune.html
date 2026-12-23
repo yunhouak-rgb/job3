@@ -420,6 +420,7 @@ function showPremium(st){
    +'<h3>이번 겨울 흐름 (12~2월, 재미로 보는 풀이)</h3><ul>'+months+'</ul>'
    +'<h3>4주 실행 계획</h3><ol>'+plan+'</ol>'
    +'<h3>2027 상반기를 준비한다면</h3><p>2026년 삼성 상반기 공채는 3월 접수, 4월 GSAT, 5월 면접 순이었습니다. 2027년 일정은 공고로 확인하고, 그 전에 지원 기업 표와 자소서 공통 문항을 끝내 두세요. <a href="/blog/samsung-electronics-recruit-process">삼성전자 채용 절차</a> · <a href="/tools/dday">D-day 계산기</a> · <a href="/tools/job-saju">내 2027 합격 달력</a></p>'
+   +(window.deepReportHTML?deepReportHTML('job-fortune'):'')
    +'<p class="jf-note">풀이 문구는 재미를 위한 것이며, 실행 계획은 이 사이트의 가이드를 바탕으로 한 일반적인 제안입니다.</p></div>';
 }
 function share(){var t=TODAY_T?('오늘 내 취업운 '+TODAY_T.score+'점 — '+TODAY_T.line):'취업운세'; if(navigator.share){navigator.share({title:'취업운세',text:t,url:location.origin+location.pathname}).catch(function(){});} else copyLink();}
@@ -430,5 +431,6 @@ document.addEventListener('DOMContentLoaded',function(){
   run();
 });
 </script>
+<script src="/assets/deep-report.js" defer></script>
 </body>
 </html>
