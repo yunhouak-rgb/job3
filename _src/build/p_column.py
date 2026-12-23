@@ -24,7 +24,7 @@ def art(slug, title, desc, h1, lead, body, faq, sources, cta, img='tg-fan', pub=
 <section class="card answer"><p style="margin:0"><b>한눈에 보기</b> — {lead}</p></section>
 <div class="center">{IMG(img, 'hero-img')}</div>
 {body}
-<section class="card center" style="background:#fff5f8"><h3 class="mt0">{cta[0]}</h3><p>{cta[1]}</p><a class="btn w" href="{cta[2]}" onclick="MG.ev('mg_col_cta',{{a:'{slug}'}})">{cta[3]}</a></section>
+<section class="card center" style="background:#fbf0e3"><h3 class="mt0">{cta[0]}</h3><p>{cta[1]}</p><a class="btn w" href="{cta[2]}" onclick="MG.ev('mg_col_cta',{{a:'{slug}'}})">{cta[3]}</a></section>
 {src(sources)}
 <section class="card"><h3 class="mt0">다른 칼럼</h3><ul class="col-list">{{OTHERS:{slug}}}</ul></section>'''
     return page('/column/' + slug, title, desc, h1, b, '', faq, [('칼럼', '/columns'), (h1.split(' —')[0][:20], '/column/' + slug)], app=False, og_img='/img/og/col-' + slug + '.jpg')
@@ -326,7 +326,7 @@ def prompt():
          ('재물운', '위 사주로 2027년 재물운만 자세히 봐 줘. 돈이 들어오기 좋은 달과 지출을 조심할 달을 나눠 주고, 이유를 오행으로 설명해 줘.'),
          ('연애·결혼운', '위 사주로 2027년 연애운과 결혼운을 봐 줘. 인연이 들어오기 좋은 시기, 지금 연인이 있다면 관계에서 조심할 점을 알려 줘.'),
          ('직장·이직운', '위 사주로 2027년 직장운을 봐 줘. 이직이나 승진에 좋은 시기와, 상사·동료 관계에서 조심할 시기를 월별로 알려 줘.')]
-    pr = ''.join(f'<h3>{i + 1}. {a}</h3><pre style="white-space:pre-wrap;background:#fff7fb;border:1.5px solid #f6dbe6;border-radius:14px;padding:12px;font-size:14px">{b}</pre>' for i, (a, b) in enumerate(P))
+    pr = ''.join(f'<h3>{i + 1}. {a}</h3><pre style="white-space:pre-wrap;background:#fff7fb;border:1.5px solid #e8d8c0;border-radius:14px;padding:12px;font-size:14px">{b}</pre>' for i, (a, b) in enumerate(P))
     body = f"""<section class="card prose"><p><b>2027 운세 프롬프트</b>는 챗GPT 같은 AI에게 신년운세를 물어볼 때 쓰는 질문 문장입니다. 생년월일·태어난 시간·양력 여부와 함께 "2027년 정미년, 입춘 2월 4일 기준"을 꼭 넣어야 엉뚱한 해로 풀이하는 실수를 줄일 수 있습니다. 아래 프롬프트 5개를 복사해 괄호 안만 바꿔 쓰면 됩니다.</p>
 {fig('prompt-title', '2027 운세 챗GPT 프롬프트 — 복사해서 쓰는 신년운세 질문')}
 <h2>2027 운세 프롬프트 5가지 (복사용)</h2><p>대괄호 [ ] 안의 내용을 내 정보로 바꿔서 그대로 붙여 넣으면 됩니다. 1번을 먼저 묻고, 같은 대화창에서 2~5번을 이어서 물으면 답이 일관됩니다.</p>{pr}
@@ -335,7 +335,7 @@ def prompt():
 <li><b>음력·양력 혼동</b> — 생일이 음력이면 반드시 "음력"이라고 적어야 합니다. 빠뜨리면 전혀 다른 사주로 풀이합니다.</li></ol>
 {fig('prompt-steps', 'AI로 2027 운세 볼 때 순서 — 일주 확인부터')}
 <h2>내 일주부터 확인하기</h2><p>일주는 태어난 날의 60갑자로, 사주에서 나를 뜻하는 가장 중요한 기둥입니다. <a href="/column/60gapja">60갑자 일주 계산기</a>에 생년월일을 넣으면 바로 나옵니다. 이 값을 프롬프트에 함께 넣으면 AI가 엉뚱한 일주로 풀이하는 일을 막을 수 있습니다.</p>
-<h2>보너스: 궁합·이름 프롬프트</h2><pre style="white-space:pre-wrap;background:#fff7fb;border:1.5px solid #f6dbe6;border-radius:14px;padding:12px;font-size:14px">나는 [1990년 5월 20일 오전 9시 30분, 양력, 여자], 상대는 [1988년 11월 3일, 시간 모름, 양력, 남자]야. 두 사람의 사주 원국을 각각 표로 보여 주고, 오행 균형과 일주 관계로 2027년 궁합을 봐 줘. 좋은 점 3가지, 조심할 점 3가지로 정리해 줘.</pre>
+<h2>보너스: 궁합·이름 프롬프트</h2><pre style="white-space:pre-wrap;background:#fff7fb;border:1.5px solid #e8d8c0;border-radius:14px;padding:12px;font-size:14px">나는 [1990년 5월 20일 오전 9시 30분, 양력, 여자], 상대는 [1988년 11월 3일, 시간 모름, 양력, 남자]야. 두 사람의 사주 원국을 각각 표로 보여 주고, 오행 균형과 일주 관계로 2027년 궁합을 봐 줘. 좋은 점 3가지, 조심할 점 3가지로 정리해 줘.</pre>
 <p>시간을 모르면 "시간 모름"이라고 분명히 적어야 합니다. 그래야 AI가 임의의 시간을 넣어 풀이하지 않습니다.</p>
 <h2>프롬프트에 넣으면 좋은 정보 체크리스트</h2><table class="t"><tr><th>정보</th><th>왜 필요한가</th></tr><tr><td>생년월일</td><td>연주·월주·일주 계산의 기본</td></tr><tr><td>태어난 시간</td><td>시주 계산. 모르면 "시간 모름"</td></tr><tr><td>양력·음력</td><td>빠뜨리면 다른 날짜로 계산</td></tr><tr><td>성별</td><td>대운 흐름 방향 계산에 쓰임</td></tr><tr><td>일주(알면)</td><td>AI 계산 실수 방지</td></tr><tr><td>"입춘 기준"</td><td>연도·띠 경계 실수 방지</td></tr></table>
 <h2>AI 답변, 이렇게 검증하세요</h2><ul><li>AI가 보여 준 일주가 <a href="/column/60gapja">일주 계산기</a> 결과와 같은지 확인합니다.</li><li>2027년을 "병오년"이나 다른 해로 말하면 틀린 것입니다. 2027년은 정미년입니다.</li><li>같은 질문을 두 번 했을 때 답이 크게 다르면, 계산이 아니라 문장만 지어낸 것일 가능성이 큽니다.</li></ul>

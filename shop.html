@@ -9,7 +9,7 @@
 <meta property="og:title" content="호랭이 상점 — 2027 신년운세·연애운·궁합 리포트 | 운세보는 호랭이"><meta property="og:description" content="생년월일로 보는 호랭이 리포트 모음. 2027 신년운세 12개월, 연애·결혼운, 궁합 상세 리포트와 3종 패키지.">
 <meta property="og:url" content="https://unse.jobok.co.kr/shop"><meta property="og:image" content="https://unse.jobok.co.kr/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fff8f1">
+<meta name="theme-color" content="#f6eee1">
 <meta name="naver-site-verification" content="0bc56de423523d446df7efb581dab0a2ecb3579a"><meta name="google-site-verification" content="tyzMlyTqUZjNMoar2ssAm8Mp-3mXF2uvJRkgolnlAYs">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/style.css">
@@ -34,7 +34,7 @@
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();
  var D={ny27:'2027년 1~12월 직장·재물·연애·대인운과 좋은 달·조심할 달 요약',love27:'인연이 오는 달·고백 타이밍·이별수·결혼운·재회운·잘 맞는 상대',gh:'끌림의 이유·천간합·싸움 패턴과 화해법·2027 커플 월별 흐름',fam:'6명까지 12개월 가족 달력·가족 사이 관계·부모님께 보내는 선물 링크'};
  var sum=MG.P.ny27.price+MG.P.love27.price+MG.P.gh.price,pk=MG.P.pkg;
- var h='<a class="card shop-card" href="'+(pk.url||'#pk')+'" '+(pk.url?'target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\'pkg\'})" ':'onclick="MG.ev(\'mg_shop_click\',{p:\'pkg\'});MG.reserve(\'pkg\');return false;" ')+'style="background:linear-gradient(160deg,#f3eeff,#ffeef4);border:2px solid #d9ccff">'+MG.img('tg-bag','',pk.n)+'<span><b>올인원 3종 패키지 <span class="ribbon">추천</span></b><small>신년운세 + 연애·결혼운 + 궁합 상세를 한 번에. 코드 하나로 세 리포트가 모두 열려요.</small><span class="pr">'+MG.won(pk.price)+'</span> <small style="display:inline;text-decoration:line-through">'+MG.won(sum)+'</small> <small style="display:inline">따로 살 때보다 '+MG.won(sum-pk.price)+' 아껴요</small></span></a><div id="res-pkg"></div>';
+ var h='<a class="card shop-card" href="'+(pk.url||'#pk')+'" '+(pk.url?'target="_blank" rel="noopener" onclick="MG.ev(\'mg_buy_click\',{p:\'pkg\'})" ':'onclick="MG.ev(\'mg_shop_click\',{p:\'pkg\'});MG.reserve(\'pkg\');return false;" ')+'style="background:linear-gradient(160deg,#fbf0e0,#f7e4cb);border:2px solid #e2c48e">'+MG.img('tg-bag','',pk.n)+'<span><b>올인원 3종 패키지 <span class="ribbon">추천</span></b><small>신년운세 + 연애·결혼운 + 궁합 상세를 한 번에. 코드 하나로 세 리포트가 모두 열려요.</small><span class="pr">'+MG.won(pk.price)+'</span> <small style="display:inline;text-decoration:line-through">'+MG.won(sum)+'</small> <small style="display:inline">따로 살 때보다 '+MG.won(sum-pk.price)+' 아껴요</small></span></a><div id="res-pkg"></div>';
  ['ny27','fam','love27','gh'].forEach(function(k){var p=MG.P[k];h+='<a class="card shop-card" href="'+p.page+'" onclick="MG.ev(\'mg_shop_click\',{p:\''+k+'\'})">'+MG.img(p.img,'',p.n)+'<span><b>'+p.n+(MG.unlocked(k)?' <span class="ribbon" style="background:#3fbf9c">열림</span>':'')+'</b><small>'+D[k]+'</small><span class="pr">'+MG.won(p.price)+'</span> <small style="display:inline">· 무료 미리보기 있음</small></span></a>';});
  h+='<details class="card codebox"><summary>이용 코드 입력하기</summary><div class="row"><input class="in" id="code-shop" placeholder="이용 코드" style="flex:1"><button class="btn" onclick="MG.codeBtn(\'shop\')">열기</button></div><div class="note" id="cmsg-shop"></div></details>';
  MG.$('shop').innerHTML=h;MG.ev('mg_shop_view');});

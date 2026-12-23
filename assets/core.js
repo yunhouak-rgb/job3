@@ -139,17 +139,17 @@ MG.goodMonths=function(st,ax){var r=MG.M27.map(function(m){var v=MG.TGS[MG.ten(s
 MG.card=async function(o){/* o={img, kicker, title, sub, lines:[], path} */
  var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
  try{await document.fonts.load('80px Jua');}catch(e){}
- var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff0f5');g.addColorStop(.55,'#f1ecff');g.addColorStop(1,'#e6faf3');c.fillStyle=g;c.fillRect(0,0,W,H);
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fbf1e2');g.addColorStop(.55,'#f3ece0');g.addColorStop(1,'#e6faf3');c.fillStyle=g;c.fillRect(0,0,W,H);
  c.fillStyle='rgba(255,255,255,.6)';for(var i=0;i<30;i++){c.beginPath();c.arc((i*397)%W,(i*613)%H,6+(i*7)%16,0,7);c.fill();}
  c.fillStyle='#fff';c.shadowColor='rgba(200,140,180,.25)';c.shadowBlur=40;var x=80,y=260,w=W-160,h=1300,r=60;
  c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill();c.shadowColor='transparent';
- c.textAlign='center';c.fillStyle='#d4567a';c.font='44px Jua';c.fillText(o.kicker||'운세보는 호랭이',W/2,200);
+ c.textAlign='center';c.fillStyle='#c4472f';c.font='44px Jua';c.fillText(o.kicker||'운세보는 호랭이',W/2,200);
  if(o.img){try{var im=await new Promise(function(r,j){var a=new Image();a.onload=function(){r(a);};a.onerror=j;a.src=o.img;});c.drawImage(im,W/2-230,300,460,460);}catch(e){}}
- c.fillStyle='#4a3b52';c.font='92px Jua';c.fillText(o.title,W/2,880);
- c.fillStyle='#8a7b91';c.font='48px Jua';if(o.sub)c.fillText(o.sub,W/2,960);
- c.fillStyle='#4a3b52';c.font='44px Jua';(o.lines||[]).slice(0,5).forEach(function(t,i){c.fillText(t,W/2,1080+i*78);});
- c.fillStyle='#ff6f91';c.font='52px Jua';c.fillText(o.cta||'너도 해 봐! 👉',W/2,1690);
- c.fillStyle='#4a3b52';c.font='46px Jua';c.fillText('unse.jobok.co.kr'+(o.path||''),W/2,1770);
+ c.fillStyle='#2c3142';c.font='92px Jua';c.fillText(o.title,W/2,880);
+ c.fillStyle='#7a7163';c.font='48px Jua';if(o.sub)c.fillText(o.sub,W/2,960);
+ c.fillStyle='#2c3142';c.font='44px Jua';(o.lines||[]).slice(0,5).forEach(function(t,i){c.fillText(t,W/2,1080+i*78);});
+ c.fillStyle='#c4472f';c.font='52px Jua';c.fillText(o.cta||'너도 해 봐! 👉',W/2,1690);
+ c.fillStyle='#2c3142';c.font='46px Jua';c.fillText('unse.jobok.co.kr'+(o.path||''),W/2,1770);
  return cv;};
 MG.shareCard=async function(o,text,url){MG.ev('mg_card',{k:o.path||''});var cv=await MG.card(o);
  cv.toBlob(function(b){var f=new File([b],'mongle-result.png',{type:'image/png'});

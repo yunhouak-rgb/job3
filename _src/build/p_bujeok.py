@@ -4,9 +4,9 @@ from p_main import BIRTH, IMG
 BJ = [
  ('money', '재물 부적', '돈이 술술 들어오는 2027', ['#fff6d8', '#ffe29a'], '#b07a12', 1, '재물운 좋은 달', '재물 부적 배경화면 — 금전운 올리는 귀여운 부적 만들기', '돈 들어오는 재물 부적을 이름과 소원을 넣어 무료로 만들고 폰 배경화면으로 저장하세요.', '재물 부적,금전 부적,재물 부적 배경화면,돈 부적'),
  ('pass', '합격 부적', '합격 소식만 들려라', ['#e8f4ff', '#bfe0ff'], '#3d7cc9', 0, '일·합격운 좋은 달', '합격 부적 배경화면 — 시험·취업 합격 기원 부적 만들기', '수능·자격증·취업 합격을 기원하는 귀여운 합격 부적을 무료로 만들고 배경화면으로 저장하세요.', '합격 부적,합격 부적 배경화면,시험 부적,수능 부적'),
- ('love', '연애 부적', '좋은 인연이 찾아와요', ['#fff0f5', '#ffc9dc'], '#d4567a', 2, '연애운 좋은 달', '연애 부적 배경화면 — 사랑·인연 부르는 귀여운 부적 만들기', '좋은 인연과 사랑을 부르는 연애 부적을 이름과 소원으로 만들어 배경화면으로 저장하세요.', '연애 부적,사랑 부적,연애운 부적,인연 부적'),
+ ('love', '연애 부적', '좋은 인연이 찾아와요', ['#fbf1e2', '#ffc9dc'], '#c4472f', 2, '연애운 좋은 달', '연애 부적 배경화면 — 사랑·인연 부르는 귀여운 부적 만들기', '좋은 인연과 사랑을 부르는 연애 부적을 이름과 소원으로 만들어 배경화면으로 저장하세요.', '연애 부적,사랑 부적,연애운 부적,인연 부적'),
  ('health', '건강 부적', '아프지 말고 튼튼하게', ['#eafaf2', '#bdebd5'], '#2f9a72', -1, '힘이 실리는 달', '건강 부적 배경화면 — 가족 건강 기원 부적 만들기', '나와 가족의 건강을 기원하는 귀여운 건강 부적을 무료로 만들어 선물해 보세요.', '건강 부적,건강 기원 부적,부적 배경화면'),
- ('wish', '소원 부적', '바라는 일이 이루어져요', ['#f3efff', '#d8ccff'], '#7a5cff', -1, '운이 좋은 달', '소원 부적 만들기 — 소원 성취 행운 부적 배경화면', '이루고 싶은 소원을 적어 나만의 소원 부적을 만들고 배경화면으로 저장하세요.', '소원 부적,소원 성취 부적,행운 부적,행운 부적 배경화면'),
+ ('wish', '소원 부적', '바라는 일이 이루어져요', ['#f3efff', '#d8ccff'], '#33466b', -1, '운이 좋은 달', '소원 부적 만들기 — 소원 성취 행운 부적 배경화면', '이루고 싶은 소원을 적어 나만의 소원 부적을 만들고 배경화면으로 저장하세요.', '소원 부적,소원 성취 부적,행운 부적,행운 부적 배경화면'),
  ('guard', '액막이 부적', '나쁜 일은 비켜 가요', ['#fff0ec', '#ffc8bd'], '#d24a3a', -1, '운이 좋은 달', '액막이 부적 배경화면 — 삼재·나쁜 기운 막는 귀여운 부적', '삼재나 나쁜 기운이 걱정될 때 귀여운 액막이 부적을 만들어 배경화면으로 지녀 보세요.', '액막이 부적,삼재 부적,부적 배경화면,행운 부적'),
 ]
 
@@ -36,13 +36,13 @@ async function render(hd,info){var t=BJ[CUR],W=hd?1440:720,H=hd?2560:1280,s=W/10
  c.textAlign='center';c.fillStyle=t[3];var mid=W/2,top=cy+ch*0.37;
  c.font=(72*s)+'px Jua';c.fillText(t[0],mid,top);
  c.font=(30*s)+'px Jua';c.globalAlpha=.75;c.fillText('2027 정미년',mid,top+50*s);c.globalAlpha=1;
- var wish=(MG.$('bjWish').value||t[1]).slice(0,16);c.fillStyle='#4a3b52';c.font=(52*s)+'px Jua';
+ var wish=(MG.$('bjWish').value||t[1]).slice(0,16);c.fillStyle='#2c3142';c.font=(52*s)+'px Jua';
  if(wish.length>8){var sp=-1,best=99;for(var k=0;k<wish.length;k++){if(wish[k]===' '&&Math.abs(k-wish.length/2)<best){best=Math.abs(k-wish.length/2);sp=k;}}
   var l1=sp>0?wish.slice(0,sp):wish.slice(0,Math.ceil(wish.length/2)),l2=sp>0?wish.slice(sp+1):wish.slice(Math.ceil(wish.length/2));c.fillText(l1,mid,top+140*s);c.fillText(l2,mid,top+205*s);}
  else c.fillText(wish,mid,top+165*s);
  var nm=MG.$('bjName').value.trim();if(nm){c.font=(38*s)+'px Jua';c.fillStyle=t[3];c.fillText('— '+nm.slice(0,8)+' —',mid,top+275*s);}
  if(hd&&info){var z=await ld('/img/z'+info.br+'.webp');c.drawImage(z,cx+cw-215*s,cy+ch*0.25,150*s,150*s);
-  c.font=(28*s)+'px Jua';c.fillStyle='#4a3b52';c.fillText(info.nm+' · 행운의 색 '+MG.ELCN[info.gen],mid,top+335*s);
+  c.font=(28*s)+'px Jua';c.fillStyle='#2c3142';c.fillText(info.nm+' · 행운의 색 '+MG.ELCN[info.gen],mid,top+335*s);
   if(info.months.length){c.fillStyle=t[3];c.fillText(t[5]+' '+info.months.join('·')+'월',mid,top+378*s);}}
  if(!hd){c.font=(28*s)+'px Pretendard, sans-serif';c.fillStyle='rgba(74,59,82,.55)';c.fillText('운세보는 호랭이에서 만들기 · unse.jobok.co.kr',mid,H-70*s);}
  return cv;}

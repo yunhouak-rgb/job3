@@ -16,10 +16,8 @@ IMG = lambda n, c='tile-img', a='': f'<img src="/img/{n}.webp" class="{c}" alt="
 
 
 def index():
-    body = f'''<div class="center" style="margin-top:-14px"><p style="color:var(--sub);margin:0 0 12px">생년월일 하나로 사주·궁합·신년운세를 재미있게 쉽게</p></div>
-<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
-<a class="tile t-yel hcta" href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})">{IMG('p-ny27').replace('loading="lazy"','fetchpriority="high"')}<b>2027 신년운세</b><small>1~3월 무료로 바로</small></a>
-<a class="tile t-lav hcta" href="/test/guardian" onclick="MG.ev('mg_home_cta',{{p:'gd'}})">{IMG('z7')}<b>수호동물 테스트</b><small>1분 · 친구랑 궁합</small></a></div>
+    body = f'''<div class="hhero"><img src="/img/tg-fan.webp" width="190" height="175" alt="부채 든 호랭이" fetchpriority="high"><div class="tx"><span class="k">2027 정미년</span><h2>내년, 나는<br>어떤 해일까?</h2><p>태어난 해만 눌러도<br>호랭이가 바로 풀어 드려요</p></div></div>
+<div class="qgo"><a class="main" href="/year" onclick="MG.ev('mg_home_cta',{{p:'year'}})"><b>태어난 해로<br>보기</b><small>10초 · 무료</small></a><a href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})"><b>생일로<br>2027 달력</b><small>1~3월 무료</small></a><a href="/family" onclick="MG.ev('mg_home_cta',{{p:'fam'}})"><b>우리 가족<br>한 장 운세</b><small>6명까지</small></a></div>
 <section class="card" id="me" style="display:none"></section>
 <section class="card" id="bx"><h2 class="mt0">🌙 생일만 넣고 바로 보기</h2>{BIRTH.format(id='hb')}
 <div style="margin-top:14px"><button class="btn w" onclick="go()">내 사주 동물 보기</button></div></section>

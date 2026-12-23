@@ -72,7 +72,7 @@ def ipage(l, s, body, js='', extra_t=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{d['name']}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{u}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{d['locale']}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fff8f1">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f6eee1">
 <meta name="google-site-verification" content="tyzMlyTqUZjNMoar2ssAm8Mp-3mXF2uvJRkgolnlAYs">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/style.css">
@@ -172,7 +172,7 @@ function run(){var p=MG.parse(MG.$('b').value);if(!p){alert(T.ui.err);return;}
  var s=T.SUR[p[0]%10],m=T.MON[p[1]-1],dd=T.DAY[p[2]-1],ko=s[0]+m[0]+dd[0],ro=s[1]+' '+m[1]+'-'+dd[1];window._n=[ko,ro];
  MG.$('out').innerHTML='<div class="card fade"><div class="big"><small>'+T.P.res+'</small><b style="font-size:3rem">'+ko+'</b><small>'+T.P.how+': '+ro+'</small></div>'
  +'<p class="note center" style="margin-top:12px">'+T.P.note+'</p><div class="row"><button class="btn share" style="flex:1" onclick="card()">'+T.ui.card+'</button><button class="btn ghost" style="flex:1" onclick="sh()">'+T.ui.link+'</button></div></div>'
- +'<section class="card center" style="background:#fff5f8"><h3 class="mt0">🖌️ '+T.P.etsy_h+'</h3><p>'+T.P.etsy_p+'</p><a class="btn gold w" href="'+T.etsy+'" target="_blank" rel="noopener" onclick="MI.ev(\'mi_etsy\')">'+T.P.etsy_btn+'</a></section>'
+ +'<section class="card center" style="background:#fbf0e3"><h3 class="mt0">🖌️ '+T.P.etsy_h+'</h3><p>'+T.P.etsy_p+'</p><a class="btn gold w" href="'+T.etsy+'" target="_blank" rel="noopener" onclick="MI.ev(\'mi_etsy\')">'+T.P.etsy_btn+'</a></section>'
  +'<section class="card"><h3>'+T.ui.more+'</h3>'+T.tiles+'</section>';
  MG.$('out').scrollIntoView({behavior:'smooth'});MI.ev('mi_kname');}
 function card(){var n=window._n;MI.card({img:'/img/mg-love.webp',title:n[0],sub:n[1],lines:[T.P.h1],path:location.pathname},T.P.res+' '+n[0]+' ('+n[1]+')',location.origin+location.pathname+'?from=share');}
