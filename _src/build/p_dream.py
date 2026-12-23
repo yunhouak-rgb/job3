@@ -1,4 +1,5 @@
 import json
+import dream_more as DM
 from common import *
 from p_main import IMG
 from dream_data import D, EXTRA
@@ -62,12 +63,12 @@ def dpage(i):
     body = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + f'''<p class="center note" style="margin-top:-12px">운세보는 호랭이 편집팀 · 2026-12-16 작성</p>
 <section class="card answer"><p><span class="tag {t[0]}">{t[1]}</span> {summ}</p></section>
 <section class="card prose"><h2 class="mt0">{n} 상황별 풀이</h2><ul class="note">{toc}</ul>{secs}</section>
-''' + ''.join(f'<section class="card prose"><h2 class="mt0">{h}</h2>{x}</section>' for h, x in EXTRA.get(s, [])) + f'''<section class="card prose"><h2 class="mt0">마음으로 보면</h2><p>{mind}</p></section>
+''' + ''.join(f'<section class="card prose"><h2 class="mt0">{h}</h2>{x}</section>' for h, x in EXTRA.get(s, [])) + (f'<section class="card prose"><h2 class="mt0">{n} 더 찾아보는 장면</h2>' + ''.join(f'<h3>{h}</h3><p>{x}</p>' for h, x in DM.V[s]) + '</section>' if s in DM.V else '') + f'''<section class="card prose"><h2 class="mt0">마음으로 보면</h2><p>{mind}</p></section>
 <section class="card center"><h2 class="mt0">꿈 꾼 날, 함께 보면 좋아요</h2><a class="btn w" href="{c[0]}" onclick="MG.ev('mg_dream_cta',{{d:'{s}',to:'{c[0]}'}})">{c[1]}</a><p class="note">{c[2]}</p>
 <p><a href="/kkumhaemong">🔎 다른 꿈 검색하기</a></p></section>
 <section class="card"><h2 class="mt0">다른 꿈 풀이</h2><div class="dlist">{''.join(card(x, True) for x in rel)}</div></section>
 <p class="note center">꿈해몽은 전통 상징 풀이를 모은 것이라 책과 지역마다 다를 수 있어요. 재미와 참고용으로 봐 주세요.</p>'''
-    faq = [(f'{n}은 길몽인가요?', summ.split('. ')[0] + '.')] + [(f'{a}은 무슨 뜻인가요?', b) for a, b in cases[:3]]
+    faq = [(f'{n}은 길몽인가요?', summ.split('. ')[0] + '.')] + [(f'{a}은 무슨 뜻인가요?', b) for a, b in cases[:3]] + ([DM.Q[s]] if s in DM.Q else [])
     first = cases[0][0]
     return page(f'/kkum/{s}', _dt(kw, cases), _dd(kw, summ, cases), f'{kw} 🌙', body, '', faq, [('꿈해몽', '/kkumhaemong'), (n, f'/kkum/{s}')], og_title=f'{n}, 길몽일까? 🌙', kw=f'{kw},{n},{n} 해몽,{n} 뜻,꿈해몽', app=False, og_img=f'/img/og/kkum-{s}.jpg')
 

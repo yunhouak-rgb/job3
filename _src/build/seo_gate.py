@@ -5,7 +5,7 @@
 import re, json, os, html, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 TITLE_MAX, DESC = 48, (50, 135)
-MINLEN = {'tti/': 1800, 'kkum/': 950, 'column/': 1500, 'tarot-card/': 1200}
+MINLEN = {'tti/': 1800, 'kkum/': 1450, 'column/': 1500, 'tarot-card/': 1200}
 BAN = ['몽글운세', '댓글로 남겨', '댓글에 적어', 'pages.dev']
 
 
@@ -40,6 +40,14 @@ def check(pages, SITE):
             if f.startswith(p) and len(x) < n: E.append(f'{u}: 본문 {len(x)}자 (최소 {n})')
             if f.startswith(p): B[p][u] = x
         if u in ('/about', '/privacy', '/shop', '/columns', '/404'): continue
+        import json as _j
+        for _m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+            try: _o = _j.loads(_m)
+            except Exception: continue
+            for _x in (_o if isinstance(_o, list) else [_o]):
+                if _x.get('@type') == 'FAQPage':
+                    _q = [sq(e['name']).replace('길몽인가요흉몽인가요', '길몽인가요') for e in _x['mainEntity']]
+                    if len(_q) != len(set(_q)): E.append(f'{u}: 자주 묻는 질문이 겹침')
         if not DESC[0] <= len(d) <= DESC[1]: E.append(f'{u}: 설명 {len(d)}자')
         k = KW.get(u)
         if not k: E.append(f'{u}: kw_map.json에 검증된 키워드가 없음'); continue
