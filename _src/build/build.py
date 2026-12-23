@@ -59,7 +59,7 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w').write(SM)
 open(os.path.join(OUT, 'sitemap-pages.xml'), 'w').write(SM)
 # RSS (네이버 서치어드바이저 RSS 제출용)
 items = []
-for fn in sorted([k for k in pri if k.startswith(('column/', 'kkum/', 'tarot-card/', 'tti/')) or k in ('manseryeok.html', 'lunar-converter.html', 'unse-ppopgi.html', 'calendar-2027.html', 'son-eomneun-nal.html', 'dohwasal.html', 'yeokmasal.html', 'ohaeng.html', 'year.html', '2027.html', 'tojeong.html', 'kkumhaemong.html')], key=lambda k: LM[k][1], reverse=True)[:100]:
+for fn in sorted([k for k in pri if k.startswith(('column/', 'kkum/', 'tarot-card/', 'tti/')) or k in ('manseryeok.html', 'lunar-converter.html', 'unse-ppopgi.html', 'calendar-2027.html', 'son-eomneun-nal.html', 'dohwasal.html', 'yeokmasal.html', 'ohaeng.html', 'year.html', '2027.html', 'tojeong.html', 'kkumhaemong.html')], key=lambda k: LM[k][1], reverse=True)[:200]:
     h = pages[fn]; t = re.search(r'<title>(.*?)</title>', h).group(1); d = re.search(r'name="description" content="([^"]*)"', h).group(1)
     loc = SITE + '/' + fn[:-5]
     dt = datetime.datetime.fromisoformat(LM[fn][1]).strftime('%a, %d %b %Y 09:00:00 +0900')
