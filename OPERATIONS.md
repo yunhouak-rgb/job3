@@ -1593,7 +1593,9 @@ cd job3-site && cat OPERATIONS.md
 ## 2026-12-24 (3) 인사팀 노트 인스타툰 쇼츠 '연차 쓴다고 말하기까지'
 - 형식: 인스타툰 애니메이션(챗GPT 이미지 6컷 + 메신저 UI·타이핑·자막·효과음 편집), 28.5초, AI 표기(화면·YouTube AI 예·IG AI 레이블)
 - 구성: 훅 → 연차 메시지 썼다 지우기 → 전송 → 읽씹 1/3/10분 → 걱정 풍선 → "ㅇㅋ" → "근데 그날 워크숍인 거 알죠?" 반전 → 댓글 유도
-- 인스타 @insateam_note 게시: https://www.instagram.com/reel/DhUXXDwzsKy/
-- 유튜브: ElYEEPQElaM, 2026-12-26 19:00 공개 예약 (하루 1개 규칙: 12/24·12/25 사용 중)
+- 음성 교체(14:20): supertonic → Gemini AI Studio TTS(Cleo + 스타일 지시). '찍혔나' 발음 문제로 '나 찍힌 건가?', '…네?'→'네…? 네??'로 재녹음. 영상 38.9초
+- 인스타 @insateam_note: 구버전(DhUXXDwzsKy) 삭제 후 재게시 https://www.instagram.com/reel/DhUcsaqTMYC/
+- 유튜브: 구버전 ElYEEPQElaM 영구 삭제, 새 영상 PZSD9TeD8Dc 2026-12-26 19:00 공개 예약 (하루 1개 규칙)
+- 규칙: 앞으로 음성은 Gemini TTS로 만들고 대사별 억양 점검
 - 스크립트: scripts/shorts/voice12.py, scene12.py, audio12.py
 - 재측정: 12/28 조회·완주율을 타이포형(정 떨어지는 순간)과 비교

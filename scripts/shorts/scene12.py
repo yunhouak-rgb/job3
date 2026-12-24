@@ -2,11 +2,11 @@ import sys,json; sys.path.insert(0,'.')
 from common import *
 T,D,E=times('e12',[.4,.3,.7,2.4,1.5,2.1,.9,2.6])
 # 이벤트 시각(오디오와 공유)
-ty=[(T[1],T[1]+1.25,'혹시 괜찮으시면…','t'),(T[1]+1.3,T[1]+1.75,'혹시 괜찮으시면…','d'),(T[1]+1.9,T[1]+2.85,'연차 쓰겠습니다','t'),(T[1]+2.9,T[1]+3.3,'연차 쓰겠습니다','d'),(T[1]+3.5,T[2]+.75,'팀장님! 다음 주 금요일 연차 써도 될까요?','t')]
-SEND=T[2]+D[2]-.25; READ=T[3]+.1; CL=[T[3]+D[3]+.15,T[3]+D[3]+.95,T[3]+D[3]+1.75]
+ty=[(T[1]+.2,T[1]+3.0,'혹시 괜찮으시면…','t'),(T[1]+3.9,T[1]+4.35,'혹시 괜찮으시면…','d'),(T[1]+4.6,T[1]+5.6,'연차 쓰겠습니다','t'),(T[1]+6.3,T[1]+6.8,'연차 쓰겠습니다','d'),(T[1]+7.0,T[2]+1.1,'팀장님! 다음 주 금요일 연차 써도 될까요?','t')]
+SEND=T[2]+1.6; READ=T[3]+.1; CL=[T[3]+D[3]+.15,T[3]+D[3]+.95,T[3]+D[3]+1.75]
 DING1=T[5]-1.2; DING2=T[6]-1.9; STING=T[6]-.05
 json.dump({'ty':ty,'SEND':SEND,'READ':READ,'CL':CL,'DING1':DING1,'DING2':DING2,'STING':STING},open('e12/ev.json','w'),ensure_ascii=False)
-CAP=['오늘은 진짜 말한다.<br><b>연차 쓴다고.</b>','혹시 괜찮으시면… <b>아니야.</b><br>쓰겠습니다… <b>이건 너무 세.</b>','에라 모르겠다.<br><b>전송!</b>','읽었다.<br>근데… <b>답이 없어.</b>','','<b>살았다…</b>','<b>…네?</b>','']
+CAP=['오늘은 진짜 말한다.<br><b>연차 쓴다고.</b>','혹시 괜찮으시면… <b>아니야.</b><br>쓰겠습니다… 하, <b>이건 너무 세.</b>','에라 모르겠다.<br><b>전송!</b>','어, 읽었다.<br>근데… <b>답이 없어.</b>','','하… <b>살았다.</b>','<b>네…? 네??</b>','']
 css='''.ph{left:-40px;top:-40px;width:1160px;height:2000px;object-fit:cover;visibility:hidden}
 #chat{left:60px;top:150px;width:960px;background:#fff;border:7px solid #1d1d22;border-radius:46px;padding:26px 34px 30px;visibility:hidden;box-shadow:10px 12px 0 #1d1d22}
 #hd{display:flex;align-items:center;gap:20px;font-weight:900;font-size:44px;padding-bottom:18px;border-bottom:4px solid #eee;margin-bottom:22px}
@@ -33,7 +33,7 @@ body='<style>'+css+'</style>'+''.join(f'<img class="abs ph" id=p{i} src="img/s{i
 body+='<div class=abs id=hook>연차 쓴다고<br><b>말하기까지</b></div>'
 body+='<div class=abs id=chat><div id=hd><i></i>팀장님</div><div class="row me" id=m0><span class=rd id=rd>1</span><div class=bb>팀장님! 다음 주 금요일<br>연차 써도 될까요?</div></div><div class="row you" id=m1><div class=bb>ㅇㅋ</div></div><div class="row you" id=m2><div class=bb>근데 그날 팀 워크숍인 거<br>알죠?</div></div><div id=inp></div></div>'
 body+='<div class=abs id=clk><span id=clkt>1분</span></div>'
-body+='<div class=th id=h0 style="left:90px;top:230px">내가 뭘 잘못했나?</div><div class=th id=h1 style="left:300px;top:430px">바쁜 시기였나?</div><div class=th id=h2 style="left:150px;top:630px">설마… <span style="color:#e2471f">찍혔나?</span></div>'
+body+='<div class=th id=h0 style="left:90px;top:230px">내가 뭘 잘못했나?</div><div class=th id=h1 style="left:300px;top:430px">바쁜 시기였나?</div><div class=th id=h2 style="left:150px;top:630px">설마… <span style="color:#e2471f">나 찍힌 건가?</span></div>'
 body+='<div class=abs id=cap></div><div class=abs id=end></div><div class=abs id=endt>여러분 회사도<br><b>이래요?</b></div><div class=abs id=endq>연차 말할 때 제일 떨렸던 순간, 댓글로</div><div class=abs id=fl></div>'
 js='var EV='+json.dumps(json.load(open('e12/ev.json')),ensure_ascii=False)+',CAP='+json.dumps(CAP,ensure_ascii=False)+';'+'''
 var IMG=[[0,0],[1,0],[2,1],[3,2],[4,3],[5,4],[6,5],[7,5]];
@@ -78,7 +78,7 @@ function seek(t){
  if(ci2>=0){$('clkt').textContent=['1분…','3분…','10분…'][ci2];var pop=bk(p(t,cs[ci2],.25));sh($('clk'),cv2,'scale('+mix(1.4,1,pop)+')');}else sh($('clk'),0);
  $('clk').style.zIndex=6;
  // 생각 풍선
- for(var j=0;j<3;j++){var a=[T[4],T[4]+1.25,T[4]+2.55][j],v=bk(p(t,a,.3)),o=1-p(t,T[4]+D[4]+.25,.2);var e=$('h'+j);sh(e,Math.min(cl(v*2),o),'scale('+mix(.4,1,v)+') rotate('+(j%2?2:-2)+'deg)');e.style.zIndex=6;}
+ for(var j=0;j<3;j++){var a=[T[4],T[4]+2.1,T[4]+4.4][j],v=bk(p(t,a,.3)),o=1-p(t,T[4]+D[4]+.25,.2);var e=$('h'+j);sh(e,Math.min(cl(v*2),o),'scale('+mix(.4,1,v)+') rotate('+(j%2?2:-2)+'deg)');e.style.zIndex=6;}
  // 자막
  var ci3=-1;for(var j=0;j<T.length;j++)if(t>=T[j]-.05&&t<T[j]+D[j]+.35&&CAP[j])ci3=j;
  var cp=$('cap');cp.style.zIndex=7;
