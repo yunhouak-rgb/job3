@@ -45,3 +45,4 @@ cd job3-site && git config user.name yunhouak-rgb && git config user.email yunho
 - 2026-12-22 국민역량계좌(national-competency-account, 당일 발표 선점) / 실업급여 3편·퇴직금 계산기 2027 전환
 - 2026-12-23 배우자 출산휴가(spouse-childbirth-leave) / 블로그 원고: 배우자 출산휴가
 - 2026-12-24 청년일자리도약장려금 2027(youth-job-leap-incentive-2027) / 블로그 원고: 청년일자리도약장려금 2027
+- 2026-12-25 정년연장 65세 법안(retirement-age-65-extension) / 블로그 원고: 정년연장 65세 법안
