@@ -46,3 +46,4 @@ cd job3-site && git config user.name yunhouak-rgb && git config user.email yunho
 - 2026-12-23 배우자 출산휴가(spouse-childbirth-leave) / 블로그 원고: 배우자 출산휴가
 - 2026-12-24 청년일자리도약장려금 2027(youth-job-leap-incentive-2027) / 블로그 원고: 청년일자리도약장려금 2027
 - 2026-12-25 정년연장 65세 법안(retirement-age-65-extension) / 블로그 원고: 정년연장 65세 법안
+- 2026-12-26 경력증명서 발급 방법(career-certificate-guide, 서류 처리형) / 블로그 원고: 경력증명서 발급 방법
