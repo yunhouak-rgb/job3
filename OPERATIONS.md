@@ -1646,3 +1646,7 @@ cd job3-site && cat OPERATIONS.md
 - 유튜브: aPf_iX4KEYA, 2026-12-28 19:00 예약
 - 참고: '면접 마지막 한마디'(H6nhVrDtB_U) 12/26 공개 후 하루 만에 조회 239 — 같은 형식 유지
 - 스크립트: scripts/shorts/scene15.py, audio15.py
+
+## 2026-12-27 육아휴직 급여 계산기 제목 2027 전환 (브랜치 claude/parental-leave-calc-2027, 운영자 승인 후 배포)
+- 근거: 12/27 parental-leave-pay-2027 글 작성 시 확인 '2027 지급률·상한 변경 발표 없음, 2025.2 개편 기준 그대로'(생활법령·korea.legal·비즈폼·고용노동부). 계산 로직 변경 없음
+- 제목·H1·설명·키워드·FAQ·본문 H2를 2027로, 2027 글 링크 문단(id y2027-pl), sitemap lastmod. 재측정 2027-01-27
