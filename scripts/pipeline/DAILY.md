@@ -48,3 +48,4 @@ cd job3-site && git config user.name yunhouak-rgb && git config user.email yunho
 - 2026-12-25 정년연장 65세 법안(retirement-age-65-extension) / 블로그 원고: 정년연장 65세 법안
 - 2026-12-26 경력증명서 발급 방법(career-certificate-guide, 서류 처리형) / 블로그 원고: 경력증명서 발급 방법
 - 2026-12-27 육아휴직 급여 2027(parental-leave-pay-2027) / 블로그 원고: 육아휴직 급여 2027
+- 2026-12-28 2027 공휴일 총정리(public-holidays-2027, 계절 수요+노동절·제헌절 첫 대체공휴일) / 블로그 원고: 2027 공휴일
