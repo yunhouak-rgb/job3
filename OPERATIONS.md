@@ -1679,3 +1679,8 @@ cd job3-site && cat OPERATIONS.md
 - 기업 페이지(카카오·토스·네이버 제외)와 삼성 페이지에 /aptitude 무료 100제 연결 박스(id apt-cta, 가격 미표기, GA company_apt_click, utm_campaign=기업슬러그)
 - 등록: sitemap(기업 11개), jobs.html 카드 3개 추가·카카오/토스 카드 문구 정정, company-analysis 허브, 관련 글 4편 기업 링크 확장
 - 재측정 2027-01-28: 기업 페이지 노출·순위, company_apt_click → apt_buy_click 전환
+
+## 2026-12-28 (4) 2027 상반기 공채 일정 허브
+- 신규 /blog/hiring-schedule-2027-first-half: 기업 8곳 2027 발표 현황(12/28 전부 발표 전, 롯데 3월 예정) + 2026 상·하반기 실제 접수일 표, 기업 페이지 연결. 근거: GSC '2027 상반기 공채 일정' 클릭 발생
+- 공고 발표 시 이 표와 해당 기업 페이지를 같이 갱신(1~3월 매주 확인)
+- naver_kit.py 발행 정보 상자에서 블로그 이름 표기 제거(사용자 지시: 블로그 이름 쓰지 않음)
