@@ -69,6 +69,8 @@ def build(c):
 '''
     for sec in c["sections"]:
         body += section(*sec) + "\n"
+    if c.get("apt", True):
+        body += '<div id="apt-cta" style="background:#111;color:#fff;border-radius:14px;padding:20px 22px;margin:28px 0"><div style="font-size:.78rem;font-weight:800;color:#c9a227;margin-bottom:6px">무료 연습</div><div style="font-size:1.05rem;font-weight:800;line-height:1.5;margin-bottom:10px">' + c["name"] + ' 인적성 전에, 대기업 적성 유형 100문항을 무료로 풀어 보세요</div><a href="/aptitude?utm_source=company&utm_campaign=' + c["slug"] + '" onclick="gtag&&gtag(\'event\',\'company_apt_click\',{co:\'' + c["slug"] + '\'});" style="display:inline-block;background:#c9a227;color:#111;font-weight:800;padding:10px 18px;border-radius:10px;text-decoration:none">무료로 풀어보기 →</a></div>\n'
     faqh = "".join(f'<h3 style="font-size:1rem;font-weight:700;margin:16px 0 6px;">Q. {q}</h3><p style="font-size:.9rem;line-height:1.8;color:var(--text-sub);margin:0;">{a}</p>' for q, a in c["faq"])
     body += section("FAQ", "자주 묻는 질문", faqh, c["slug"] + "-faq") + "\n"
     def _t(u, t):
