@@ -1672,3 +1672,10 @@ cd job3-site && cat OPERATIONS.md
 - 영상: blog/cover-letter-hr-strategy에 롱폼 0luxzZiSIEI 썸네일→클릭 재생(youtube-nocookie) + VideoObject. GA video_play
 - 구글 순위 개선(5~20위)은 보류: GSC 28일 클릭 304·노출 7,190·평균 17.1위. 노출 상위 페이지는 12월에 이미 제목·본문 정비 → 1/14 재측정 후 판단
 - 재측정 2027-01-28: 3개 기업 페이지 구글·네이버 노출/순위('○○ 채용 일정'), video_play 클릭
+
+## 2026-12-28 (3) 기업 채용 페이지 2차 + 인적성 연결
+- 신규: /company/lotte(3·6·9·12 예측가능한 채용, 다음 2027년 3월), /company/cj, /company/posco. 개편: /company/lg, /company/kakao(2025.9 첫 그룹 공채 기준, 다음 일정 미확인 명시), /company/toss(NEXT 개발자 챌린지 연도별). 생성기 scripts/company_build2.py
+- 제외한 단일 출처 정보: CJ 테스트 명칭·하반기 입문교육 시기, 포스코 어학 기준·PAT 문항 수, 하이닉스 SKCT 점수 대체 기간. 네이버는 공채 일정 확인 불가로 기존 페이지 유지
+- 기업 페이지(카카오·토스·네이버 제외)와 삼성 페이지에 /aptitude 무료 100제 연결 박스(id apt-cta, 가격 미표기, GA company_apt_click, utm_campaign=기업슬러그)
+- 등록: sitemap(기업 11개), jobs.html 카드 3개 추가·카카오/토스 카드 문구 정정, company-analysis 허브, 관련 글 4편 기업 링크 확장
+- 재측정 2027-01-28: 기업 페이지 노출·순위, company_apt_click → apt_buy_click 전환
