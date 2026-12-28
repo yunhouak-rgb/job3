@@ -1659,6 +1659,6 @@ cd job3-site && cat OPERATIONS.md
 ## 2026-12-28 (1) 인사팀 노트 첫 롱폼 「인사팀은 무슨 일을 할까? 인사 업무 6가지」
 - 16:9, 1분 44초. 섹션 9개(도입·채용·교육·평가·보상·노무·조직문화·정리·CTA), 이미지 7장(ChatGPT 동일 캐릭터), 내레이션 Gemini TTS Knox, whisper로 전 문장 확인
 - 스크립트: scripts/longform/L1_scene.py(장면), L1_audio.py(BGM·효과·더킹), render3.py(1920x1080 렌더)
-- YouTube 0luxzZiSIEI — 2026-12-29 19:00 예약, AI '예', 언어 한국어, 챕터 포함. 업로드 후 채널을 원래(우리집 노후 숫자)로 복구
+- YouTube 0luxzZiSIEI — 사용자 지시로 12-28 09:40 즉시 공개(같은 날 쇼츠 aPf_iX4KEYA 19:00 예약 있어 이날은 2편), AI '예', 언어 한국어, 챕터 포함. 업로드 후 채널을 원래(우리집 노후 숫자)로 복구
 - Instagram 릴스 DheOPi-zK_t (같은 영상, 원본 비율), AI 레이블 켬
 - 재측정: 2027-01-05 조회수·시청 지속률(롱폼 vs 쇼츠 비교)
