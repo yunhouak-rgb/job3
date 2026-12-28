@@ -21,6 +21,10 @@ pages = {
 # 수호동물 결과 12장은 공유용(본문이 거의 같음) → 검색 제외, 사이트맵에서도 뺀다
 for k in list(pages):
     if k.startswith('test/guardian/'): pages[k] = pages[k].replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1)
+# 외국어 54쪽: 한국어 핵심 쪽이 먼저 색인되도록 구글에서만 잠시 제외(2026-12-28 운영자 승인). 되돌리려면 INTL_HOLD=False
+INTL_HOLD = True
+if INTL_HOLD:
+    for k in intl.pages(): pages[k] = pages[k].replace('<link rel="canonical"', '<meta name="googlebot" content="noindex,follow"><link rel="canonical"', 1)
 NAVER = os.environ.get('NAVER_VERIFY', '')
 import geo
 for _fn in list(pages):
@@ -77,7 +81,9 @@ def _grp(u):
         if p.startswith(pre): return k
     return 'service'
 _G = {}
-for x in urls: _G.setdefault(_grp(re.search(r'<loc>(.*?)</loc>', x).group(1)), []).append(x)
+for x in urls:
+    if INTL_HOLD and _grp(re.search(r'<loc>(.*?)</loc>', x).group(1)) == 'intl': continue
+    _G.setdefault(_grp(re.search(r'<loc>(.*?)</loc>', x).group(1)), []).append(x)
 for os_ in [f for f in os.listdir(OUT) if f.startswith('sitemap-') and f.endswith('.xml')]: os.remove(os.path.join(OUT, os_))
 for k, v in _G.items():
     open(os.path.join(OUT, f'sitemap-{k}.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(v) + '</urlset>')
