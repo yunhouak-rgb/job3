@@ -65,3 +65,26 @@ window.drSubmit=function(){
   });
 };
 })();
+/* 2026-12-29 구매자 다음 단계(교차 연결) + 친구에게 보내기 */
+(function(){
+var orig=window.deepReportHTML;
+function ev(n,p){try{if(typeof gtag!=='undefined')gtag('event',n,p||{});}catch(e){}}
+window.jfGift=function(src){
+  ev('fortune_gift_share',{src:src});
+  var u=location.origin+location.pathname+'?utm_source=gift&utm_medium=share&utm_campaign='+src;
+  var t='2027 합격운 좋은 달, 생년월일만 넣으면 무료로 나와. 너도 봐봐';
+  if(navigator.share){navigator.share({title:'2027 취업운',text:t,url:u}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t+' '+u).then(function(){alert('링크를 복사했습니다. 카톡에 붙여 넣어 보내세요.');});}
+  else prompt('링크를 복사하세요',u);
+};
+function nextHTML(src){
+  var A='style="display:block;padding:14px 16px;border:1.5px solid #e8dcc0;border-radius:14px;background:#fffaf0;color:#2b2b2b;text-decoration:none;margin:0 0 10px"';
+  return '<div id="buy-next" style="margin:22px 0 0">'
+   +'<div style="font-size:.78rem;font-weight:800;color:#a8741f;margin-bottom:6px">✦ 합격운 좋은 달에 맞춰 준비하기</div>'
+   +'<a '+A+' href="/aptitude?utm_source=fortune_next&utm_campaign='+src+'" onclick="if(typeof gtag!==\'undefined\')gtag(\'event\',\'fortune_next_click\',{to:\'aptitude\',src:\''+src+'\'});"><b>인적성, 내 약한 영역부터</b><br><span style="font-size:.86rem;color:#666">대기업 적성 유형 100문항을 무료로 풀고 약한 영역을 확인합니다 →</span></a>'
+   +'<a '+A+' href="/tools/interview-review?utm_source=fortune_next&utm_campaign='+src+'" onclick="if(typeof gtag!==\'undefined\')gtag(\'event\',\'fortune_next_click\',{to:\'interview\',src:\''+src+'\'});"><b>면접 본 뒤, 막힌 질문 정리</b><br><span style="font-size:.86rem;color:#666">면접 복기 테스트로 다음 면접에서 다시 나올 질문을 짚습니다 →</span></a>'
+   +'<button type="button" onclick="jfGift(\''+src+'\')" style="display:block;width:100%;padding:13px;border:0;border-radius:12px;background:#2b2b2b;color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;margin-top:4px">🎁 친구에게 2027 합격운 보내기</button>'
+   +'<div style="text-align:center;font-size:.76rem;color:#888;margin-top:6px">무료 결과 링크가 전달됩니다</div></div>';
+}
+window.deepReportHTML=function(src){return (orig?orig(src):'')+nextHTML(src);};
+})();

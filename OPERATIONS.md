@@ -1704,3 +1704,11 @@ cd job3-site && cat OPERATIONS.md
 - 유지(구글 색인): 취업 관점 허브 5편 — ilju-job-guide, ilju-animal-list, job-luck-2026-2027, saju-job-finder, sipsin-job-guide
 - audit.py '색인 대상인데 noindex' 치명 표시는 의도된 결과. 되돌리기: googlebot 태그 한 줄 삭제
 - 1/11 중간 점검에서 회복 없으면 운세 글을 unse.jobok.co.kr로 301 이전 검토
+
+## 2026-12-29 (1) 결제 늘리기 1차 (운영자 지시 "1~3 ㄱㄱ")
+- 근거: 결제는 취업운(j7D20)만 발생. 28일 퍼널 취업운 156→구매클릭 23(15%), 사주 94→12, 인적성 191→12(6%)
+- 취업운 구매자 다음 단계: assets/deep-report.js(v3)에 구매 후 화면 블록 추가 — 인적성 무료 100제·면접 복기 테스트 연결(GA fortune_next_click), '친구에게 2027 합격운 보내기'(무료 결과 링크 공유, utm_source=gift, GA fortune_gift_share). job-fortune·job-saju 결과지에 공통 적용(가격 미표기)
+- 인적성(/aptitude): 기업 페이지에서 오면(utm_campaign=기업) 시험 이름 기억 → 결제 카드 표지 'SKCT 앞두고 · 약점 진단 리포트'(기본 '상반기 공채 인적성 전'), 버튼 위 시점 안내(2026 상반기 삼성 GSAT 4/25~26, 삼성 뉴스룸) + 2027 상반기 공채 일정 링크, 전체 해설 목록은 접어서 결제 카드가 다음 행동이 되게
+- 무료 영역별 점수는 그대로 둠: 유료 리포트 내용(암호화)은 코드 없이 수정 불가라, 무료를 줄여도 유료에 더해 줄 것이 없음 → 오해 소지
+- 구글 회복 대기 중이라 페이지 2곳·스크립트 1개만 수정(대량 수정 아님)
+- 재측정 2027-01-05: fortune_next_click·fortune_gift_share, apt_paywall_view→apt_buy_click(개편 전후)
