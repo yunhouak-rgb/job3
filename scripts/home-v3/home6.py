@@ -35,11 +35,11 @@ f2='<figure class="fg f-bar"><div class="br">'+pick('bt',[f'<span>{n}</span><i><
 rad='<svg class="rad" viewBox="0 0 220 200" aria-hidden="true">'+''.join(f'<polygon points="{" ".join(pt(i,x) for i in range(5))}" fill="none" stroke="#c3cce0"/>' for x in (.5,1))+f'<polygon class="p" points="{" ".join(pt(i,v) for i,v in enumerate(val))}"/>'+''.join(f'<circle class="{"on" if i==1 else ""}" cx="{pt(i,v).split(",")[0]}" cy="{pt(i,v).split(",")[1]}" r="6"/>' for i,v in enumerate(val))+'</svg>'
 f3='<figure class="fg f-rad"><div class="rr">'+rad+'<div>'+pick('rt',[f'<span>{a}</span><b>{round(v*100)}</b>' for a,v in zip(ax,val)],1,TD)+f'</div></div><figcaption class="tip" aria-live="polite">{TD[1]}</figcaption></figure>'
 f4='<figure class="fg f-ch"><p class="cq">우리 회사에 왜 지원했나요?</p><p class="ca" data-a="성장 가능성이 높아서 지원했습니다." data-b="매장에서 재고가 맞지 않는 이유를 끝까지 찾아본 적이 있습니다. 그 일을 업으로 하고 싶어 물류 직무에 지원했습니다.">성장 가능성이 높아서 지원했습니다.</p><button type="button" class="cb" aria-pressed="false">이 답 고쳐 보기</button><figcaption>막힌 답 하나까지 무료로 고칩니다.</figcaption></figure>'
-CD=[('2027 합격 달력','지원을 몰아서 낼 달과 준비할 달을 나눠 줍니다.',f1,'일주와 성향, 합격운이 강한 첫 달','13개월 전체와 달마다 할 일','/tools/job-saju','내 달력 만들기'),
-('인적성 100문제','풀면 바로 채점되고 어디서 점수가 새는지 보입니다.',f2,'100문제와 해설, 영역별 점수','약점 맞춤 4주 계획, 추가 40문제','/aptitude','문제 풀기'),
-('취업 준비도 진단','40문항에 답하면 다섯 영역 가운데 빈 곳이 드러납니다.',f3,'총점과 약한 영역, 먼저 할 일','문항별 처방과 4주 계획','/diagnosis','진단 시작하기'),
-('면접 복기','분위기를 풀이하고, 막힌 답을 쓸 수 있는 문장으로 바꿉니다.',f4,'시그널 해석, 점수, 답 하나 고치기','나머지 막힌 질문의 예시 답과 꼬리 질문','/tools/interview-review','복기 시작하기')]
-sm='<section class="sc"><h2>해 보면 이런 결과가 나옵니다</h2><p class="sub">예시를 눌러 보세요. 시작은 모두 무료이고 가입도 필요 없습니다. 더 자세한 내용만 유료 리포트로 나눴습니다.</p><div class="cd">'+''.join(f'<article>{v}<h3>{t}</h3><p>{d}</p><dl><dt>무료</dt><dd>{f}</dd><dt>유료 리포트</dt><dd>{x}</dd></dl><a class="tx" href="{u}" data-e="home_go">{b}{AR}</a></article>' for t,d,v,f,x,u,b in CD)+'</div></section>'
+CD=[('2027 합격 달력','지원을 몰아서 낼 달과 준비할 달을 나눠 줍니다.',f1,'일주와 성향, 합격운이 강한 첫 달','13개월 전체와 달마다 할 일','/tools/job-saju','내 생일로 확인하기|생년월일만 입력'),
+('인적성 100문제','풀면 바로 채점되고 어디서 점수가 새는지 보입니다.',f2,'100문제와 해설, 영역별 점수','약점 맞춤 4주 계획, 추가 40문제','/aptitude','10문제 풀어 보기|가입 없이 바로 채점'),
+('취업 준비도 진단','40문항에 답하면 다섯 영역 가운데 빈 곳이 드러납니다.',f3,'총점과 약한 영역, 먼저 할 일','문항별 처방과 4주 계획','/diagnosis','내 약점 찾기|40문항, 5~10분'),
+('면접 복기','분위기를 풀이하고, 막힌 답을 쓸 수 있는 문장으로 바꿉니다.',f4,'시그널 해석, 점수, 답 하나 고치기','나머지 막힌 질문의 예시 답과 꼬리 질문','/tools/interview-review','내 답 고쳐 보기|3분이면 끝')]
+sm='<section class="sc"><h2>해 보면 이런 결과가 나옵니다</h2><p class="sub">예시를 눌러 보세요. 시작은 모두 무료이고 가입도 필요 없습니다. 더 자세한 내용만 유료 리포트로 나눴습니다.</p><div class="cd">'+''.join(f'<article>{v}<h3>{t}</h3><p>{d}</p><div class="go"><a class="pill" href="{u}" data-e="home_go">{b.split("|")[0]}{AR}</a><span>{b.split("|")[1]}</span></div><dl><dt>무료</dt><dd>{f}</dd><dt>유료 리포트</dt><dd>{x}</dd></dl></article>' for t,d,v,f,x,u,b in CD)+'</div></section>'
 # 공채
 def gr(rows,span,months,first):
     o=''

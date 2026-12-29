@@ -13,12 +13,14 @@ var pa=D.querySelector('.pa'),ob=D.querySelector('.pa__o');
 if(!rm&&matchMedia('(hover:hover)').matches)pa.addEventListener('pointermove',function(e){var r=pa.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ob.style.transform='perspective(700px) rotateY('+x*18+'deg) rotateX('+y*-14+'deg)';});
 if(ob)ob.style.transition='transform .3s ease-out';pa.addEventListener('pointerleave',function(){ob.style.transform='';});
 /* 결과 예시 */
+/* 예시를 누르면 그 카드의 시작 버튼을 한 번 강조 */
+function hi(x){var p=x.closest('article');p=p&&p.querySelector('.go .pill');if(!p||rm)return;p.classList.remove('hi');void p.offsetWidth;p.classList.add('hi');}
 var used={};function use(n){if(!used[n]){used[n]=1;ev('home_sample',{kind:n});}}
-function group(sel,fn,name){var b=Q(sel);b.forEach(function(x,i){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x);y.classList.toggle('on',y===x);});fn(x,i);use(name);});});}
+function group(sel,fn,name){var b=Q(sel);b.forEach(function(x,i){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x);y.classList.toggle('on',y===x);});fn(x,i);use(name);hi(x);});});}
 var ms=Q('.cl span');group('.ex6 button',function(x){var m=x.dataset.m.split(',');ms.forEach(function(s,i){s.classList.toggle('s',m.indexOf(String(i+1))>=0);});},'calendar');
 group('.bt',function(x){D.querySelector('.f-bar .tip').textContent=x.dataset.t;},'aptitude');
 var ci=Q('.rad circle');group('.rt',function(x,i){ci.forEach(function(c,j){c.classList.toggle('on',i===j);});D.querySelector('.f-rad .tip').textContent=x.dataset.t;},'diagnosis');
-var ca=D.querySelector('.ca'),cb=D.querySelector('.cb');cb.addEventListener('click',function(){var o=ca.classList.toggle('b');ca.textContent=o?ca.dataset.b:ca.dataset.a;cb.textContent=o?'고치기 전 답 보기':'이 답 고쳐 보기';cb.setAttribute('aria-pressed',o);ca.classList.remove('sw');void ca.offsetWidth;ca.classList.add('sw');use('review');});
+var ca=D.querySelector('.ca'),cb=D.querySelector('.cb');cb.addEventListener('click',function(){var o=ca.classList.toggle('b');ca.textContent=o?ca.dataset.b:ca.dataset.a;cb.textContent=o?'고치기 전 답 보기':'이 답 고쳐 보기';cb.setAttribute('aria-pressed',o);ca.classList.remove('sw');void ca.offsetWidth;ca.classList.add('sw');use('review');hi(cb);});
 /* 공채 */
 var g=Q('.gr'),sg=Q('.seg button'),se=D.querySelector('.seg');
 sg.forEach(function(b,i){b.addEventListener('click',function(){se.classList.toggle('r',i===1);sg.forEach(function(x,j){x.setAttribute('aria-pressed',i===j);g[j].classList.toggle('on',i===j);});ev('home_season',{half:i+1});});});
