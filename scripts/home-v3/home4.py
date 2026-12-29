@@ -14,7 +14,7 @@ def birth(k,to,btn,dark=0):
 def head(a,b,p): return f'<h2><span><b>{a}</b></span><span><b>{b}</b></span></h2><p class="st__p">{p}</p>'
 P={
 'wait':head('결과는 못 바꿔도','다음 달은 고른다','생일을 넣으면 2027년에 합격운이 강한 첫 달이 바로 나옵니다. 지원을 몰아서 할 때를 정해 두세요.')+birth('home-wait','/tools/job-saju','내 달력 보기'),
-'exam':head('10초 안에','풀 수 있나요?','누르면 바로 채점하고 풀이를 보여 줍니다. 같은 유형 100문제가 무료입니다.')+f'<div class="gl" data-fq="1"><p class="gl__q">10% 소금물 300g과 20% 소금물 200g을 섞으면 농도는?</p><div class="fn__opts op"><button type="button">12%</button><button type="button">14%</button><button type="button">15%</button><button type="button">16%</button></div><p class="fn__ex" data-ex="소금 70g, 전체 500g이므로 70 ÷ 500 = 14%입니다." aria-live="polite"></p><a class="tx" href="/aptitude" data-e="home_go">100문제 이어서 풀기{AR}</a></div>',
+'exam':head('10초 안에','풀 수 있나요?','누르면 바로 채점하고 풀이를 보여 줍니다. 같은 유형 100문제가 무료입니다.')+f'<div class="gl" data-fq="1"><p class="gl__q">10% 소금물 300g과 20% 소금물 200g을 섞으면 농도는?</p><div class="fn__opts op"><button type="button">12%</button><button type="button">14%</button><button type="button">15%</button><button type="button">16%</button></div><p class="fn__ex" data-ex="소금 70g, 전체 500g이므로 70 ÷ 500 = 14%입니다." aria-live="polite"></p><a class="tx" href="/aptitude" data-e="home_go">100문제 이어서 풀기{AR}</a><a class="tx" href="/gsat" data-e="home_go" style="margin-left:22px">GSAT 모의고사 60분{AR}</a></div>',
 'write':head('열 번 고쳤는데','왜 그대로일까','고칠 곳을 모르면 같은 자리를 맴돕니다. 첫 질문에 답하면 40문항 무료 진단으로 이어집니다.')+'<div class="gl" data-fd="1"><p class="gl__q">내 강점과 약점을 명확하게 설명할 수 있나요?</p><div class="fn__opts op"><button type="button" data-v="5">매우 잘함</button><button type="button" data-v="4">잘함</button><button type="button" data-v="3">보통</button><button type="button" data-v="2">부족</button><button type="button" data-v="1">매우 부족</button></div></div>',
 'after':head('잊기 전에','막힌 질문부터','분위기가 무슨 뜻이었는지 풀어 보고, 막힌 답 하나를 그 자리에서 고칩니다.')+f'<div class="gl gl--s"><p class="gl__q">3분이면 끝나고, 네 영역 점수까지 무료입니다.</p><a class="pill" href="/tools/interview-review" data-e="home_go">오늘 면접 복기하기{AR}</a></div>',
 'leave':head('나가는 건','옮길 달을 정하고','2027년에 이직운이 어느 달에 붙는지 먼저 보고, 서류는 회사에 있을 때 챙기세요.')+birth('home-leave','/tools/new-year-job-luck-2027','이직운 보기')}
@@ -61,7 +61,7 @@ QA=[('서류','서류 결과는 언제 나오나요?','보통 마감 후 1~2주 
 ('면접','면접장에는 몇 분 전에 가야 하나요?','건물 근처에는 20~30분 전, 접수처에는 10분 전이 좋습니다. 30분 넘게 일찍 들어가면 담당자에게 부담이 됩니다.','/blog/interview-arrival-time','면접 당일 도착 시간'),
 ('서류','자소서는 글자수를 얼마나 채우나요?','제한의 80~95%가 안전합니다. 500자 항목이면 400~475자, 1,000자 항목이면 800~950자입니다.','/blog/cover-letter-length','공백 포함 여부와 초과했을 때'),
 ('서류','희망연봉 칸에는 뭐라고 쓰나요?','신입은 "회사 내규에 따름"이 무난합니다. 초임이 정해져 있는 곳이 많아 숫자를 쓸 이득이 적습니다. 경력은 현재 연봉을 기준으로 범위를 적으세요.','/blog/desired-salary-writing','신입·경력 기재 예시'),
-('시험','인적성은 어느 영역부터 해야 하나요?','연습 효과가 가장 큰 영역은 추리입니다. 틀린 문제는 유형끼리 묶어 다시 풀어야 약한 곳이 보입니다.','/blog/aptitude-test-question-types','유형별 예시 문제'),
+('시험','인적성은 어느 영역부터 해야 하나요?','연습 효과가 가장 큰 영역은 추리입니다. 틀린 문제는 유형끼리 묶어 다시 풀어야 약한 곳이 보입니다.','/gsat','GSAT 모의고사 50문항 풀기'),
 ('시험','2027년 한국사 시험은 언제인가요?','2월 13일, 5월 23일, 8월 7일, 10월 16일, 11월 27일 다섯 번입니다. 첫 시험 접수는 1월 12~19일입니다.','/blog/korean-history-exam-2027','회차별 접수일과 발표일'),
 ('퇴사','이직확인서를 회사가 안 내주면요?','요청받은 날부터 10일 안에 회사가 제출해야 합니다. 끝내 내지 않으면 고용센터가 회사에 요구하고, 대체 자료로 실업급여를 먼저 신청할 수 있습니다.','/blog/separation-certificate-guide','고용24에서 처리 조회하는 법'),
 ('퇴사','퇴직증명서는 인터넷으로 떼나요?','일반 회사는 인터넷 발급이 안 되고 전 직장 인사팀에 요청합니다. 퇴직 후 3년 이내면 청구할 수 있고 회사는 거부할 수 없습니다.','/blog/employment-certificate-guide','대체 서류와 양식'),
