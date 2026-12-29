@@ -71,7 +71,7 @@ var orig=window.deepReportHTML;
 function ev(n,p){try{if(typeof gtag!=='undefined')gtag('event',n,p||{});}catch(e){}}
 window.jfGift=function(src){
   ev('fortune_gift_share',{src:src});
-  var u=location.origin+location.pathname+'?utm_source=gift&utm_medium=share&utm_campaign='+src;
+  var u=location.origin+'/tools/job-saju?utm_source=gift&utm_medium=share&utm_campaign='+src;
   var t='2027 합격운 좋은 달, 생년월일만 넣으면 무료로 나와. 너도 봐봐';
   if(navigator.share){navigator.share({title:'2027 취업운',text:t,url:u}).catch(function(){});}
   else if(navigator.clipboard){navigator.clipboard.writeText(t+' '+u).then(function(){alert('링크를 복사했습니다. 카톡에 붙여 넣어 보내세요.');});}
