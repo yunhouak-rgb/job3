@@ -28,41 +28,25 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "근로·서류", "item": "https://jobok.co.kr/labor"}, {"@type": "ListItem", "position": 3, "name": "국민취업지원제도 2027 (구직촉진수당 65만원·1·2유형 차이·탈락 사유)", "item": "https://jobok.co.kr/blog/national-employment-support"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
-  <link rel="stylesheet" href="/assets/blog.bbf5ec26.css" />
+  <link rel="stylesheet" href="/assets/blog.eb28f4fb.css" />
 <style id="post-meta-wrap">.post-header__meta{flex-wrap:wrap;row-gap:4px}.post-updated{color:var(--text-sub)}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-logo">좋은 취업</a>
-    <nav class="site-nav">
-      <a href="/tests">진단·테스트</a>
-      <a href="/aptitude">인적성</a>
-      <a href="/company-analysis">공채·기업</a>
-      <a href="/cover-letter">자소서</a>
-      <a href="/interview">면접</a>
-      <a href="/labor">퇴사·서류</a>
-      <a href="/tools/job-fortune">취업운</a>
-      <a href="/tools">도구</a>
-      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="nav-top" href="/aptitude">인적성</a><a class="nav-top" href="/tools/job-fortune">취업운</a><a class="nav-top" href="/tests">진단</a>
+      <div class="nav-dd"><a href="/career">취업</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/cover-letter">자소서</a></strong><a href="/cover-letter-examples">항목별 자소서 예시</a><a href="/blog/cover-letter-motivation-examples">지원동기 예시</a><a href="/blog/cover-letter-growth-process-guide">성장과정 쓰는 법</a><a href="/blog/cover-letter-length">자소서 분량</a><a href="/tools/checklist">제출 전 자가진단</a></div><div><strong><a href="/interview">면접</a></strong><a href="/daily-question">면접 예상 질문 100개</a><a href="/blog/interview-atmosphere-signal">면접 합격 시그널</a><a href="/blog/final-interview-pass-rate">최종면접 합격률</a><a href="/blog/document-result-notification">서류 결과 발표 시기</a><a href="/tools/interview-review">면접 복기 테스트</a></div><div><strong><a href="/company-analysis">공채·기업</a></strong><a href="/blog/hiring-schedule-2027-first-half">2027 상반기 공채 일정</a><a href="/company/samsung">삼성전자 채용</a><a href="/company/sk-hynix">SK하이닉스 채용</a><a href="/company/hyundai">현대자동차 채용</a><a href="/jobs">기업별 채용 분석</a></div></div></div></div>
+      <div class="nav-dd"><a href="/tools">도구</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/tools#make">만들기</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/career-description">경력기술서</a><a href="/tools/word-count">자소서 글자수 세기</a><a href="/tools/resignation-letter">사직서 양식</a><a href="/tools/employment-certificate">재직·경력증명서 양식</a></div><div><strong><a href="/tools#calc">계산하기</a></strong><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여</a><a href="/tools/severance">퇴직금</a><a href="/tools/annual-leave">연차</a><a href="/tools/career-length">경력 기간</a></div><div><strong><a href="/labor">퇴사·서류</a></strong><a href="/blog/separation-certificate-guide">이직확인서 조회·발급</a><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a><a href="/blog/unemployment-benefit-how-to-apply">실업급여 신청방법</a><a href="/blog/health-insurance-continuation">퇴사 후 건강보험료</a></div></div></div></div>
+      <button class="nav-menu-btn" type="button" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
     </nav>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/tests">진단·테스트</a>
-  <a href="/aptitude">인적성·NCS</a>
-  <a href="/company-analysis">공채·기업</a>
-  <a href="/blog/hiring-schedule-2027-first-half">공채 일정</a>
-  <a href="/cover-letter">자소서</a>
-  <a href="/interview">면접</a>
-  <a href="/labor">퇴사·서류</a>
-  <a href="/tools/job-fortune">2027 취업운</a>
-  <a href="/tools">취업 도구</a>
-  <a href="/diagnosis">무료 진단 시작하기</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><nav class="mm-top" aria-label="모바일 메뉴"><a href="/aptitude">인적성 100제</a><a href="/tools/job-fortune">2027 취업운</a><a href="/tests">진단·테스트</a></nav><nav class="mm-cols" aria-label="분류"><div><strong><a href="/career">취업</a></strong><a href="/cover-letter">자소서</a><a href="/cover-letter-examples">자소서 예시</a><a href="/interview">면접</a><a href="/daily-question">면접 질문</a><a href="/company-analysis">공채·기업</a><a href="/blog/hiring-schedule-2027-first-half">2027 공채 일정</a></div><div><strong><a href="/tools">도구</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/word-count">글자수 세기</a><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여 계산</a><a href="/labor">퇴사·서류</a><a href="/blog/separation-certificate-guide">이직확인서</a></div></nav></div>
 
 
 
@@ -79,22 +63,9 @@
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-national-employment-support-1.webp" alt="국민취업지원제도 2027" loading="lazy" width="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">국민취업지원제도 2027 — 구직촉진수당 65만원·1·2유형 차이·탈락 사유</figcaption></figure>
 
 <p>취업 준비가 길어지면 생활비가 문제가 됩니다. 국민취업지원제도는 이때 쓸 수 있는 제도인데, "신청했다가 떨어졌다"는 경우가 의외로 많습니다. 혜택보다 <strong>어디서 걸리는지</strong>를 먼저 알아야 헛걸음을 줄일 수 있어서, 탈락 사유를 중심으로 정리했습니다.</p>
-<div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">
-  <div style="font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:12px;">📑 목차</div>
-  <ol style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.9;color:var(--text-sub);">
-    <li>Ⅰ유형과 Ⅱ유형, 무엇이 다른가</li>
-    <li>청년이라면 — 취업 경험이 없어도 됩니다</li>
-    <li>탈락 사유 — 여기서 걸립니다</li>
-    <li>전역 예정이라면 — 사전 신청이 유리합니다</li>
-    <li>알바를 하면서 받을 수 있나</li>
-    <li>취업 후에도 받을 수 있는 것</li>
-    <li>신청 절차</li>
-    <li>2027년 달라지는 것</li>
-    <li>확인은 공식 창구에서</li>
-  </ol>
-</div>
-<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 268" width="100%" role="img" aria-label="취업 후에도 받을 수 있는 것" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">취업 후에도 받을 수 있는 것</text><rect x="0" y="38" width="400" height="48" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="62" r="13" fill="#c9a227"/><text x="24" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">취업성공수당</text><rect x="0" y="96" width="400" height="48" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="120" r="13" fill="#c9a227"/><text x="24" y="125" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="126" font-size="17" font-weight="800" fill="#1a1a1a">사후관리</text><rect x="0" y="154" width="400" height="110" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="209" r="13" fill="#c9a227"/><text x="24" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="184" font-size="17" font-weight="800" fill="#1a1a1a">기간 연장</text><text x="48" y="207" font-size="14.5" fill="#555">취업지원 서비스는 1년간 제공되며,</text><text x="48" y="227" font-size="14.5" fill="#555">희망하면 6개월 범위에서 연장할 수</text><text x="48" y="247" font-size="14.5" fill="#555">있습니다</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「취업 후에도 받을 수 있는 것」 내용을 한눈에 정리했습니다.</figcaption></figure>
-<h2>1. Ⅰ유형과 Ⅱ유형, 무엇이 다른가</h2>
+<nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">Ⅰ유형과 Ⅱ유형, 무엇이 다른가</a></li><li><a href="#s2">청년이라면 — 취업 경험이 없어도 됩니다</a></li><li><a href="#s3">탈락 사유 — 여기서 걸립니다</a></li><li><a href="#s4">전역 예정이라면 — 사전 신청이 유리합니다</a></li><li><a href="#s5">알바를 하면서 받을 수 있나</a></li><li><a href="#s6">취업 후에도 받을 수 있는 것</a></li><li><a href="#s7">신청 절차</a></li><li><a href="#s8">2027년 달라지는 것</a></li><li><a href="#s9">확인은 공식 창구에서</a></li></ol></nav>
+<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 268" width="100%" role="img" aria-label="취업 후에도 받을 수 있는 것" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">취업 후에도 받을 수 있는 것</text><rect x="0" y="38" width="400" height="48" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="62" r="13" fill="#1F3BFF"/><text x="24" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">취업성공수당</text><rect x="0" y="96" width="400" height="48" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="120" r="13" fill="#1F3BFF"/><text x="24" y="125" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="126" font-size="17" font-weight="800" fill="#1a1a1a">사후관리</text><rect x="0" y="154" width="400" height="110" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="209" r="13" fill="#1F3BFF"/><text x="24" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="184" font-size="17" font-weight="800" fill="#1a1a1a">기간 연장</text><text x="48" y="207" font-size="14.5" fill="#555">취업지원 서비스는 1년간 제공되며,</text><text x="48" y="227" font-size="14.5" fill="#555">희망하면 6개월 범위에서 연장할 수</text><text x="48" y="247" font-size="14.5" fill="#555">있습니다</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「취업 후에도 받을 수 있는 것」 내용을 한눈에 정리했습니다.</figcaption></figure>
+<h2 id="s1">1. Ⅰ유형과 Ⅱ유형, 무엇이 다른가</h2>
 <p>가장 큰 차이는 <strong>현금 수당의 유무</strong>입니다.</p>
 <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
 <tr><th style="text-align:left;padding:9px 0;border-bottom:2px solid var(--black);"></th><th style="text-align:left;padding:9px 0;border-bottom:2px solid var(--black);">Ⅰ유형</th><th style="text-align:left;padding:9px 0;border-bottom:2px solid var(--black);">Ⅱ유형</th></tr>
@@ -109,7 +80,7 @@
 
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-national-employment-support-2.webp" alt="국민취업지원제도 2027 핵심 정리" loading="lazy" width="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">국민취업지원제도 2027 핵심 정리</figcaption></figure>
-<h2>2. 청년이라면 — 취업 경험이 없어도 됩니다</h2>
+<h2 id="s2">2. 청년이라면 — 취업 경험이 없어도 됩니다</h2>
 <p>가장 많이 오해하는 부분입니다. Ⅰ유형에는 두 경로가 있습니다.</p>
 <ul>
 <li><strong>요건심사형</strong> — 중위소득 60% 이하, 재산 4억 원 이하, <strong>최근 2년 내 100일(또는 800시간) 이상 취업 경험</strong></li>
@@ -119,7 +90,8 @@
 <p>또 <strong>대학교 마지막 학기 재학생</strong>도 졸업 전에 신청할 수 있습니다.</p>
 
 <div data-cp-top="1" style="margin:22px 0;padding:16px 16px 12px;border-radius:16px;background:linear-gradient(135deg,#fff7f4,#fffaf6);border:1px solid #f7e1da;"><div style="font-size:.76rem;font-weight:800;color:#e52528;letter-spacing:.02em;margin-bottom:4px;">🛒 재취업·자격증 준비</div><div style="font-size:.9rem;line-height:1.7;color:var(--text-sub);margin-bottom:8px;">공백 기간에 자격증 하나를 더하는 사람이 많습니다. 2027년 개정에 맞춘 교재로 고르세요.</div><div><a href="https://link.coupang.com/a/jeqZUlPuIm" target="_blank" rel="sponsored nofollow noopener" data-cpk="comp2-2027-yigijuk" onclick="if(typeof gtag!=='undefined')gtag('event','cp_click',{item:'comp2-2027-yigijuk',page:location.pathname,pos:'chip'});" style="display:inline-flex;align-items:center;gap:4px;margin:4px 6px 4px 0;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #f0d4cc;color:#1f1f1f;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 1px 3px rgba(229,37,40,.08);">컴활 2급 2027<span style="color:#e52528;font-weight:900;">›</span></a><a href="https://link.coupang.com/a/jeq0Eymo3x" target="_blank" rel="sponsored nofollow noopener" data-cpk="comp1-2027-yigijuk" onclick="if(typeof gtag!=='undefined')gtag('event','cp_click',{item:'comp1-2027-yigijuk',page:location.pathname,pos:'chip'});" style="display:inline-flex;align-items:center;gap:4px;margin:4px 6px 4px 0;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #f0d4cc;color:#1f1f1f;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 1px 3px rgba(229,37,40,.08);">컴활 1급 2027<span style="color:#e52528;font-weight:900;">›</span></a><a href="https://link.coupang.com/a/jenIioEC8y" target="_blank" rel="sponsored nofollow noopener" data-cpk="history-gongbu" onclick="if(typeof gtag!=='undefined')gtag('event','cp_click',{item:'history-gongbu',page:location.pathname,pos:'chip'});" style="display:inline-flex;align-items:center;gap:4px;margin:4px 6px 4px 0;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #f0d4cc;color:#1f1f1f;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 1px 3px rgba(229,37,40,.08);">한능검 2027<span style="color:#e52528;font-weight:900;">›</span></a></div><div style="font-size:.7rem;color:var(--text-muted,#999);margin-top:6px;">쿠팡 파트너스 링크 · 구매 시 일정액의 수수료를 받습니다</div></div>
-<h2>3. 탈락 사유 — 여기서 걸립니다</h2>
+<aside class="fn" id="jb-fn" data-k="apply"><p class="fn__t">지원서를 몰아 넣을 달,<br>먼저 정해 두세요</p><p>2027년에 합격운이 강한 달이 몇 번인지, 첫 번째는 언제인지 무료로 나옵니다.</p><form data-fn="apply" action="/tools/job-saju" novalidate><label>생년월일 8자리 (양력)<span class="fn__row" style="margin-top:8px"><input type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="예: 19990512"><button class="fn__go" type="submit">무료로 보기</button></span></label><p class="fn__err" role="alert"></p></form><p class="fn__note">재미로 보는 콘텐츠이며 결과를 예측하지 않습니다. 입력한 생일은 서버로 보내지 않습니다.</p></aside>
+<h2 id="s3">3. 탈락 사유 — 여기서 걸립니다</h2>
 <p>혜택보다 이걸 먼저 확인하세요. <strong>참여할 수 없는 경우</strong>가 정해져 있습니다.</p>
 <h3>① 실업급여를 받고 있거나 끝난 지 6개월이 안 됐다</h3>
 <p>가장 흔한 탈락 사유입니다. <strong>실업급여와 구직촉진수당은 중복 수급이 안 됩니다.</strong> 실업급여 수급이 완전히 끝나고 <strong>6개월이 지나야</strong> Ⅰ유형 신청이 가능합니다.</p>
@@ -135,12 +107,12 @@
 <h3>⑥ 생계급여 수급자</h3>
 <p>Ⅰ유형은 안 되지만 <strong>Ⅱ유형에는 참여 가능</strong>합니다.</p>
 
-<h2>4. 전역 예정이라면 — 사전 신청이 유리합니다</h2>
+<h2 id="s4">4. 전역 예정이라면 — 사전 신청이 유리합니다</h2>
 <p>잘 알려지지 않은 부분입니다. <strong>소집해제(전역) 예정일로부터 2개월 전부터</strong> 청년 특례로 사전 신청을 할 수 있습니다.</p>
 <p>이게 왜 중요하냐면, 신청 후 <strong>접수 → 상담 → 취업활동계획(IAP) 수립</strong>까지 몇 주가 걸리기 때문입니다. 전역하고 나서 신청하면 그 기간 동안 수당 없이 지내야 합니다.</p>
 <p><strong>전역일 2개월 전에 미리 신청해두면 소득 공백을 줄일 수 있습니다.</strong> 해당된다면 날짜를 챙기세요.</p>
 
-<h2>5. 알바를 하면서 받을 수 있나</h2>
+<h2 id="s5">5. 알바를 하면서 받을 수 있나</h2>
 <p>가능합니다. 다만 <strong>소득 신고가 필수</strong>이고 기준이 있습니다.</p>
 <ul>
 <li>월 소득이 <strong>구직촉진수당 지급액을 넘으면</strong> 그달 수당이 지급되지 않을 수 있습니다.</li>
@@ -150,7 +122,7 @@
 </ul>
 <div class="answer-box" style="margin:18px 0;"><b>주의</b> 구직촉진수당의 <strong>지급 중단 횟수가 3회가 되면</strong> 마지막 중단일 기준으로 남은 수급권이 소멸될 수 있습니다. 소득 신고를 빠뜨리거나 활동 이행을 놓치면 손해가 큽니다.</div>
 
-<h2>6. 취업 후에도 받을 수 있는 것</h2>
+<h2 id="s6">6. 취업 후에도 받을 수 있는 것</h2>
 <p>제도가 끝나도 지원이 남아 있습니다.</p>
 <ul>
 <li><strong>취업성공수당</strong> — 취업에 성공하고 근속하면 <strong>최대 150만 원</strong>을 별도로 받습니다. 근속 기간에 따라 나눠 지급됩니다.</li>
@@ -158,7 +130,7 @@
 <li><strong>기간 연장</strong> — 취업지원 서비스는 1년간 제공되며, 희망하면 <strong>6개월 범위에서 연장</strong>할 수 있습니다.</li>
 </ul>
 
-<h2>7. 신청 절차</h2>
+<h2 id="s7">7. 신청 절차</h2>
 <ul>
 <li><strong>1단계</strong> — <strong>고용24(work24.go.kr)</strong>에 회원가입하고 <strong>이력서 등록 + 구직등록</strong>을 먼저 완료합니다. <strong>이 단계를 빠뜨리면 신청 자체가 안 됩니다.</strong></li>
 <li><strong>2단계</strong> — 같은 사이트에서 '국민취업지원제도 참여 신청'을 선택합니다. 온라인이 어려우면 <strong>거주지 관할 고용센터 방문</strong>도 가능합니다.</li>
@@ -168,7 +140,7 @@
 </ul>
 <p><strong>연중 상시 신청</strong>이 가능합니다. 다만 심사와 상담에 시간이 걸리므로 <strong>필요한 시점보다 미리</strong> 신청하는 편이 낫습니다.</p>
 
-<h2>8. 2027년 달라지는 것</h2>
+<h2 id="s8">8. 2027년 달라지는 것</h2>
 <p>2027년 예산이 확정되고, 고용노동부가 2026년 12월 17일 고용정책심의회에서 구직촉진수당 인상안을 의결했습니다.</p>
 <ul>
 <li><strong>구직촉진수당 월 65만 원</strong> — 2027년 1월부터 월 60만 원에서 65만 원으로 오릅니다. 6개월을 모두 받으면 최대 390만 원입니다.</li>
@@ -176,7 +148,7 @@
 <li><strong>청년 첫취업지원제도(K-유스개런티) 신설</strong> — 취업 경험이 없는 청년도 구직촉진수당과 진로 탐색·일경험·훈련 연계 같은 취업지원 서비스를 받을 수 있도록 별도 제도가 생깁니다. 구직촉진수당 금액은 같은 65만 원이 적용됩니다.</li>
 </ul>
 <p>청년 첫취업지원제도의 세부 신청 요건과 시작 시기는 고용노동부 세부 공고가 나오면 이 글에 반영합니다. 2028년 70만 원 인상은 아직 추진 단계입니다. 자발적 퇴사 청년의 실업급여는 <a href="/blog/youth-voluntary-resignation-benefit" style="color:var(--gold);font-weight:600;">자발적 퇴사 실업급여 추진</a>에서 정리했습니다.</p>
-<h2>9. 확인은 공식 창구에서</h2>
+<h2 id="s9">9. 확인은 공식 창구에서</h2>
 <p>이 글은 2026년 8월 기준 공개 자료를 정리한 참고용입니다. <strong>소득 기준과 세부 요건은 매년 바뀌고, 본인의 자격 판단은 심사를 거쳐야</strong> 알 수 있습니다.</p>
 <ul>
 <li><strong>고용24(work24.go.kr)</strong> — 신청 및 자격 안내</li>
@@ -201,17 +173,14 @@
 <p>가능하지만 소득 신고가 필수입니다. 월 소득이 수당 지급액을 넘으면 그달 수당이 지급되지 않을 수 있고, 일정 금액 이상이면 중단되거나 감액됩니다. 지급 중단이 3회가 되면 남은 수급권이 소멸될 수 있습니다.</p>
 <h3>Q. 학원에 다니면서 신청할 수 있나요?</h3>
 <p>상급학교 진학이나 전문자격증 취득을 목적으로 학교에 재학 중이거나 학원에서 수강 중이면 참여할 수 없습니다. 공무원 시험이나 자격증 학원을 다니는 경우 해당될 수 있습니다.</p>
-<div class="inline-tool-box" style="background:var(--gray-50);border-radius:var(--radius);padding:20px 22px;margin:28px 0;">
-  <div style="font-size:.8rem;font-weight:700;color:var(--text-sub);margin-bottom:10px;">✦ 이 글과 함께 쓰면 좋은 무료 도구</div>
-<a href="/tools/checklist" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 자소서 자가진단 체크리스트</a>
-<a href="/tools/word-count" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 글자수 세기</a>
-</div>
-<div class="hub-banner"><div><div class="hub-banner__label">채용공고 & 기업분석</div><div class="hub-banner__title">주요 기업 채용 분석 + 원티드 공고</div></div><a href="/jobs" class="btn btn--gold">바로가기 →</a></div>
-<div class="chip-row" style="margin:28px 0;padding:18px 20px;background:var(--gray-50,#fafaf7);border-radius:12px;"><div style="font-size:.85rem;font-weight:800;margin-bottom:8px;">✦ 함께 보면 좋은 글·도구</div><a href="/tools/minimum-wage" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 최저임금·시급 계산기</a></div>
-<div class="related-posts">관련 글 → <a href="/blog/tomorrow-learning-card" style="color:var(--gold);font-weight:600;">국민내일배움카드</a> · <a href="/blog/youth-voluntary-resignation-benefit" style="color:var(--gold);font-weight:600;">자발적 퇴사 실업급여 추진</a> · <a href="/blog/interview-suit-rental" style="color:var(--gold);font-weight:600;">면접 정장 무료 대여</a> · <a href="/blog/seoul-free-study-space" style="color:var(--gold);font-weight:600;">무료 스터디룸·면접실</a> · <a href="/blog/youth-job-support-money-2026" style="color:var(--gold);font-weight:600;">취준생이 받을 수 있는 돈</a> · <a href="/blog/recommended-resignation-guide" style="color:var(--gold);font-weight:600;">권고사직 대응</a> · <a href="/tools/unemployment-benefit" style="color:var(--gold);font-weight:600;">실업급여 계산기</a> · <a href="/blog/public-job-support-news-2026" style="color:var(--gold);font-weight:600;">2026 정부 일자리 지원 사업 총정리</a> · <a href="/blog/youth-employment-support-2026" style="color:var(--gold);font-weight:600;">2026 청년 취업 지원 정책 총정리</a></div>
-<div class="related-posts"><div class="container"><h3 style="font-size:1rem;font-weight:900;margin-bottom:14px;">함께 읽으면 좋은 글</h3><ul style="list-style:none;padding:0;margin:0;"><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/civil-servant-cover-letter" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공무원 자소서 쓰는 법 (지원동기·성장과정 예시 + 직렬별 전략)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/civil-servant-motivation-examples" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공무원 지원동기 예시 (직렬별 6종 · 지방직 작성법)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/cover-letter-public-service" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공기업 자소서 쓰는 법 (NCS 기반 완벽 가이드)</a></li></ul></div></div>
+
+
+
+
+
     <div style="margin:40px 0 72px;">  </div></div>
-  </div></div>
+  <div class="related-posts"><section class="next"><h2>이어서 볼 글과 도구</h2><ul><li><a href="/blog/tomorrow-learning-card">국민내일배움카드</a></li><li><a href="/blog/youth-voluntary-resignation-benefit">자발적 퇴사 실업급여 추진</a></li><li><a href="/blog/interview-suit-rental">면접 정장 무료 대여</a></li><li><a href="/blog/seoul-free-study-space">무료 스터디룸·면접실</a></li><li><a href="/blog/youth-job-support-money-2026">취준생이 받을 수 있는 돈</a></li><li><a href="/blog/recommended-resignation-guide">권고사직 대응</a></li><li><a href="/tools/unemployment-benefit">실업급여 계산기</a></li><li><a href="/blog/public-job-support-news-2026">2026 정부 일자리 지원 사업 총정리</a></li></ul><details><summary>4개 더 보기</summary><ul><li><a href="/blog/youth-employment-support-2026">2026 청년 취업 지원 정책 총정리</a></li><li><a href="/tools/checklist">자소서 자가진단 체크리스트</a></li><li><a href="/tools/word-count">글자수 세기</a></li><li><a href="/tools/minimum-wage">최저임금·시급 계산기</a></li></ul></details></section></div>
+</div></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -220,8 +189,8 @@
         <div class="footer__brand">좋은 취업</div>
         <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
       </div>
-      <nav class="footer__nav">
-        <a href="/">홈</a><a href="/tests">진단·테스트</a><a href="/aptitude">인적성</a><a href="/company-analysis">공채·기업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/tools">도구</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      <nav class="footer__nav" aria-label="하단 메뉴">
+        <a href="/aptitude">인적성</a><a href="/tools/job-fortune">취업운</a><a href="/tests">진단</a><a href="/career">취업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/company-analysis">공채·기업</a><a href="/tools">도구</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
       </nav>
     </div>
     <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>
@@ -258,5 +227,6 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
 
 
 
+<script src="/assets/funnel.ac9bb88e.js" defer></script>
 </body>
 </html>

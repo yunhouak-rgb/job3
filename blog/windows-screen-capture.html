@@ -28,41 +28,25 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "기업이해", "item": "https://jobok.co.kr/company-analysis"}, {"@type": "ListItem", "position": 3, "name": "윈도우 캡처 단축키 정리 (Win+Shift+S 부분 캡처·저장 위치·안될 때)", "item": "https://jobok.co.kr/blog/windows-screen-capture"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
-  <link rel="stylesheet" href="/assets/blog.bbf5ec26.css" />
+  <link rel="stylesheet" href="/assets/blog.eb28f4fb.css" />
 <style id="post-meta-wrap">.post-header__meta{flex-wrap:wrap;row-gap:4px}.post-updated{color:var(--text-sub)}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-logo">좋은 취업</a>
-    <nav class="site-nav">
-      <a href="/tests">진단·테스트</a>
-      <a href="/aptitude">인적성</a>
-      <a href="/company-analysis">공채·기업</a>
-      <a href="/cover-letter">자소서</a>
-      <a href="/interview">면접</a>
-      <a href="/labor">퇴사·서류</a>
-      <a href="/tools/job-fortune">취업운</a>
-      <a href="/tools">도구</a>
-      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="nav-top" href="/aptitude">인적성</a><a class="nav-top" href="/tools/job-fortune">취업운</a><a class="nav-top" href="/tests">진단</a>
+      <div class="nav-dd"><a href="/career">취업</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/cover-letter">자소서</a></strong><a href="/cover-letter-examples">항목별 자소서 예시</a><a href="/blog/cover-letter-motivation-examples">지원동기 예시</a><a href="/blog/cover-letter-growth-process-guide">성장과정 쓰는 법</a><a href="/blog/cover-letter-length">자소서 분량</a><a href="/tools/checklist">제출 전 자가진단</a></div><div><strong><a href="/interview">면접</a></strong><a href="/daily-question">면접 예상 질문 100개</a><a href="/blog/interview-atmosphere-signal">면접 합격 시그널</a><a href="/blog/final-interview-pass-rate">최종면접 합격률</a><a href="/blog/document-result-notification">서류 결과 발표 시기</a><a href="/tools/interview-review">면접 복기 테스트</a></div><div><strong><a href="/company-analysis">공채·기업</a></strong><a href="/blog/hiring-schedule-2027-first-half">2027 상반기 공채 일정</a><a href="/company/samsung">삼성전자 채용</a><a href="/company/sk-hynix">SK하이닉스 채용</a><a href="/company/hyundai">현대자동차 채용</a><a href="/jobs">기업별 채용 분석</a></div></div></div></div>
+      <div class="nav-dd"><a href="/tools">도구</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/tools#make">만들기</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/career-description">경력기술서</a><a href="/tools/word-count">자소서 글자수 세기</a><a href="/tools/resignation-letter">사직서 양식</a><a href="/tools/employment-certificate">재직·경력증명서 양식</a></div><div><strong><a href="/tools#calc">계산하기</a></strong><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여</a><a href="/tools/severance">퇴직금</a><a href="/tools/annual-leave">연차</a><a href="/tools/career-length">경력 기간</a></div><div><strong><a href="/labor">퇴사·서류</a></strong><a href="/blog/separation-certificate-guide">이직확인서 조회·발급</a><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a><a href="/blog/unemployment-benefit-how-to-apply">실업급여 신청방법</a><a href="/blog/health-insurance-continuation">퇴사 후 건강보험료</a></div></div></div></div>
+      <button class="nav-menu-btn" type="button" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
     </nav>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/tests">진단·테스트</a>
-  <a href="/aptitude">인적성·NCS</a>
-  <a href="/company-analysis">공채·기업</a>
-  <a href="/blog/hiring-schedule-2027-first-half">공채 일정</a>
-  <a href="/cover-letter">자소서</a>
-  <a href="/interview">면접</a>
-  <a href="/labor">퇴사·서류</a>
-  <a href="/tools/job-fortune">2027 취업운</a>
-  <a href="/tools">취업 도구</a>
-  <a href="/diagnosis">무료 진단 시작하기</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><nav class="mm-top" aria-label="모바일 메뉴"><a href="/aptitude">인적성 100제</a><a href="/tools/job-fortune">2027 취업운</a><a href="/tests">진단·테스트</a></nav><nav class="mm-cols" aria-label="분류"><div><strong><a href="/career">취업</a></strong><a href="/cover-letter">자소서</a><a href="/cover-letter-examples">자소서 예시</a><a href="/interview">면접</a><a href="/daily-question">면접 질문</a><a href="/company-analysis">공채·기업</a><a href="/blog/hiring-schedule-2027-first-half">2027 공채 일정</a></div><div><strong><a href="/tools">도구</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/word-count">글자수 세기</a><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여 계산</a><a href="/labor">퇴사·서류</a><a href="/blog/separation-certificate-guide">이직확인서</a></div></nav></div>
 
 
 
@@ -78,18 +62,9 @@
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-windows-screen-capture-1.webp" alt="윈도우 캡처 단축키 정리" loading="eager" fetchpriority="high" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">윈도우 캡처 단축키 정리 — Win+Shift+S 부분 캡처·저장 위치·안될 때</figcaption></figure>
 
 <p>보고서에 화면을 붙이거나 오류 화면을 IT 담당에게 보낼 때 매일 쓰는 기능입니다. 단축키별 차이와 저장 위치, 캡처가 안 될 때 확인할 것을 정리했습니다.</p>
-<div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">
-  <div style="font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:12px;">📑 목차</div>
-  <ol style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.9;color:var(--text-sub);">
-    <li>단축키 한눈에 보기</li>
-    <li>Win+Shift+S 부분 캡처 쓰는 법</li>
-    <li>캡처 이미지 저장 위치</li>
-    <li>창만 캡처·화면 녹화</li>
-    <li>캡처가 안 될 때</li>
-  </ol>
-</div>
-<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 492" width="100%" role="img" aria-label="윈도우 캡처 단축키" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">윈도우 캡처 단축키</text><rect x="0" y="38" width="400" height="70" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="73" r="13" fill="#c9a227"/><text x="24" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">Win + Shift + S</text><text x="48" y="91" font-size="14.5" fill="#555">원하는 영역만 캡처 → 클립보드</text><rect x="0" y="118" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="163" r="13" fill="#c9a227"/><text x="24" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="148" font-size="17" font-weight="800" fill="#1a1a1a">Win + PrtSc</text><text x="48" y="171" font-size="14.5" fill="#555">전체 화면 → 사진\스크린샷 폴더 자동</text><text x="48" y="191" font-size="14.5" fill="#555">저장</text><rect x="0" y="218" width="400" height="70" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="253" r="13" fill="#c9a227"/><text x="24" y="258" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="248" font-size="17" font-weight="800" fill="#1a1a1a">Alt + PrtSc</text><text x="48" y="271" font-size="14.5" fill="#555">지금 활성 창만 → 클립보드</text><rect x="0" y="298" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="343" r="13" fill="#c9a227"/><text x="24" y="348" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">4</text><text x="48" y="328" font-size="17" font-weight="800" fill="#1a1a1a">PrtSc</text><text x="48" y="351" font-size="14.5" fill="#555">전체 화면 복사 또는 캡처 도구 (설정에</text><text x="48" y="371" font-size="14.5" fill="#555">따라)</text><rect x="0" y="398" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="443" r="13" fill="#c9a227"/><text x="24" y="448" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">5</text><text x="48" y="428" font-size="17" font-weight="800" fill="#1a1a1a">Win + Shift + R</text><text x="48" y="451" font-size="14.5" fill="#555">화면 녹화 (Windows 11 캡처</text><text x="48" y="471" font-size="14.5" fill="#555">도구)</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">노트북은 PrtSc가 Fn 키와 같이 눌러야 동작하는 경우가 있습니다.</figcaption></figure>
-<h2>1. 윈도우 캡처 단축키 한눈에 보기</h2>
+<nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">단축키 한눈에 보기</a></li><li>Win+Shift+S 부분 캡처 쓰는 법</li><li>캡처 이미지 저장 위치</li><li><a href="#s4">창만 캡처·화면 녹화</a></li><li><a href="#s5">캡처가 안 될 때</a></li></ol></nav>
+<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 492" width="100%" role="img" aria-label="윈도우 캡처 단축키" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">윈도우 캡처 단축키</text><rect x="0" y="38" width="400" height="70" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="73" r="13" fill="#1F3BFF"/><text x="24" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">Win + Shift + S</text><text x="48" y="91" font-size="14.5" fill="#555">원하는 영역만 캡처 → 클립보드</text><rect x="0" y="118" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="163" r="13" fill="#1F3BFF"/><text x="24" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="148" font-size="17" font-weight="800" fill="#1a1a1a">Win + PrtSc</text><text x="48" y="171" font-size="14.5" fill="#555">전체 화면 → 사진\스크린샷 폴더 자동</text><text x="48" y="191" font-size="14.5" fill="#555">저장</text><rect x="0" y="218" width="400" height="70" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="253" r="13" fill="#1F3BFF"/><text x="24" y="258" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="248" font-size="17" font-weight="800" fill="#1a1a1a">Alt + PrtSc</text><text x="48" y="271" font-size="14.5" fill="#555">지금 활성 창만 → 클립보드</text><rect x="0" y="298" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="343" r="13" fill="#1F3BFF"/><text x="24" y="348" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">4</text><text x="48" y="328" font-size="17" font-weight="800" fill="#1a1a1a">PrtSc</text><text x="48" y="351" font-size="14.5" fill="#555">전체 화면 복사 또는 캡처 도구 (설정에</text><text x="48" y="371" font-size="14.5" fill="#555">따라)</text><rect x="0" y="398" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="443" r="13" fill="#1F3BFF"/><text x="24" y="448" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">5</text><text x="48" y="428" font-size="17" font-weight="800" fill="#1a1a1a">Win + Shift + R</text><text x="48" y="451" font-size="14.5" fill="#555">화면 녹화 (Windows 11 캡처</text><text x="48" y="471" font-size="14.5" fill="#555">도구)</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">노트북은 PrtSc가 Fn 키와 같이 눌러야 동작하는 경우가 있습니다.</figcaption></figure>
+<h2 id="s1">1. 윈도우 캡처 단축키 한눈에 보기</h2>
 <div style="overflow-x:auto;margin:16px 0;"><table style="border-collapse:collapse;font-size:.88rem;min-width:460px;">
 <tr><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">단축키</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">캡처 범위</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">결과</th></tr>
 <tr><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">Win+Shift+S</td><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">영역·창·전체 선택</td><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">클립보드 + 캡처 도구 알림</td></tr>
@@ -117,10 +92,10 @@
 </ul>
 <p>Windows 11 캡처 도구는 설정에 따라 캡처한 이미지를 자동 저장하기도 하니, 캡처 도구 설정에서 저장 옵션을 확인하세요.</p>
 
-<h2>4. 창만 캡처·화면 녹화는?</h2>
+<h2 id="s4">4. 창만 캡처·화면 녹화는?</h2>
 <p><strong>Alt+PrtSc</strong>는 지금 선택된 창만 클립보드에 복사합니다. 모니터를 두 대 쓸 때 한쪽 화면 전체가 찍히는 걸 피하기 좋습니다(<a href="/blog/dual-monitor-setup" style="color:var(--gold);font-weight:600;">모니터 2대 연결방법</a> 참고). 동작을 보여줘야 할 때는 <strong>Windows 로고 키+Shift+R</strong>로 캡처 도구 녹화를 시작하고 영역을 지정합니다.</p>
 
-<h2>5. 캡처가 안 될 때</h2>
+<h2 id="s5">5. 캡처가 안 될 때</h2>
 <ul>
 <li><strong>노트북 PrtSc가 반응 없음</strong>: PrtSc가 다른 기능과 같은 키에 있으면 <strong>Fn</strong>을 같이 눌러야 합니다.</li>
 <li><strong>Win+Shift+S가 안 먹힘</strong>: 시작 메뉴에서 '캡처 도구'를 검색해 직접 실행해 봅니다. 앱이 열리지 않으면 Windows 업데이트 후 재시작합니다.</li>
@@ -128,18 +103,14 @@
 </ul>
 <p>단축키를 더 익히고 싶다면 <a href="/blog/excel-shortcuts" style="color:var(--gold);font-weight:600;">엑셀 단축키 정리표</a>도 함께 보세요.</p>
 <div class="src-box" style="margin:30px 0;padding:18px 20px;border:1.5px solid var(--gray-200);border-radius:12px;"><div style="font-size:.95rem;font-weight:900;color:var(--black);margin-bottom:6px;">출처</div><ul style="margin:0;padding-left:18px;font-size:.88rem;line-height:1.7;color:var(--text-sub);"><li style="margin:6px 0;"><a href="https://support.microsoft.com/ko-kr/office/%EC%B0%BD-%EB%98%90%EB%8A%94-%ED%99%94%EB%A9%B4-%EB%82%B4%EC%9A%A9-%EB%B3%B5%EC%82%AC-98c41969-51e5-45e1-be36-fb9381b32bb7" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none;">Microsoft 지원 「창 또는 화면 내용 복사」</a> — Windows 로고 키+Shift+S, 캡처 도구</li><li style="margin:6px 0;"><a href="https://support.microsoft.com/kb/173884" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none;">Microsoft 지원 「캡처 도구 사용」</a> — 캡처 도구 여는 방법, Ctrl+C 복사, Ctrl+S 저장, 지연 캡처</li><li style="margin:6px 0;"><a href="https://www.samsungsvc.co.kr/solution/40959" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none;">삼성전자서비스 화면 캡처 안내</a> — Win+PrtSc 스크린샷 폴더 저장, 노트북 Fn 키</li><li style="margin:6px 0;"><a href="https://support.microsoft.com/ko-KR/surface/cover-keyboard/take-a-screenshot-or-record-your-screen-on-surface" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none;">Microsoft 지원 「Surface에서 스크린샷·화면 녹화」</a> — Windows 로고 키+Shift+R 화면 녹화</li></ul></div>
-<div class="inline-tool-box" style="background:var(--gray-50);border-radius:var(--radius);padding:20px 22px;margin:28px 0;">
-  <div style="font-size:.8rem;font-weight:700;color:var(--text-sub);margin-bottom:10px;">✦ 이 글과 함께 쓰면 좋은 무료 도구</div>
-<a href="/tools/work-log" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 업무일지 양식</a>
-<a href="/tools/meeting-minutes" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 회의록 양식</a>
-<a href="/tools/trip-report" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 출장보고서 양식</a>
-</div>
-<div class="hub-banner"><div><div class="hub-banner__label">채용공고 & 기업분석</div><div class="hub-banner__title">주요 기업 채용 분석 + 원티드 공고</div></div><a href="/jobs" class="btn btn--gold">바로가기 →</a></div>
-<div class="chip-row" style="margin:28px 0;padding:18px 20px;background:var(--gray-50,#fafaf7);border-radius:12px;"><div style="font-size:.85rem;font-weight:800;margin-bottom:8px;">✦ 함께 보면 좋은 글·도구</div><a href="/tools/minimum-wage" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 최저임금·시급 계산기</a></div>
-<div class="related-posts">관련 글 → <a href="/blog/pdf-page-delete-split" style="color:var(--gold);font-weight:600;">PDF 페이지 삭제·분할</a> · <a href="/blog/pdf-size-reduce" style="color:var(--gold);font-weight:600;">PDF 용량 줄이기</a> · <a href="/tools/pdf-merge" style="color:var(--gold);font-weight:600;">PDF 합치기(업로드 없음)</a> · <a href="/blog/excel-shortcuts" style="color:var(--gold);font-weight:600;">엑셀 단축키 정리표</a> · <a href="/blog/dual-monitor-setup" style="color:var(--gold);font-weight:600;">모니터 2대 연결방법</a> · <a href="/blog/printer-offline-fix" style="color:var(--gold);font-weight:600;">프린터 오프라인 해결</a></div>
-<div class="related-posts"><div class="container"><h3 style="font-size:1rem;font-weight:900;margin-bottom:14px;">함께 읽으면 좋은 글</h3><ul style="list-style:none;padding:0;margin:0;"><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/excel-shortcuts" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">엑셀 단축키 정리표 (실무에서 매일 쓰는 40개)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/dual-monitor-setup" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">모니터 2대 연결방법</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/printer-offline-fix" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">프린터 오프라인 해결</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/excel-vlookup" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">엑셀 VLOOKUP 사용법</a></li></ul></div></div>
+
+
+
+
+
     <div style="margin:40px 0 72px;">  </div></div>
-  </div></div>
+  <div class="related-posts"><section class="next"><h2>이어서 볼 글과 도구</h2><ul><li><a href="/blog/pdf-page-delete-split">PDF 페이지 삭제·분할</a></li><li><a href="/blog/pdf-size-reduce">PDF 용량 줄이기</a></li><li><a href="/tools/pdf-merge">PDF 합치기(업로드 없음)</a></li><li><a href="/blog/excel-shortcuts">엑셀 단축키 정리표</a></li><li><a href="/blog/dual-monitor-setup">모니터 2대 연결방법</a></li><li><a href="/blog/printer-offline-fix">프린터 오프라인 해결</a></li><li><a href="/blog/excel-vlookup">엑셀 VLOOKUP 사용법</a></li><li><a href="/tools/work-log">업무일지 양식</a></li></ul><details><summary>3개 더 보기</summary><ul><li><a href="/tools/meeting-minutes">회의록 양식</a></li><li><a href="/tools/trip-report">출장보고서 양식</a></li><li><a href="/tools/minimum-wage">최저임금·시급 계산기</a></li></ul></details></section></div>
+</div></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -148,8 +119,8 @@
         <div class="footer__brand">좋은 취업</div>
         <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
       </div>
-      <nav class="footer__nav">
-        <a href="/">홈</a><a href="/tests">진단·테스트</a><a href="/aptitude">인적성</a><a href="/company-analysis">공채·기업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/tools">도구</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      <nav class="footer__nav" aria-label="하단 메뉴">
+        <a href="/aptitude">인적성</a><a href="/tools/job-fortune">취업운</a><a href="/tests">진단</a><a href="/career">취업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/company-analysis">공채·기업</a><a href="/tools">도구</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
       </nav>
     </div>
     <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>

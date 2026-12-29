@@ -28,41 +28,25 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "기업이해", "item": "https://jobok.co.kr/company-analysis"}, {"@type": "ListItem", "position": 3, "name": "취준생 노트북 추천 기준 (사무용·화상면접·온라인 인적성·개발자 용도별)", "item": "https://jobok.co.kr/blog/job-seeker-laptop-guide"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
-  <link rel="stylesheet" href="/assets/blog.bbf5ec26.css" />
+  <link rel="stylesheet" href="/assets/blog.eb28f4fb.css" />
 <style id="post-meta-wrap">.post-header__meta{flex-wrap:wrap;row-gap:4px}.post-updated{color:var(--text-sub)}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-logo">좋은 취업</a>
-    <nav class="site-nav">
-      <a href="/tests">진단·테스트</a>
-      <a href="/aptitude">인적성</a>
-      <a href="/company-analysis">공채·기업</a>
-      <a href="/cover-letter">자소서</a>
-      <a href="/interview">면접</a>
-      <a href="/labor">퇴사·서류</a>
-      <a href="/tools/job-fortune">취업운</a>
-      <a href="/tools">도구</a>
-      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="nav-top" href="/aptitude">인적성</a><a class="nav-top" href="/tools/job-fortune">취업운</a><a class="nav-top" href="/tests">진단</a>
+      <div class="nav-dd"><a href="/career">취업</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/cover-letter">자소서</a></strong><a href="/cover-letter-examples">항목별 자소서 예시</a><a href="/blog/cover-letter-motivation-examples">지원동기 예시</a><a href="/blog/cover-letter-growth-process-guide">성장과정 쓰는 법</a><a href="/blog/cover-letter-length">자소서 분량</a><a href="/tools/checklist">제출 전 자가진단</a></div><div><strong><a href="/interview">면접</a></strong><a href="/daily-question">면접 예상 질문 100개</a><a href="/blog/interview-atmosphere-signal">면접 합격 시그널</a><a href="/blog/final-interview-pass-rate">최종면접 합격률</a><a href="/blog/document-result-notification">서류 결과 발표 시기</a><a href="/tools/interview-review">면접 복기 테스트</a></div><div><strong><a href="/company-analysis">공채·기업</a></strong><a href="/blog/hiring-schedule-2027-first-half">2027 상반기 공채 일정</a><a href="/company/samsung">삼성전자 채용</a><a href="/company/sk-hynix">SK하이닉스 채용</a><a href="/company/hyundai">현대자동차 채용</a><a href="/jobs">기업별 채용 분석</a></div></div></div></div>
+      <div class="nav-dd"><a href="/tools">도구</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/tools#make">만들기</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/career-description">경력기술서</a><a href="/tools/word-count">자소서 글자수 세기</a><a href="/tools/resignation-letter">사직서 양식</a><a href="/tools/employment-certificate">재직·경력증명서 양식</a></div><div><strong><a href="/tools#calc">계산하기</a></strong><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여</a><a href="/tools/severance">퇴직금</a><a href="/tools/annual-leave">연차</a><a href="/tools/career-length">경력 기간</a></div><div><strong><a href="/labor">퇴사·서류</a></strong><a href="/blog/separation-certificate-guide">이직확인서 조회·발급</a><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a><a href="/blog/unemployment-benefit-how-to-apply">실업급여 신청방법</a><a href="/blog/health-insurance-continuation">퇴사 후 건강보험료</a></div></div></div></div>
+      <button class="nav-menu-btn" type="button" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
     </nav>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/tests">진단·테스트</a>
-  <a href="/aptitude">인적성·NCS</a>
-  <a href="/company-analysis">공채·기업</a>
-  <a href="/blog/hiring-schedule-2027-first-half">공채 일정</a>
-  <a href="/cover-letter">자소서</a>
-  <a href="/interview">면접</a>
-  <a href="/labor">퇴사·서류</a>
-  <a href="/tools/job-fortune">2027 취업운</a>
-  <a href="/tools">취업 도구</a>
-  <a href="/diagnosis">무료 진단 시작하기</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><nav class="mm-top" aria-label="모바일 메뉴"><a href="/aptitude">인적성 100제</a><a href="/tools/job-fortune">2027 취업운</a><a href="/tests">진단·테스트</a></nav><nav class="mm-cols" aria-label="분류"><div><strong><a href="/career">취업</a></strong><a href="/cover-letter">자소서</a><a href="/cover-letter-examples">자소서 예시</a><a href="/interview">면접</a><a href="/daily-question">면접 질문</a><a href="/company-analysis">공채·기업</a><a href="/blog/hiring-schedule-2027-first-half">2027 공채 일정</a></div><div><strong><a href="/tools">도구</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/word-count">글자수 세기</a><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여 계산</a><a href="/labor">퇴사·서류</a><a href="/blog/separation-certificate-guide">이직확인서</a></div></nav></div>
 
 
 
@@ -80,24 +64,13 @@
 
 
 <p>취업 준비를 시작하면 노트북부터 바꾸고 싶어집니다. 하지만 비싼 노트북이 합격을 만들어 주지는 않고, 신입사원이 되면 회사가 업무용 기기를 주는 경우가 많습니다. 취업 준비 기간에 실제로 필요한 기준만 정리했습니다. 특정 모델 대신 고르는 기준을 다루며, 가격과 사양은 구매 시점에 판매 페이지에서 확인하세요.</p>
-<div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">
-  <div style="font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:12px;">📑 목차</div>
-  <ol style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.9;color:var(--text-sub);">
-    <li>사기 전에 정할 것: 용도</li>
-    <li>용도별 사양 기준</li>
-    <li>온라인 인적성·AI 역량검사 응시 환경</li>
-    <li>화상면접에서 체감되는 것</li>
-    <li>개발자·코딩테스트용</li>
-    <li>신입사원은 사기 전에 확인</li>
-    <li>같이 있으면 좋은 주변기기</li>
-  </ol>
-</div>
-<h2>1. 사기 전에 정할 것: 용도</h2>
-<figure style="margin:24px 0;"><svg viewBox="0 0 760 150" width="100%" role="img" aria-label="취준생 노트북 고르는 순서" xmlns="http://www.w3.org/2000/svg" style="max-width:760px;height:auto;font-family:inherit;"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c9a227"/></marker></defs><text x="0" y="18" font-size="14" font-weight="800" fill="#1a1a1a">취준생 노트북 고르는 순서</text><rect x="0" y="34" width="180" height="92" rx="12" fill="#fff8e7" stroke="#c9a227" stroke-width="1.5"/><text x="90" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#c9a227">STEP 1</text><text x="90" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">용도 정하기</text><text x="90" y="108" text-anchor="middle" font-size="12" fill="#555">사무·개발·디자인</text><path d="M180 80 l10 0" stroke="#c9a227" stroke-width="2" marker-end="url(#ar)"/><rect x="194" y="34" width="180" height="92" rx="12" fill="#fff8e7" stroke="#c9a227" stroke-width="1.5"/><text x="283" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#c9a227">STEP 2</text><text x="283" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">응시 환경 확인</text><text x="283" y="108" text-anchor="middle" font-size="12" fill="#555">시험 안내의 OS·준비물</text><path d="M374 80 l10 0" stroke="#c9a227" stroke-width="2" marker-end="url(#ar)"/><rect x="387" y="34" width="180" height="92" rx="12" fill="#fff8e7" stroke="#c9a227" stroke-width="1.5"/><text x="477" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#c9a227">STEP 3</text><text x="477" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">체감 사양</text><text x="477" y="108" text-anchor="middle" font-size="12" fill="#555">메모리·웹캠·무게</text><path d="M568 80 l10 0" stroke="#c9a227" stroke-width="2" marker-end="url(#ar)"/><rect x="580" y="34" width="180" height="92" rx="12" fill="#fff8e7" stroke="#c9a227" stroke-width="1.5"/><text x="670" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#c9a227">STEP 4</text><text x="670" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">주변기기</text><text x="670" y="108" text-anchor="middle" font-size="12" fill="#555">모니터·마우스</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">용도를 먼저 정하면 필요 없는 사양에 돈을 쓰지 않게 됩니다.</figcaption></figure><p>지금 노트북이 자소서 작성과 화상면접에 문제없이 돌아간다면 바꾸지 않아도 됩니다. 바꿔야 하는 경우는 대개 <strong>화상면접 중 끊김, 웹캠·마이크 불량, 배터리 부족, 지원 직무에 필요한 프로그램이 안 돌아갈 때</strong>입니다.</p>
+<nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">사기 전에 정할 것: 용도</a></li><li><a href="#s2">용도별 사양 기준</a></li><li><a href="#s3">온라인 인적성·AI 역량검사 응시 환경</a></li><li><a href="#s4">화상면접에서 체감되는 것</a></li><li><a href="#s5">개발자·코딩테스트용</a></li><li><a href="#s6">신입사원은 사기 전에 확인</a></li><li><a href="#s7">같이 있으면 좋은 주변기기</a></li></ol></nav>
+<h2 id="s1">1. 사기 전에 정할 것: 용도</h2>
+<figure style="margin:24px 0;"><svg viewBox="0 0 760 150" width="100%" role="img" aria-label="취준생 노트북 고르는 순서" xmlns="http://www.w3.org/2000/svg" style="max-width:760px;height:auto;font-family:inherit;"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1F3BFF"/></marker></defs><text x="0" y="18" font-size="14" font-weight="800" fill="#1a1a1a">취준생 노트북 고르는 순서</text><rect x="0" y="34" width="180" height="92" rx="12" fill="#f1f3ff" stroke="#1F3BFF" stroke-width="1.5"/><text x="90" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3BFF">STEP 1</text><text x="90" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">용도 정하기</text><text x="90" y="108" text-anchor="middle" font-size="12" fill="#555">사무·개발·디자인</text><path d="M180 80 l10 0" stroke="#1F3BFF" stroke-width="2" marker-end="url(#ar)"/><rect x="194" y="34" width="180" height="92" rx="12" fill="#f1f3ff" stroke="#1F3BFF" stroke-width="1.5"/><text x="283" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3BFF">STEP 2</text><text x="283" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">응시 환경 확인</text><text x="283" y="108" text-anchor="middle" font-size="12" fill="#555">시험 안내의 OS·준비물</text><path d="M374 80 l10 0" stroke="#1F3BFF" stroke-width="2" marker-end="url(#ar)"/><rect x="387" y="34" width="180" height="92" rx="12" fill="#f1f3ff" stroke="#1F3BFF" stroke-width="1.5"/><text x="477" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3BFF">STEP 3</text><text x="477" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">체감 사양</text><text x="477" y="108" text-anchor="middle" font-size="12" fill="#555">메모리·웹캠·무게</text><path d="M568 80 l10 0" stroke="#1F3BFF" stroke-width="2" marker-end="url(#ar)"/><rect x="580" y="34" width="180" height="92" rx="12" fill="#f1f3ff" stroke="#1F3BFF" stroke-width="1.5"/><text x="670" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3BFF">STEP 4</text><text x="670" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a1a">주변기기</text><text x="670" y="108" text-anchor="middle" font-size="12" fill="#555">모니터·마우스</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">용도를 먼저 정하면 필요 없는 사양에 돈을 쓰지 않게 됩니다.</figcaption></figure><p>지금 노트북이 자소서 작성과 화상면접에 문제없이 돌아간다면 바꾸지 않아도 됩니다. 바꿔야 하는 경우는 대개 <strong>화상면접 중 끊김, 웹캠·마이크 불량, 배터리 부족, 지원 직무에 필요한 프로그램이 안 돌아갈 때</strong>입니다.</p>
 
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-job-seeker-laptop-guide-2.webp" alt="취준생 노트북 추천 기준 핵심 정리" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">취준생 노트북 추천 기준 핵심 정리</figcaption></figure>
-<h2>2. 용도별 사양 기준</h2>
+<h2 id="s2">2. 용도별 사양 기준</h2>
 <p>아래는 구매할 때 참고할 <strong>권장 기준</strong>입니다. 공식 최소 사양이 아니라, 취업 준비 용도에서 답답함 없이 쓰기 위한 눈높이입니다.</p>
 <div style="overflow-x:auto;margin:16px 0;"><table style="border-collapse:collapse;font-size:.88rem;min-width:560px;">
 <tr><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">용도</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">이런 직무</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">중요하게 볼 것</th></tr>
@@ -111,7 +84,7 @@
 <div data-cp-top="1" style="margin:22px 0;padding:16px 16px 12px;border-radius:16px;background:linear-gradient(135deg,#fff7f4,#fffaf6);border:1px solid #f7e1da;"><div style="font-size:.76rem;font-weight:800;color:#e52528;letter-spacing:.02em;margin-bottom:4px;">🛒 노트북 고르기</div><div style="font-size:.9rem;line-height:1.7;color:var(--text-sub);margin-bottom:8px;">용도별로 많이 보는 노트북입니다. 가격과 무게를 같이 비교하세요.</div><div><a href="https://link.coupang.com/a/iI3O1wXRNQ" target="_blank" rel="sponsored nofollow noopener" data-cpk="laptop-office" onclick="if(typeof gtag!=='undefined')gtag('event','cp_click',{item:'laptop-office',page:location.pathname,pos:'chip'});" style="display:inline-flex;align-items:center;gap:4px;margin:4px 6px 4px 0;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #f0d4cc;color:#1f1f1f;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 1px 3px rgba(229,37,40,.08);">사무용 노트북<span style="color:#e52528;font-weight:900;">›</span></a><a href="https://link.coupang.com/a/iI3PetjLbg" target="_blank" rel="sponsored nofollow noopener" data-cpk="laptop-light" onclick="if(typeof gtag!=='undefined')gtag('event','cp_click',{item:'laptop-light',page:location.pathname,pos:'chip'});" style="display:inline-flex;align-items:center;gap:4px;margin:4px 6px 4px 0;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #f0d4cc;color:#1f1f1f;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 1px 3px rgba(229,37,40,.08);">가벼운 노트북<span style="color:#e52528;font-weight:900;">›</span></a><a href="https://link.coupang.com/a/iI3QW9Nj64" target="_blank" rel="sponsored nofollow noopener" data-cpk="laptop-dev" onclick="if(typeof gtag!=='undefined')gtag('event','cp_click',{item:'laptop-dev',page:location.pathname,pos:'chip'});" style="display:inline-flex;align-items:center;gap:4px;margin:4px 6px 4px 0;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #f0d4cc;color:#1f1f1f;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 1px 3px rgba(229,37,40,.08);">개발자 노트북<span style="color:#e52528;font-weight:900;">›</span></a></div><div style="font-size:.7rem;color:var(--text-muted,#999);margin-top:6px;">쿠팡 파트너스 링크 · 구매 시 일정액의 수수료를 받습니다</div></div>
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-job-seeker-laptop-guide-3.webp" alt="취준생 노트북 추천 기준 용도별 사양 기준" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">취준생 노트북 추천 기준: 용도별 사양 기준</figcaption></figure>
-<h2>3. 온라인 인적성·AI 역량검사 응시 환경</h2>
+<h2 id="s3">3. 온라인 인적성·AI 역량검사 응시 환경</h2>
 <p>삼성은 2020년부터 GSAT를 온라인으로 치르고 있고, 지원자는 <strong>독립된 장소에서 PC로 응시</strong>합니다. 시험 전 예비소집에서 응시자의 PC 환경과 네트워크를 점검합니다. 온라인 GSAT를 처음 도입할 때는 <strong>스마트폰으로 얼굴·손·모니터 화면을 함께 촬영</strong>하는 원격 감독 방식이 보도됐습니다. 세부 방식은 회차마다 응시 안내로 확인하세요.</p>
 <ul>
 <li><strong>운영체제·브라우저:</strong> 시험·검사 플랫폼마다 지원 환경이 다릅니다. 응시 안내에 적힌 조건을 먼저 확인하고, 예비소집이나 사전 점검을 반드시 내 기기로 해 보세요.</li>
@@ -121,16 +94,16 @@
 </ul>
 <p>시험 준비 자체는 <a href="/blog/gsat-2026-h2-roadmap" style="color:var(--gold);font-weight:600;">GSAT 한 달 공부법</a>과 <a href="/aptitude" style="color:var(--gold);font-weight:600;">인적성 문제 100제</a>로 연습하세요.</p>
 
-<h2>4. 화상면접에서 체감되는 것</h2>
+<h2 id="s4">4. 화상면접에서 체감되는 것</h2>
 <p>화상면접에서는 노트북 성능보다 <strong>카메라·마이크·조명</strong>이 인상을 좌우합니다. 내장 웹캠 화질이 낮거나 마이크에 잡음이 들어간다면 노트북을 바꾸기보다 외장 웹캠이나 조명을 더하는 편이 저렴합니다. 카메라 높이를 눈높이에 맞추려면 노트북 거치대가 도움이 됩니다. 자세한 세팅은 <a href="/blog/interview-video-tips" style="color:var(--gold);font-weight:600;">화상 면접 잘하는 법</a>, AI 면접은 <a href="/blog/ai-interview-guide" style="color:var(--gold);font-weight:600;">AI 면접 준비 가이드</a>에 정리했습니다.</p>
 
-<h2>5. 개발자·코딩테스트용</h2>
+<h2 id="s5">5. 개발자·코딩테스트용</h2>
 <p>개발 직무는 노트북 사양이 실제 작업 속도에 영향을 줍니다. 여러 개발 도구와 브라우저를 함께 띄우므로 <strong>메모리와 저장공간을 넉넉히</strong> 잡는 편이 좋습니다. 온라인 코딩테스트도 플랫폼마다 권장 브라우저·환경이 있으니 응시 안내를 확인하세요. 개발 직무 자소서는 <a href="/blog/cover-letter-it-developer" style="color:var(--gold);font-weight:600;">IT 개발자 자소서</a> 글을 참고하세요.</p>
 
-<h2>6. 신입사원은 사기 전에 확인</h2>
+<h2 id="s6">6. 신입사원은 사기 전에 확인</h2>
 <p>입사가 정해졌다면 급하게 사지 마세요. 대부분 회사가 업무용 노트북이나 PC를 지급하고, 보안 규정상 개인 기기를 업무에 못 쓰게 하는 곳도 있습니다. 첫 출근 전에 챙길 것은 <a href="/blog/first-day-at-work-checklist" style="color:var(--gold);font-weight:600;">첫 출근 준비물 체크리스트</a>에 정리했습니다.</p>
 
-<h2>7. 같이 있으면 좋은 주변기기</h2>
+<h2 id="s7">7. 같이 있으면 좋은 주변기기</h2>
 <div style="overflow-x:auto;margin:16px 0;"><table style="border-collapse:collapse;font-size:.88rem;min-width:560px;">
 <tr><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">주변기기</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">언제 필요한가</th></tr>
 <tr><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">외부 모니터</td><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">화면이 작은 노트북으로 자료를 많이 볼 때(시험 허용 여부는 안내 확인)</td></tr>
@@ -149,17 +122,14 @@
 <p>자소서와 화상면접에는 문제가 없습니다. 다만 온라인 시험·검사 플랫폼마다 지원 환경이 달라, 응시 안내에 적힌 운영체제를 먼저 확인해야 합니다. 맥만 있다면 시험 전에 응시 가능한 기기를 따로 확보해 두세요.</p>
 <h3>Q. 신입사원이 되면 노트북을 새로 사야 하나요?</h3>
 <p>대부분 회사가 업무용 노트북이나 PC를 지급하고, 보안 규정상 개인 기기를 쓰지 못하게 하는 곳도 있습니다. 입사 후 지급 여부를 확인한 뒤 사도 늦지 않습니다.</p>
-<div class="inline-tool-box" style="background:var(--gray-50);border-radius:var(--radius);padding:20px 22px;margin:28px 0;">
-  <div style="font-size:.8rem;font-weight:700;color:var(--text-sub);margin-bottom:10px;">✦ 이 글과 함께 쓰면 좋은 무료 도구</div>
-<a href="/aptitude" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 인적성 문제 100제</a>
-<a href="/tools/timer" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 타이머</a>
-</div>
-<div class="hub-banner"><div><div class="hub-banner__label">채용공고 & 기업분석</div><div class="hub-banner__title">주요 기업 채용 분석 + 원티드 공고</div></div><a href="/jobs" class="btn btn--gold">바로가기 →</a></div>
-<div class="chip-row" style="margin:28px 0;padding:18px 20px;background:var(--gray-50,#fafaf7);border-radius:12px;"><div style="font-size:.85rem;font-weight:800;margin-bottom:8px;">✦ 함께 보면 좋은 글·도구</div><a href="/tools/minimum-wage" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 최저임금·시급 계산기</a></div>
-<div class="related-posts">관련 글 → <a href="/blog/laptop-slow-fix" style="color:var(--gold);font-weight:600;">노트북 느려짐 해결</a> · <a href="/blog/dual-monitor-setup" style="color:var(--gold);font-weight:600;">모니터 2대 연결방법</a> · <a href="/blog/interview-video-tips" style="color:var(--gold);font-weight:600;">화상 면접 잘하는 법</a> · <a href="/blog/ai-interview-guide" style="color:var(--gold);font-weight:600;">AI 면접 준비</a> · <a href="/blog/gsat-2026-h2-roadmap" style="color:var(--gold);font-weight:600;">GSAT 공부법</a> · <a href="/blog/first-day-at-work-checklist" style="color:var(--gold);font-weight:600;">첫 출근 준비물</a></div>
-<div class="related-posts"><div class="container"><h3 style="font-size:1rem;font-weight:900;margin-bottom:14px;">함께 읽으면 좋은 글</h3><ul style="list-style:none;padding:0;margin:0;"><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/interview-video-tips" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">화상 면접 잘하는 법 (비대면 면접 완벽 가이드)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/ai-interview-guide" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">AI 면접 준비 완벽 가이드 2026</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/first-day-at-work-checklist" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">첫 출근 준비물 체크리스트 (입사 서류·복장·가방·첫 주 개인용품)</a></li></ul></div></div>
+
+
+
+
+
     <div style="margin:40px 0 72px;">  </div></div>
-  </div></div>
+  <div class="related-posts"><section class="next"><h2>이어서 볼 글과 도구</h2><ul><li><a href="/blog/laptop-slow-fix">노트북 느려짐 해결</a></li><li><a href="/blog/dual-monitor-setup">모니터 2대 연결방법</a></li><li><a href="/blog/interview-video-tips">화상 면접 잘하는 법</a></li><li><a href="/blog/ai-interview-guide">AI 면접 준비</a></li><li><a href="/blog/gsat-2026-h2-roadmap">GSAT 공부법</a></li><li><a href="/blog/first-day-at-work-checklist">첫 출근 준비물</a></li><li><a href="/aptitude">인적성 문제 100제</a></li><li><a href="/tools/timer">타이머</a></li></ul><details><summary>1개 더 보기</summary><ul><li><a href="/tools/minimum-wage">최저임금·시급 계산기</a></li></ul></details></section></div>
+</div></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -168,8 +138,8 @@
         <div class="footer__brand">좋은 취업</div>
         <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
       </div>
-      <nav class="footer__nav">
-        <a href="/">홈</a><a href="/tests">진단·테스트</a><a href="/aptitude">인적성</a><a href="/company-analysis">공채·기업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/tools">도구</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      <nav class="footer__nav" aria-label="하단 메뉴">
+        <a href="/aptitude">인적성</a><a href="/tools/job-fortune">취업운</a><a href="/tests">진단</a><a href="/career">취업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/company-analysis">공채·기업</a><a href="/tools">도구</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
       </nav>
     </div>
     <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>

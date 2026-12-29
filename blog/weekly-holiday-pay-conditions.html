@@ -28,41 +28,25 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "근로·서류", "item": "https://jobok.co.kr/labor"}, {"@type": "ListItem", "position": 3, "name": "주휴수당 조건 (주 15시간·개근 기준, 못 받는 경우·퇴사 주·안 줄 때)", "item": "https://jobok.co.kr/blog/weekly-holiday-pay-conditions"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
-  <link rel="stylesheet" href="/assets/blog.bbf5ec26.css" />
+  <link rel="stylesheet" href="/assets/blog.eb28f4fb.css" />
 <style id="post-meta-wrap">.post-header__meta{flex-wrap:wrap;row-gap:4px}.post-updated{color:var(--text-sub)}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-logo">좋은 취업</a>
-    <nav class="site-nav">
-      <a href="/tests">진단·테스트</a>
-      <a href="/aptitude">인적성</a>
-      <a href="/company-analysis">공채·기업</a>
-      <a href="/cover-letter">자소서</a>
-      <a href="/interview">면접</a>
-      <a href="/labor">퇴사·서류</a>
-      <a href="/tools/job-fortune">취업운</a>
-      <a href="/tools">도구</a>
-      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="nav-top" href="/aptitude">인적성</a><a class="nav-top" href="/tools/job-fortune">취업운</a><a class="nav-top" href="/tests">진단</a>
+      <div class="nav-dd"><a href="/career">취업</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/cover-letter">자소서</a></strong><a href="/cover-letter-examples">항목별 자소서 예시</a><a href="/blog/cover-letter-motivation-examples">지원동기 예시</a><a href="/blog/cover-letter-growth-process-guide">성장과정 쓰는 법</a><a href="/blog/cover-letter-length">자소서 분량</a><a href="/tools/checklist">제출 전 자가진단</a></div><div><strong><a href="/interview">면접</a></strong><a href="/daily-question">면접 예상 질문 100개</a><a href="/blog/interview-atmosphere-signal">면접 합격 시그널</a><a href="/blog/final-interview-pass-rate">최종면접 합격률</a><a href="/blog/document-result-notification">서류 결과 발표 시기</a><a href="/tools/interview-review">면접 복기 테스트</a></div><div><strong><a href="/company-analysis">공채·기업</a></strong><a href="/blog/hiring-schedule-2027-first-half">2027 상반기 공채 일정</a><a href="/company/samsung">삼성전자 채용</a><a href="/company/sk-hynix">SK하이닉스 채용</a><a href="/company/hyundai">현대자동차 채용</a><a href="/jobs">기업별 채용 분석</a></div></div></div></div>
+      <div class="nav-dd"><a href="/tools">도구</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/tools#make">만들기</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/career-description">경력기술서</a><a href="/tools/word-count">자소서 글자수 세기</a><a href="/tools/resignation-letter">사직서 양식</a><a href="/tools/employment-certificate">재직·경력증명서 양식</a></div><div><strong><a href="/tools#calc">계산하기</a></strong><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여</a><a href="/tools/severance">퇴직금</a><a href="/tools/annual-leave">연차</a><a href="/tools/career-length">경력 기간</a></div><div><strong><a href="/labor">퇴사·서류</a></strong><a href="/blog/separation-certificate-guide">이직확인서 조회·발급</a><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a><a href="/blog/unemployment-benefit-how-to-apply">실업급여 신청방법</a><a href="/blog/health-insurance-continuation">퇴사 후 건강보험료</a></div></div></div></div>
+      <button class="nav-menu-btn" type="button" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
     </nav>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/tests">진단·테스트</a>
-  <a href="/aptitude">인적성·NCS</a>
-  <a href="/company-analysis">공채·기업</a>
-  <a href="/blog/hiring-schedule-2027-first-half">공채 일정</a>
-  <a href="/cover-letter">자소서</a>
-  <a href="/interview">면접</a>
-  <a href="/labor">퇴사·서류</a>
-  <a href="/tools/job-fortune">2027 취업운</a>
-  <a href="/tools">취업 도구</a>
-  <a href="/diagnosis">무료 진단 시작하기</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><nav class="mm-top" aria-label="모바일 메뉴"><a href="/aptitude">인적성 100제</a><a href="/tools/job-fortune">2027 취업운</a><a href="/tests">진단·테스트</a></nav><nav class="mm-cols" aria-label="분류"><div><strong><a href="/career">취업</a></strong><a href="/cover-letter">자소서</a><a href="/cover-letter-examples">자소서 예시</a><a href="/interview">면접</a><a href="/daily-question">면접 질문</a><a href="/company-analysis">공채·기업</a><a href="/blog/hiring-schedule-2027-first-half">2027 공채 일정</a></div><div><strong><a href="/tools">도구</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/word-count">글자수 세기</a><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여 계산</a><a href="/labor">퇴사·서류</a><a href="/blog/separation-certificate-guide">이직확인서</a></div></nav></div>
 
 
 
@@ -79,24 +63,14 @@
 
 
 <p>"주휴수당 안 주는 알바"가 자동완성에 뜰 만큼 분쟁이 많은 항목입니다. 대부분은 조건을 잘못 알고 있어서 생깁니다. 법 조문과 고용노동부 해석 기준으로 정리했습니다.</p>
-<div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">
-  <div style="font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:12px;">📑 목차</div>
-  <ol style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.9;color:var(--text-sub);">
-    <li>주휴수당이란? (뜻)</li>
-    <li>주휴수당 조건 2가지</li>
-    <li>못 받는 경우와 헷갈리는 경우</li>
-    <li>퇴사하는 주에도 받을까?</li>
-    <li>주휴수당 계산법</li>
-    <li>안 주면 어떻게 하나</li>
-  </ol>
-</div>
-<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 248" width="100%" role="img" aria-label="안 주면 어떻게 하나" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">안 주면 어떻게 하나</text><rect x="0" y="38" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="83" r="13" fill="#c9a227"/><text x="24" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">근거 정리</text><text x="48" y="91" font-size="14.5" fill="#555">근로계약서, 근무표(출퇴근 기록·스케줄</text><text x="48" y="111" font-size="14.5" fill="#555">사진), 급여명세서나 입금 내역을 모읍니다</text><rect x="0" y="138" width="400" height="48" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="162" r="13" fill="#c9a227"/><text x="24" y="167" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="168" font-size="17" font-weight="800" fill="#1a1a1a">먼저 요청</text><rect x="0" y="196" width="400" height="48" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="220" r="13" fill="#c9a227"/><text x="24" y="225" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="226" font-size="17" font-weight="800" fill="#1a1a1a">진정</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「안 주면 어떻게 하나」 내용을 한눈에 정리했습니다.</figcaption></figure>
-<h2>1. 주휴수당이란? (뜻)</h2>
+<nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">주휴수당이란? (뜻)</a></li><li><a href="#s2">주휴수당 조건 2가지</a></li><li><a href="#s3">못 받는 경우와 헷갈리는 경우</a></li><li><a href="#s4">퇴사하는 주에도 받을까?</a></li><li><a href="#s5">주휴수당 계산법</a></li><li><a href="#s6">안 주면 어떻게 하나</a></li></ol></nav>
+<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 248" width="100%" role="img" aria-label="안 주면 어떻게 하나" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">안 주면 어떻게 하나</text><rect x="0" y="38" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="83" r="13" fill="#1F3BFF"/><text x="24" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">근거 정리</text><text x="48" y="91" font-size="14.5" fill="#555">근로계약서, 근무표(출퇴근 기록·스케줄</text><text x="48" y="111" font-size="14.5" fill="#555">사진), 급여명세서나 입금 내역을 모읍니다</text><rect x="0" y="138" width="400" height="48" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="162" r="13" fill="#1F3BFF"/><text x="24" y="167" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="168" font-size="17" font-weight="800" fill="#1a1a1a">먼저 요청</text><rect x="0" y="196" width="400" height="48" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="220" r="13" fill="#1F3BFF"/><text x="24" y="225" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="226" font-size="17" font-weight="800" fill="#1a1a1a">진정</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「안 주면 어떻게 하나」 내용을 한눈에 정리했습니다.</figcaption></figure>
+<h2 id="s1">1. 주휴수당이란? (뜻)</h2>
 <p>근로기준법 제55조는 사용자가 근로자에게 <strong>1주에 평균 1회 이상 유급휴일</strong>을 주도록 정하고 있습니다. 이 쉬는 날에도 하루치 임금을 주는데, 이것이 주휴수당입니다. 일하지 않은 날의 돈이라 "보너스"처럼 느껴지지만 <strong>법으로 정해진 임금</strong>입니다.</p>
 
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-weekly-holiday-pay-conditions-2.webp" alt="주휴수당 조건 핵심 정리" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">주휴수당 조건 핵심 정리</figcaption></figure>
-<h2>2. 주휴수당 조건 2가지</h2>
+<h2 id="s2">2. 주휴수당 조건 2가지</h2>
 <div style="overflow-x:auto;margin:16px 0;"><table style="border-collapse:collapse;font-size:.88rem;min-width:480px;">
 <tr><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">조건</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">기준</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">근거</th></tr>
 <tr><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">근로시간</td><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">근로계약상 4주 평균 1주 소정근로시간 15시간 이상</td><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">근로기준법 제18조 제3항</td></tr>
@@ -106,7 +80,8 @@
 
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-weekly-holiday-pay-conditions-3.webp" alt="주휴수당 조건 주휴수당 조건 2가지" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">주휴수당 조건 2가지</figcaption></figure>
-<h2>3. 못 받는 경우와 헷갈리는 경우</h2>
+<aside class="fn" id="jb-fn" data-k="work"><p class="fn__t">2027년 직장운,<br>몇 월에 힘이 실릴까요</p><p>이직·승진·연봉운을 달마다 나눠 봅니다. 1~3월은 무료입니다.</p><form data-fn="work" action="/tools/new-year-job-luck-2027" novalidate><label>생년월일 8자리 (양력)<span class="fn__row" style="margin-top:8px"><input type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="예: 19990512"><button class="fn__go" type="submit">무료로 보기</button></span></label><p class="fn__err" role="alert"></p></form><p class="fn__note">재미로 보는 콘텐츠이며 결과를 예측하지 않습니다. 입력한 생일은 서버로 보내지 않습니다.</p></aside>
+<h2 id="s3">3. 못 받는 경우와 헷갈리는 경우</h2>
 <div style="overflow-x:auto;margin:16px 0;"><table style="border-collapse:collapse;font-size:.88rem;min-width:480px;">
 <tr><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">상황</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">주휴수당</th><th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--black);">설명</th></tr>
 <tr><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">주 15시간 미만 계약(초단시간)</td><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">없음</td><td style="padding:8px 10px 8px 0;border-bottom:1px solid var(--gray-100);vertical-align:top;">주휴 규정 적용 제외</td></tr>
@@ -118,15 +93,15 @@
 </table></div>
 <p>가장 흔한 오해는 "지각했으니 주휴 없다"와 "알바라서 없다"입니다. 둘 다 사실이 아닙니다.</p>
 
-<h2>4. 퇴사하는 주에도 받을까?</h2>
+<h2 id="s4">4. 퇴사하는 주에도 받을까?</h2>
 <p><strong>받을 수 있습니다.</strong> 예전 고용노동부 해석은 "다음 주에도 일할 예정이어야 주휴가 생긴다"였지만, <strong>2021년 행정해석 변경</strong> 이후로는 다음 주 근로가 예정되어 있지 않아도 <strong>그 1주 동안 근로관계가 유지되고 소정근로일을 개근했다면</strong> 주휴수당이 발생합니다. 그래서 마지막 주 금요일까지 다 나왔다면 퇴사한다는 이유만으로 주휴가 사라지지는 않습니다. 다만 퇴사일을 언제로 잡느냐에 따라 판단이 갈릴 수 있으니 애매하면 고용노동부(1350)에 근무표를 들고 문의하세요.</p>
 
-<h2>5. 주휴수당 계산법</h2>
+<h2 id="s5">5. 주휴수당 계산법</h2>
 <p>기본 공식은 다음과 같습니다(통상근로자 주 40시간 기준).</p>
 <div style="background:var(--gray-50);border-radius:12px;padding:16px 20px;margin:14px 0;font-size:.95rem;line-height:1.8;"><strong>주휴시간 = 1주 소정근로시간 ÷ 40 × 8</strong> (최대 8시간)<br><strong>주휴수당 = 주휴시간 × 시급</strong></div>
 <p>예를 들어 주 20시간 일하면 20 ÷ 40 × 8 = 4시간분, 주 40시간 이상이면 최대 8시간분입니다. 주 40시간을 넘겨 일해도 주휴시간은 8시간을 넘지 않습니다. 근무 요일이 들쭉날쭉하면 단순히 "주 시간 ÷ 5"로 나누면 틀릴 수 있으니 <a href="/tools/weekly-holiday-pay" style="color:var(--gold);font-weight:600;">주휴수당 계산기</a>에 시급과 주 근로시간을 넣어 확인하세요. 내년 시급 기준은 <a href="/blog/minimum-wage-2027" style="color:var(--gold);font-weight:600;">2027년 최저임금</a>에 정리했습니다.</p>
 
-<h2>6. 안 주면 어떻게 하나</h2>
+<h2 id="s6">6. 안 주면 어떻게 하나</h2>
 <ol>
 <li><strong>근거 정리:</strong> 근로계약서, 근무표(출퇴근 기록·스케줄 사진), 급여명세서나 입금 내역을 모읍니다.</li>
 <li><strong>먼저 요청:</strong> 사장님이나 담당자에게 계산 근거와 함께 미지급분을 문자로 요청합니다. 기록이 남는 방식이 좋습니다.</li>
@@ -146,16 +121,13 @@
 <p>받을 수 있습니다. 2021년 고용노동부 행정해석 변경 이후, 다음 주 근로가 예정되어 있지 않아도 그 1주 동안 근로관계가 유지되고 소정근로일을 개근했다면 주휴수당이 발생합니다.</p>
 <h3>Q. 5인 미만 사업장 알바도 주휴수당을 받나요?</h3>
 <p>받습니다. 주휴수당은 사업장 규모와 상관없이 적용되는 규정이라 5인 미만 사업장이나 아르바이트라는 이유로 빠지지 않습니다.</p>
-<div class="inline-tool-box" style="background:var(--gray-50);border-radius:var(--radius);padding:20px 22px;margin:28px 0;">
-  <div style="font-size:.8rem;font-weight:700;color:var(--text-sub);margin-bottom:10px;">✦ 이 글과 함께 쓰면 좋은 무료 도구</div>
-<a href="/tools/weekly-holiday-pay" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 주휴수당 계산기</a>
-<a href="/tools/minimum-wage" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 최저임금·시급 계산기</a>
-</div>
-<div class="hub-banner"><div><div class="hub-banner__label">채용공고 & 기업분석</div><div class="hub-banner__title">주요 기업 채용 분석 + 원티드 공고</div></div><a href="/jobs" class="btn btn--gold">바로가기 →</a></div>
-<div class="related-posts">관련 글 → <a href="/blog/ordinary-wage-vs-average-wage" style="color:var(--gold);font-weight:600;">통상임금·평균임금 차이</a> · <a href="/tools/weekly-holiday-pay" style="color:var(--gold);font-weight:600;">주휴수당 계산기</a> · <a href="/blog/minimum-wage-2027" style="color:var(--gold);font-weight:600;">2027 최저임금</a> · <a href="/blog/wage-arrears-report-guide" style="color:var(--gold);font-weight:600;">임금체불 신고</a> · <a href="/blog/employment-contract-not-written" style="color:var(--gold);font-weight:600;">근로계약서 미작성</a></div>
-<div class="related-posts"><div class="container"><h3 style="font-size:1rem;font-weight:900;margin-bottom:14px;">함께 읽으면 좋은 글</h3><ul style="list-style:none;padding:0;margin:0;"><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/minimum-wage-2027" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">2027 최저시급 10,700원 확정 (최저임금 월급 환산·수습·언제부터)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/wage-arrears-report-guide" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">임금체불 신고 방법 (진정 절차·기간·10월 8일 처벌 강화)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/employment-contract-not-written" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">근로계약서 미작성 신고할 수 있을까? (알바·5인 미만·퇴사 후)</a></li></ul></div></div>
+
+
+
+
     <div style="margin:40px 0 72px;">  </div></div>
-  </div></div>
+  <div class="related-posts"><section class="next"><h2>이어서 볼 글과 도구</h2><ul><li><a href="/blog/ordinary-wage-vs-average-wage">통상임금·평균임금 차이</a></li><li><a href="/tools/weekly-holiday-pay">주휴수당 계산기</a></li><li><a href="/blog/minimum-wage-2027">2027 최저임금</a></li><li><a href="/blog/wage-arrears-report-guide">임금체불 신고</a></li><li><a href="/blog/employment-contract-not-written">근로계약서 미작성</a></li><li><a href="/tools/minimum-wage">최저임금·시급 계산기</a></li></ul></section></div>
+</div></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -164,8 +136,8 @@
         <div class="footer__brand">좋은 취업</div>
         <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
       </div>
-      <nav class="footer__nav">
-        <a href="/">홈</a><a href="/tests">진단·테스트</a><a href="/aptitude">인적성</a><a href="/company-analysis">공채·기업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/tools">도구</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      <nav class="footer__nav" aria-label="하단 메뉴">
+        <a href="/aptitude">인적성</a><a href="/tools/job-fortune">취업운</a><a href="/tests">진단</a><a href="/career">취업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/company-analysis">공채·기업</a><a href="/tools">도구</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
       </nav>
     </div>
     <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>
@@ -202,5 +174,6 @@ document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
 
 
 
+<script src="/assets/funnel.ac9bb88e.js" defer></script>
 </body>
 </html>

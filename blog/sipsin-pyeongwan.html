@@ -28,41 +28,25 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "운세", "item": "https://jobok.co.kr/fortune"}, {"@type": "ListItem", "position": 3, "name": "편관 직업 — 편관이 강한 사람의 성향과 맞는 일", "item": "https://jobok.co.kr/blog/sipsin-pyeongwan"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
-  <link rel="stylesheet" href="/assets/blog.bbf5ec26.css" />
+  <link rel="stylesheet" href="/assets/blog.eb28f4fb.css" />
 <style id="post-meta-wrap">.post-header__meta{flex-wrap:wrap;row-gap:4px}.post-updated{color:var(--text-sub)}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-logo">좋은 취업</a>
-    <nav class="site-nav">
-      <a href="/tests">진단·테스트</a>
-      <a href="/aptitude">인적성</a>
-      <a href="/company-analysis">공채·기업</a>
-      <a href="/cover-letter">자소서</a>
-      <a href="/interview">면접</a>
-      <a href="/labor">퇴사·서류</a>
-      <a href="/tools/job-fortune">취업운</a>
-      <a href="/tools">도구</a>
-      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="nav-top" href="/aptitude">인적성</a><a class="nav-top" href="/tools/job-fortune">취업운</a><a class="nav-top" href="/tests">진단</a>
+      <div class="nav-dd"><a href="/career">취업</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/cover-letter">자소서</a></strong><a href="/cover-letter-examples">항목별 자소서 예시</a><a href="/blog/cover-letter-motivation-examples">지원동기 예시</a><a href="/blog/cover-letter-growth-process-guide">성장과정 쓰는 법</a><a href="/blog/cover-letter-length">자소서 분량</a><a href="/tools/checklist">제출 전 자가진단</a></div><div><strong><a href="/interview">면접</a></strong><a href="/daily-question">면접 예상 질문 100개</a><a href="/blog/interview-atmosphere-signal">면접 합격 시그널</a><a href="/blog/final-interview-pass-rate">최종면접 합격률</a><a href="/blog/document-result-notification">서류 결과 발표 시기</a><a href="/tools/interview-review">면접 복기 테스트</a></div><div><strong><a href="/company-analysis">공채·기업</a></strong><a href="/blog/hiring-schedule-2027-first-half">2027 상반기 공채 일정</a><a href="/company/samsung">삼성전자 채용</a><a href="/company/sk-hynix">SK하이닉스 채용</a><a href="/company/hyundai">현대자동차 채용</a><a href="/jobs">기업별 채용 분석</a></div></div></div></div>
+      <div class="nav-dd"><a href="/tools">도구</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/tools#make">만들기</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/career-description">경력기술서</a><a href="/tools/word-count">자소서 글자수 세기</a><a href="/tools/resignation-letter">사직서 양식</a><a href="/tools/employment-certificate">재직·경력증명서 양식</a></div><div><strong><a href="/tools#calc">계산하기</a></strong><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여</a><a href="/tools/severance">퇴직금</a><a href="/tools/annual-leave">연차</a><a href="/tools/career-length">경력 기간</a></div><div><strong><a href="/labor">퇴사·서류</a></strong><a href="/blog/separation-certificate-guide">이직확인서 조회·발급</a><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a><a href="/blog/unemployment-benefit-how-to-apply">실업급여 신청방법</a><a href="/blog/health-insurance-continuation">퇴사 후 건강보험료</a></div></div></div></div>
+      <button class="nav-menu-btn" type="button" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
     </nav>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/tests">진단·테스트</a>
-  <a href="/aptitude">인적성·NCS</a>
-  <a href="/company-analysis">공채·기업</a>
-  <a href="/blog/hiring-schedule-2027-first-half">공채 일정</a>
-  <a href="/cover-letter">자소서</a>
-  <a href="/interview">면접</a>
-  <a href="/labor">퇴사·서류</a>
-  <a href="/tools/job-fortune">2027 취업운</a>
-  <a href="/tools">취업 도구</a>
-  <a href="/diagnosis">무료 진단 시작하기</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><nav class="mm-top" aria-label="모바일 메뉴"><a href="/aptitude">인적성 100제</a><a href="/tools/job-fortune">2027 취업운</a><a href="/tests">진단·테스트</a></nav><nav class="mm-cols" aria-label="분류"><div><strong><a href="/career">취업</a></strong><a href="/cover-letter">자소서</a><a href="/cover-letter-examples">자소서 예시</a><a href="/interview">면접</a><a href="/daily-question">면접 질문</a><a href="/company-analysis">공채·기업</a><a href="/blog/hiring-schedule-2027-first-half">2027 공채 일정</a></div><div><strong><a href="/tools">도구</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/word-count">글자수 세기</a><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여 계산</a><a href="/labor">퇴사·서류</a><a href="/blog/separation-certificate-guide">이직확인서</a></div></nav></div>
 
 
 
@@ -79,35 +63,25 @@
 
 
 <p>"편관 직업"을 찾는 분이 많습니다. 편관의 뜻과 성향, 잘 맞는 일과 직장에서 조심할 점을 정리했습니다.</p>
-<div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">
-  <div style="font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:12px;">📑 목차</div>
-  <ol style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.9;color:var(--text-sub);">
-    <li>편관이란?</li>
-    <li>편관 직업 — 잘 맞는 일</li>
-    <li>편관인 사람이 직장에서 조심할 점</li>
-    <li>2026·2027년에 편관이 드는 사람은?</li>
-    <li>일간별 편관 글자표</li>
-    <li>편관을 자소서·면접에서 살리는 법</li>
-  </ol>
-</div>
-<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 228" width="100%" role="img" aria-label="편관 직업 — 잘 맞는 일" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">편관 직업 — 잘 맞는 일</text><rect x="0" y="38" width="400" height="48" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="62" r="13" fill="#c9a227"/><text x="24" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">군·경찰·소방처럼 규율 있는 조직</text><rect x="0" y="96" width="400" height="70" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="131" r="13" fill="#c9a227"/><text x="24" y="136" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="126" font-size="17" font-weight="800" fill="#1a1a1a">의료·응급·보안처럼 위기에 대응하는</text><text x="48" y="148" font-size="17" font-weight="800" fill="#1a1a1a">일</text><rect x="0" y="176" width="400" height="48" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="200" r="13" fill="#c9a227"/><text x="24" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="206" font-size="17" font-weight="800" fill="#1a1a1a">현장 관리·감사 업무</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「편관 직업 — 잘 맞는 일」 내용을 한눈에 정리했습니다.</figcaption></figure>
-<h2>1. 편관이란?</h2>
+<nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">편관이란?</a></li><li><a href="#s2">편관 직업 — 잘 맞는 일</a></li><li><a href="#s3">편관인 사람이 직장에서 조심할 점</a></li><li><a href="#s4">2026·2027년에 편관이 드는 사람은?</a></li><li><a href="#s5">일간별 편관 글자표</a></li><li><a href="#s6">편관을 자소서·면접에서 살리는 법</a></li></ol></nav>
+<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 228" width="100%" role="img" aria-label="편관 직업 — 잘 맞는 일" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">편관 직업 — 잘 맞는 일</text><rect x="0" y="38" width="400" height="48" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="62" r="13" fill="#1F3BFF"/><text x="24" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">군·경찰·소방처럼 규율 있는 조직</text><rect x="0" y="96" width="400" height="70" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="131" r="13" fill="#1F3BFF"/><text x="24" y="136" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="126" font-size="17" font-weight="800" fill="#1a1a1a">의료·응급·보안처럼 위기에 대응하는</text><text x="48" y="148" font-size="17" font-weight="800" fill="#1a1a1a">일</text><rect x="0" y="176" width="400" height="48" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="200" r="13" fill="#1F3BFF"/><text x="24" y="205" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="206" font-size="17" font-weight="800" fill="#1a1a1a">현장 관리·감사 업무</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「편관 직업 — 잘 맞는 일」 내용을 한눈에 정리했습니다.</figcaption></figure>
+<h2 id="s1">1. 편관이란?</h2>
 <p><strong>편관(偏官)은 일간(나)을 기준으로 나를 다스리는 오행, 같은 음양인 관계입니다.</strong> 사주에서 편관이 두드러지면 아래와 같은 성향으로 해석합니다.</p>
 <p>압박을 견디는 힘과 책임감이 강합니다. 위기 상황에서 오히려 존재감이 커집니다.</p>
 
 <div data-nf27cta="1" style="margin:26px 0;padding:20px 20px 18px;border-radius:18px;background:linear-gradient(135deg,#1b2140,#2a3060);color:#fff;"><div style="font-size:.76rem;font-weight:800;color:#e9c47e;letter-spacing:.03em;margin-bottom:6px;">✦ 2027 정미년 신년운세</div><div style="font-size:1.08rem;font-weight:900;line-height:1.45;margin-bottom:6px;">같은 띠라도 2027년은 다르게 흘러갑니다</div><div style="font-size:.88rem;line-height:1.7;color:#d8dcef;margin-bottom:12px;">생년월일만 넣으면 올해 흐름, 띠·삼재, 1~3월 직장·재물·연애운을 바로 보여 줍니다.</div><a href="/tools/new-year-fortune-2027" onclick="if(typeof gtag!=='undefined')gtag('event','nf27_cta_click',{page:location.pathname});" style="display:inline-block;padding:11px 18px;border-radius:999px;background:#e9c47e;color:#1b2140;font-weight:900;text-decoration:none;font-size:.92rem;">내 2027 신년운세 무료로 보기 →</a></div>
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-sipsin-pyeongwan-2.webp" alt="편관 직업 — 편관이 강한 사람의 성향과 맞는 일 핵심 정리" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">편관 직업 — 편관이 강한 사람의 성향과 맞는 일 핵심 정리</figcaption></figure>
-<h2>2. 편관 직업 — 잘 맞는 일</h2>
+<h2 id="s2">2. 편관 직업 — 잘 맞는 일</h2>
 <ul><li>군·경찰·소방처럼 규율 있는 조직</li><li>의료·응급·보안처럼 위기에 대응하는 일</li><li>현장 관리·감사 업무</li></ul>
 <p>편관과 짝을 이루는 <a href="/blog/sipsin-jeonggwan" style="color:var(--gold);font-weight:600;">정관 직업</a>과 비교해 보면 차이가 분명해집니다.</p>
 
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-sipsin-pyeongwan-3.webp" alt="편관 직업 — 편관이 강한 사람의 성향과 맞는 일 편관 직업 — 잘 맞는 일" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">편관 직업 — 편관이 강한 사람의 성향과 맞는 일: 편관 직업 — 잘 맞는 일</figcaption></figure>
-<h2>3. 편관인 사람이 직장에서 조심할 점</h2>
+<h2 id="s3">3. 편관인 사람이 직장에서 조심할 점</h2>
 <p><strong>버티는 힘이 강한 만큼 번아웃을 조심하고 쉬는 날을 먼저 정하세요.</strong></p>
 
-<h2>4. 2026·2027년에 편관이 드는 사람은?</h2>
+<h2 id="s4">4. 2026·2027년에 편관이 드는 사람은?</h2>
 <p><strong>해의 천간이 일간과 편관 관계가 되는 해에는 편관의 기운이 들어온다고 봅니다.</strong> 2026 병오년에는 <strong>경금</strong> 일간에게, 2027 정미년에는 <strong>신금</strong> 일간에게 편관이 듭니다.</p>
 <div class="saju-inline" style="margin:30px 0;padding:22px 20px 20px;background:linear-gradient(135deg,#1c2142 0%,#2d2553 58%,#41294f 100%);border-radius:18px;color:#fff;box-shadow:0 10px 28px rgba(28,33,66,.22);"><div style="font-size:.74rem;font-weight:800;letter-spacing:.06em;color:#f3d9a6;margin-bottom:8px;">✦ 2027 정미년 · 재미로 보기</div><div style="font-size:1.08rem;font-weight:900;color:#fff;margin-bottom:8px;line-height:1.45;letter-spacing:-.01em;">내 일주와 일지 십신부터 확인</div><div style="font-size:.87rem;line-height:1.75;color:rgba(255,255,255,.8);margin-bottom:12px;">생년월일만 넣으면 일주와 일주 동물이 바로 나오고, 일주 페이지에서 일지 십신을 확인할 수 있습니다.</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;"><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:.76rem;color:#f3d9a6;">📝 서류운</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:.76rem;color:#f3d9a6;">🎤 면접운</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:.76rem;color:#f3d9a6;">🏆 합격운</span><span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:.76rem;color:#f3d9a6;">📅 13개월 달력</span></div><a href="/tools/ilju-calculator" onclick="if(typeof gtag!=='undefined')gtag('event','sipsin_to_calc');" style="display:inline-block;padding:12px 20px;background:linear-gradient(135deg,#f6dfae,#d6a65a);color:#1c2142;border-radius:999px;font-weight:900;text-decoration:none;font-size:.93rem;box-shadow:0 4px 14px rgba(214,166,90,.35);margin:2px 6px 2px 0;">일주 계산기</a> <a href="/tools/job-saju" onclick="if(typeof gtag!=='undefined')gtag('event','saju_inline_click',{page:location.pathname});" style="display:inline-block;padding:11px 18px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;font-weight:800;text-decoration:none;font-size:.9rem;margin:2px 0;">2026~2027 취업운</a></div>
 <p>다른 십신은 <a href="/blog/sipsin-job-guide" style="color:var(--gold);font-weight:600;">십신별 직업 총정리</a>에서 한 번에 볼 수 있습니다.</p>
@@ -119,10 +93,10 @@
 <p>격국(格局)은 보통 월지를 기준으로 정하는 방식이 많이 쓰이며, 월지 십신이 편관이면 흔히 편관격이라고 부릅니다. 다만 같은 편관격이라도 다른 기둥의 구성에 따라 해석이 크게 달라집니다.</p>
 <p><strong>살인상생(殺印相生)</strong> — 편관이 인성을 생하고 인성이 일간을 돕는 구조로, <strong>압박을 공부와 전문성으로 바꾸는</strong> 흐름으로 봅니다. 시험을 거치는 전문직이나 연구직으로 자주 풀이합니다. 편관이 일간을 돕는 기운으로 쓰일 때를 흔히 "편관 용신"이라고 부릅니다.</p>
 <p>이런 풀이는 방향을 잡는 참고로만 쓰고, 실제 직무는 경험과 흥미로 확인하는 것이 좋습니다. 흥미 유형은 <a href="/tools/career-interest-test" style="color:var(--gold);font-weight:600;">나에게 맞는 직업 찾기 테스트</a>, 회사 안 직무는 <a href="/job-test" style="color:var(--gold);font-weight:600;">직무 추천 테스트</a>로 확인할 수 있습니다.</p>
-<h2>일간별 편관 글자표</h2>
+<h2 id="s5">일간별 편관 글자표</h2>
 <p>편관은 일간(나)을 기준으로 정해지는 관계라, 일간마다 편관이 되는 글자가 다릅니다. 지지는 대표 천간(지장간 정기) 기준입니다.</p><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:14px 0;"><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--gray-200);">일간</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--gray-200);">천간</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--gray-200);">지지</th></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">갑목(甲)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">경(庚)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">신(申)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">을목(乙)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">신(辛)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">유(酉)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">병화(丙)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">임(壬)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">해(亥)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">정화(丁)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">계(癸)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">자(子)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">무토(戊)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">갑(甲)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">인(寅)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">기토(己)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">을(乙)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">묘(卯)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">경금(庚)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">병(丙)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">사(巳)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">신금(辛)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">정(丁)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">오(午)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">임수(壬)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">무(戊)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">진(辰), 술(戌)</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">계수(癸)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">기(己)</td><td style="padding:8px;border-bottom:1px solid var(--gray-100);vertical-align:top;">축(丑), 미(未)</td></tr></table></div><p>내 일간은 태어난 날의 천간입니다. 생년월일로 일간을 확인한 뒤 위 표에서 내 사주에 이 글자가 있는지 보면 됩니다.</p>
 
-<h2>편관을 자소서·면접에서 살리는 법</h2>
+<h2 id="s6">편관을 자소서·면접에서 살리는 법</h2>
 <p>압박 속에서 책임을 지고 해낸 경험이 강점입니다. 면접에서 위기 상황 질문이 나오면 판단 기준과 행동 순서를 차분히 말하는 연습을 해 두세요.</p>
 
 <h2>자주 묻는 질문</h2>
@@ -132,17 +106,14 @@
 <p>일간(나)을 기준으로 나를 다스리는 오행, 같은 음양인 관계를 편관이라고 합니다.</p>
 <h3>Q. 2026년에 편관이 드는 사람은?</h3>
 <p>2026 병오년에는 경금 일간에게 편관이 듭니다. 2027 정미년에는 신금 일간입니다.</p>
-<div class="inline-tool-box" style="background:var(--gray-50);border-radius:var(--radius);padding:20px 22px;margin:28px 0;">
-  <div style="font-size:.8rem;font-weight:700;color:var(--text-sub);margin-bottom:10px;">✦ 이 글과 함께 쓰면 좋은 무료 도구</div>
-<a href="/tools/checklist" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 자소서 자가진단 체크리스트</a>
-<a href="/tools/word-count" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 글자수 세기</a>
-</div>
-<div class="hub-banner"><div><div class="hub-banner__label">채용공고 & 기업분석</div><div class="hub-banner__title">주요 기업 채용 분석 + 원티드 공고</div></div><a href="/jobs" class="btn btn--gold">바로가기 →</a></div>
-<div class="chip-row" style="margin:28px 0;padding:18px 20px;background:var(--gray-50,#fafaf7);border-radius:12px;"><div style="font-size:.85rem;font-weight:800;margin-bottom:8px;">✦ 함께 보면 좋은 글·도구</div><a href="/tools/minimum-wage" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 최저임금·시급 계산기</a></div>
-<div class="related-posts">관련 글 → <a href="/tools/ilju-calculator" style="color:var(--gold);font-weight:600;">일주 계산기</a> · <a href="/blog/sipsin-job-guide" style="color:var(--gold);font-weight:600;">십신별 직업 총정리</a> · <a href="/blog/sipsin-jeonggwan" style="color:var(--gold);font-weight:600;">정관 직업</a> · <a href="/tools/job-saju" style="color:var(--gold);font-weight:600;">취업 사주</a></div>
-<div class="related-posts"><div class="container"><h3 style="font-size:1rem;font-weight:900;margin-bottom:14px;">함께 읽으면 좋은 글</h3><ul style="list-style:none;padding:0;margin:0;"><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/civil-servant-cover-letter" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공무원 자소서 쓰는 법 (지원동기·성장과정 예시 + 직렬별 전략)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/civil-servant-motivation-examples" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공무원 지원동기 예시 (직렬별 6종 · 지방직 작성법)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/cover-letter-public-service" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공기업 자소서 쓰는 법 (NCS 기반 완벽 가이드)</a></li></ul></div></div>
+
+
+
+
+
     <div style="margin:40px 0 72px;">  </div></div>
-  </div></div>
+  <div class="related-posts"><section class="next"><h2>이어서 볼 글과 도구</h2><ul><li><a href="/tools/ilju-calculator">일주 계산기</a></li><li><a href="/blog/sipsin-job-guide">십신별 직업 총정리</a></li><li><a href="/blog/sipsin-jeonggwan">정관 직업</a></li><li><a href="/tools/job-saju">취업 사주</a></li><li><a href="/tools/checklist">자소서 자가진단 체크리스트</a></li><li><a href="/tools/word-count">글자수 세기</a></li><li><a href="/tools/minimum-wage">최저임금·시급 계산기</a></li></ul></section></div>
+</div></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -151,8 +122,8 @@
         <div class="footer__brand">좋은 취업</div>
         <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
       </div>
-      <nav class="footer__nav">
-        <a href="/">홈</a><a href="/tests">진단·테스트</a><a href="/aptitude">인적성</a><a href="/company-analysis">공채·기업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/tools">도구</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      <nav class="footer__nav" aria-label="하단 메뉴">
+        <a href="/aptitude">인적성</a><a href="/tools/job-fortune">취업운</a><a href="/tests">진단</a><a href="/career">취업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/company-analysis">공채·기업</a><a href="/tools">도구</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
       </nav>
     </div>
     <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>

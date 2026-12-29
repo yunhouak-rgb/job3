@@ -23,13 +23,13 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "자소서 글자수 세기", "description": "자소서 글자수를 공백 포함/제외, byte 기준으로 실시간 계산하는 무료 도구", "url": "https://jobok.co.kr/tools/word-count", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "좋은 취업", "url": "https://jobok.co.kr/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://jobok.co.kr/tools"}, {"@type": "ListItem", "position": 3, "name": "자소서 글자수 세기", "item": "https://jobok.co.kr/tools/word-count"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자소서 글자수는 공백 포함인가요 제외인가요?", "acceptedAnswer": {"@type": "Answer", "text": "기업마다 다릅니다. \"OO자 이내\"로만 적혀 있으면 대체로 공백 포함이고, \"공백 제외\"가 명시된 경우만 공백을 뺍니다. 지원 사이트 입력창에 카운터가 있다면 그것이 유일한 기준입니다."}}, {"@type": "Question", "name": "1,000byte는 몇 자인가요?", "acceptedAnswer": {"@type": "Answer", "text": "한글을 2byte로 계산하는 방식이면 약 500자, 3byte로 계산하는 방식이면 약 330자입니다. 영문·숫자·공백은 1byte입니다. 방식이 명시되지 않았다면 더 빡빡한 3byte 기준으로 쓰는 편이 안전합니다."}}, {"@type": "Question", "name": "자소서 글자수는 다 채워야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "제한의 80~95%가 가장 안전합니다. 1,000자 제한이면 800~950자입니다. 절반 이하면 성의가 없어 보이고, 100%를 딱 맞추면 분량을 채우려 억지 문장을 넣은 인상을 줄 수 있습니다."}}, {"@type": "Question", "name": "사이트마다 글자수가 다르게 나오는 이유는?", "acceptedAnswer": {"@type": "Answer", "text": "줄바꿈을 글자로 셀지, 연속 공백을 압축할지가 시스템마다 다르기 때문입니다. 워드에서 복사하면 특수문자가 변환되어 byte 수가 달라지기도 합니다. 최종 확인은 실제 지원 사이트에서 하세요."}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8590540653325105"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/site.4842808e.css" />
+  <link rel="stylesheet" href="/assets/site.6d494159.css" />
   <style>.tool-hero { padding: calc(var(--header-h) + 56px) 0 36px; border-bottom:1px solid var(--gray-100); }
 .tool-hero__label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
 .tool-hero__title { font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.035em;margin-bottom:12px;line-height:1.15; }
@@ -69,31 +69,15 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-logo">좋은 취업</a>
-    <nav class="site-nav">
-      <a href="/tests">진단·테스트</a>
-      <a href="/aptitude">인적성</a>
-      <a href="/company-analysis">공채·기업</a>
-      <a href="/cover-letter">자소서</a>
-      <a href="/interview">면접</a>
-      <a href="/labor">퇴사·서류</a>
-      <a href="/tools/job-fortune">취업운</a>
-      <a href="/tools">도구</a>
-      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="nav-top" href="/aptitude">인적성</a><a class="nav-top" href="/tools/job-fortune">취업운</a><a class="nav-top" href="/tests">진단</a>
+      <div class="nav-dd"><a href="/career">취업</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/cover-letter">자소서</a></strong><a href="/cover-letter-examples">항목별 자소서 예시</a><a href="/blog/cover-letter-motivation-examples">지원동기 예시</a><a href="/blog/cover-letter-growth-process-guide">성장과정 쓰는 법</a><a href="/blog/cover-letter-length">자소서 분량</a><a href="/tools/checklist">제출 전 자가진단</a></div><div><strong><a href="/interview">면접</a></strong><a href="/daily-question">면접 예상 질문 100개</a><a href="/blog/interview-atmosphere-signal">면접 합격 시그널</a><a href="/blog/final-interview-pass-rate">최종면접 합격률</a><a href="/blog/document-result-notification">서류 결과 발표 시기</a><a href="/tools/interview-review">면접 복기 테스트</a></div><div><strong><a href="/company-analysis">공채·기업</a></strong><a href="/blog/hiring-schedule-2027-first-half">2027 상반기 공채 일정</a><a href="/company/samsung">삼성전자 채용</a><a href="/company/sk-hynix">SK하이닉스 채용</a><a href="/company/hyundai">현대자동차 채용</a><a href="/jobs">기업별 채용 분석</a></div></div></div></div>
+      <div class="nav-dd"><a href="/tools">도구</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/tools#make">만들기</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/career-description">경력기술서</a><a href="/tools/word-count">자소서 글자수 세기</a><a href="/tools/resignation-letter">사직서 양식</a><a href="/tools/employment-certificate">재직·경력증명서 양식</a></div><div><strong><a href="/tools#calc">계산하기</a></strong><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여</a><a href="/tools/severance">퇴직금</a><a href="/tools/annual-leave">연차</a><a href="/tools/career-length">경력 기간</a></div><div><strong><a href="/labor">퇴사·서류</a></strong><a href="/blog/separation-certificate-guide">이직확인서 조회·발급</a><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a><a href="/blog/unemployment-benefit-how-to-apply">실업급여 신청방법</a><a href="/blog/health-insurance-continuation">퇴사 후 건강보험료</a></div></div></div></div>
+      <button class="nav-menu-btn" type="button" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
     </nav>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/tests">진단·테스트</a>
-  <a href="/aptitude">인적성·NCS</a>
-  <a href="/company-analysis">공채·기업</a>
-  <a href="/blog/hiring-schedule-2027-first-half">공채 일정</a>
-  <a href="/cover-letter">자소서</a>
-  <a href="/interview">면접</a>
-  <a href="/labor">퇴사·서류</a>
-  <a href="/tools/job-fortune">2027 취업운</a>
-  <a href="/tools">취업 도구</a>
-  <a href="/diagnosis">무료 진단 시작하기</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><nav class="mm-top" aria-label="모바일 메뉴"><a href="/aptitude">인적성 100제</a><a href="/tools/job-fortune">2027 취업운</a><a href="/tests">진단·테스트</a></nav><nav class="mm-cols" aria-label="분류"><div><strong><a href="/career">취업</a></strong><a href="/cover-letter">자소서</a><a href="/cover-letter-examples">자소서 예시</a><a href="/interview">면접</a><a href="/daily-question">면접 질문</a><a href="/company-analysis">공채·기업</a><a href="/blog/hiring-schedule-2027-first-half">2027 공채 일정</a></div><div><strong><a href="/tools">도구</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/word-count">글자수 세기</a><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여 계산</a><a href="/labor">퇴사·서류</a><a href="/blog/separation-certificate-guide">이직확인서</a></div></nav></div>
 <main>
   <div class="container">
     <nav class="breadcrumb" style="padding-top:calc(var(--header-h) + 16px);">
@@ -125,7 +109,8 @@
     <div class="wc-seo-content" style="margin:48px 0;padding-top:32px;border-top:1px solid var(--gray-100);">
       <h2 style="font-size:1.3rem;font-weight:900;margin-bottom:16px;letter-spacing:-.02em;">자소서 글자수, 왜 중요할까?</h2>
       <p style="font-size:.92rem;color:var(--text-sub);line-height:1.9;margin-bottom:24px;font-weight:300;">대부분의 기업 자소서는 항목마다 글자수 제한이 있습니다. 보통 공백 포함 기준이며, 일부 기업은 바이트(byte) 수로 제한하기도 합니다. 글자수 제한의 80~95%를 채우는 것이 가장 좋습니다. 너무 짧으면 성의가 없어 보이고, 꽉 채우면 여백 없이 답답해 보일 수 있습니다. 한글 한 글자는 보통 2~3바이트로 계산됩니다.</p>
-      <h2 style="font-size:1.3rem;font-weight:900;margin-bottom:16px;letter-spacing:-.02em;">자주 묻는 질문</h2>
+      <aside class="fn fn--q" id="jb-fn" data-k="diagnosis" data-fd="17"><p class="fn__k">내 자소서 점검, 첫 질문</p><p class="fn__t">자소서 문항의 숨은 의도를 파악하고, 그에 맞게 답할 수 있나요?</p><div class="fn__opts"><button type="button" data-v="5"><i>1</i>매우 잘할 수 있다</button><button type="button" data-v="4"><i>2</i>잘할 수 있다</button><button type="button" data-v="3"><i>3</i>보통이다</button><button type="button" data-v="2"><i>4</i>어렵다</button><button type="button" data-v="1"><i>5</i>매우 어렵다</button></div><p>답하면 40문항 진단으로 이어집니다. 다섯 영역 가운데 먼저 고칠 곳이 무료로 나옵니다.</p></aside>
+<h2 style="font-size:1.3rem;font-weight:900;margin-bottom:16px;letter-spacing:-.02em;">자주 묻는 질문</h2>
       <div style="margin-bottom:14px;"><p style="font-size:.95rem;font-weight:700;margin-bottom:4px;">Q. 공백 포함과 제외 중 어떤 기준인가요?</p><p style="font-size:.9rem;color:var(--text-sub);line-height:1.8;font-weight:300;">기업마다 다릅니다. 공고나 입력란에 명시돼 있으며, 대부분 공백 포함 기준입니다. 명시가 없으면 공백 포함으로 보는 것이 안전합니다.</p></div>
       <div><p style="font-size:.95rem;font-weight:700;margin-bottom:4px;">Q. 바이트는 어떻게 계산되나요?</p><p style="font-size:.9rem;color:var(--text-sub);line-height:1.8;font-weight:300;">한글은 보통 2바이트, 영문·숫자·공백은 1바이트로 계산됩니다. 이 도구는 한글 2바이트 기준으로 계산합니다.</p></div>
     </div>
@@ -193,8 +178,8 @@
         <div class="footer__brand">좋은 취업</div>
         <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
       </div>
-      <nav class="footer__nav">
-        <a href="/">홈</a><a href="/tests">진단·테스트</a><a href="/aptitude">인적성</a><a href="/company-analysis">공채·기업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/tools">도구</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      <nav class="footer__nav" aria-label="하단 메뉴">
+        <a href="/aptitude">인적성</a><a href="/tools/job-fortune">취업운</a><a href="/tests">진단</a><a href="/career">취업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/company-analysis">공채·기업</a><a href="/tools">도구</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
       </nav>
     </div>
     <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>
@@ -253,5 +238,6 @@ function countText(){
   <span class="kf-icon">💬</span>
   <span class="kf-text">자소서·취업 상담</span>
 </a>
+<script src="/assets/funnel.ac9bb88e.js" defer></script>
 </body>
 </html>

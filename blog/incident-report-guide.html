@@ -28,41 +28,25 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "근로·서류", "item": "https://jobok.co.kr/labor"}, {"@type": "ListItem", "position": 3, "name": "경위서 쓰는 법 (시말서 차이·거부할 수 있는 경우)", "item": "https://jobok.co.kr/blog/incident-report-guide"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK51X34WHJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HK51X34WHJ');</script>
-  <link rel="stylesheet" href="/assets/blog.bbf5ec26.css" />
+  <link rel="stylesheet" href="/assets/blog.eb28f4fb.css" />
 <style id="post-meta-wrap">.post-header__meta{flex-wrap:wrap;row-gap:4px}.post-updated{color:var(--text-sub)}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-logo">좋은 취업</a>
-    <nav class="site-nav">
-      <a href="/tests">진단·테스트</a>
-      <a href="/aptitude">인적성</a>
-      <a href="/company-analysis">공채·기업</a>
-      <a href="/cover-letter">자소서</a>
-      <a href="/interview">면접</a>
-      <a href="/labor">퇴사·서류</a>
-      <a href="/tools/job-fortune">취업운</a>
-      <a href="/tools">도구</a>
-      <button class="nav-menu-btn" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="nav-top" href="/aptitude">인적성</a><a class="nav-top" href="/tools/job-fortune">취업운</a><a class="nav-top" href="/tests">진단</a>
+      <div class="nav-dd"><a href="/career">취업</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/cover-letter">자소서</a></strong><a href="/cover-letter-examples">항목별 자소서 예시</a><a href="/blog/cover-letter-motivation-examples">지원동기 예시</a><a href="/blog/cover-letter-growth-process-guide">성장과정 쓰는 법</a><a href="/blog/cover-letter-length">자소서 분량</a><a href="/tools/checklist">제출 전 자가진단</a></div><div><strong><a href="/interview">면접</a></strong><a href="/daily-question">면접 예상 질문 100개</a><a href="/blog/interview-atmosphere-signal">면접 합격 시그널</a><a href="/blog/final-interview-pass-rate">최종면접 합격률</a><a href="/blog/document-result-notification">서류 결과 발표 시기</a><a href="/tools/interview-review">면접 복기 테스트</a></div><div><strong><a href="/company-analysis">공채·기업</a></strong><a href="/blog/hiring-schedule-2027-first-half">2027 상반기 공채 일정</a><a href="/company/samsung">삼성전자 채용</a><a href="/company/sk-hynix">SK하이닉스 채용</a><a href="/company/hyundai">현대자동차 채용</a><a href="/jobs">기업별 채용 분석</a></div></div></div></div>
+      <div class="nav-dd"><a href="/tools">도구</a><div class="nav-panel"><div class="nav-panel__in"><div><strong><a href="/tools#make">만들기</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/career-description">경력기술서</a><a href="/tools/word-count">자소서 글자수 세기</a><a href="/tools/resignation-letter">사직서 양식</a><a href="/tools/employment-certificate">재직·경력증명서 양식</a></div><div><strong><a href="/tools#calc">계산하기</a></strong><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여</a><a href="/tools/severance">퇴직금</a><a href="/tools/annual-leave">연차</a><a href="/tools/career-length">경력 기간</a></div><div><strong><a href="/labor">퇴사·서류</a></strong><a href="/blog/separation-certificate-guide">이직확인서 조회·발급</a><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a><a href="/blog/unemployment-benefit-how-to-apply">실업급여 신청방법</a><a href="/blog/health-insurance-continuation">퇴사 후 건강보험료</a></div></div></div></div>
+      <button class="nav-menu-btn" type="button" onclick="toggleMenu()" id="menuBtn">☰ 메뉴</button>
     </nav>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/tests">진단·테스트</a>
-  <a href="/aptitude">인적성·NCS</a>
-  <a href="/company-analysis">공채·기업</a>
-  <a href="/blog/hiring-schedule-2027-first-half">공채 일정</a>
-  <a href="/cover-letter">자소서</a>
-  <a href="/interview">면접</a>
-  <a href="/labor">퇴사·서류</a>
-  <a href="/tools/job-fortune">2027 취업운</a>
-  <a href="/tools">취업 도구</a>
-  <a href="/diagnosis">무료 진단 시작하기</a>
-</div>
+<div class="mobile-menu" id="mobileMenu"><nav class="mm-top" aria-label="모바일 메뉴"><a href="/aptitude">인적성 100제</a><a href="/tools/job-fortune">2027 취업운</a><a href="/tests">진단·테스트</a></nav><nav class="mm-cols" aria-label="분류"><div><strong><a href="/career">취업</a></strong><a href="/cover-letter">자소서</a><a href="/cover-letter-examples">자소서 예시</a><a href="/interview">면접</a><a href="/daily-question">면접 질문</a><a href="/company-analysis">공채·기업</a><a href="/blog/hiring-schedule-2027-first-half">2027 공채 일정</a></div><div><strong><a href="/tools">도구</a></strong><a href="/tools/resume-builder">이력서 만들기</a><a href="/tools/word-count">글자수 세기</a><a href="/tools/salary">연봉 실수령액</a><a href="/tools/unemployment-benefit">실업급여 계산</a><a href="/labor">퇴사·서류</a><a href="/blog/separation-certificate-guide">이직확인서</a></div></nav></div>
 
 
 
@@ -79,20 +63,9 @@
 
 
 <p>실수를 하고 경위서를 쓰라는 말을 들으면 무엇을 어디까지 써야 할지 막막합니다. 너무 저자세로 쓰면 나중에 불리해지고, 변명처럼 쓰면 인상이 나빠집니다. 작성 순서와 예시, 그리고 쓰지 말아야 할 문장을 정리했습니다.</p>
-<div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">
-  <div style="font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:12px;">📑 목차</div>
-  <ol style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.9;color:var(--text-sub);">
-    <li>경위서·시말서·사유서 차이</li>
-    <li>경위서 작성 순서</li>
-    <li>예시 — 발주 수량 오류</li>
-    <li>쓰지 말아야 할 문장</li>
-    <li>경위서 작성을 거부할 수 있나</li>
-    <li>경위서가 징계로 이어질까</li>
-    <li>상황별 한 줄 가이드</li>
-  </ol>
-</div>
-<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 432" width="100%" role="img" aria-label="경위서 작성 순서" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">경위서 작성 순서</text><rect x="0" y="38" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="83" r="13" fill="#c9a227"/><text x="24" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">① 경과</text><text x="48" y="91" font-size="14.5" fill="#555">언제, 어디서, 무엇이, 어떻게</text><text x="48" y="111" font-size="14.5" fill="#555">일어났는지. 시간 순서대로 씁니다</text><path d="M24 128 l0 10" stroke="#c9a227" stroke-width="2"/><rect x="0" y="138" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="183" r="13" fill="#c9a227"/><text x="24" y="188" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="168" font-size="17" font-weight="800" fill="#1a1a1a">② 원인</text><text x="48" y="191" font-size="14.5" fill="#555">왜 일어났는지. 본인 과실이 있다면 그</text><text x="48" y="211" font-size="14.5" fill="#555">부분을 명확히 적습니다</text><path d="M24 228 l0 10" stroke="#c9a227" stroke-width="2"/><rect x="0" y="238" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="283" r="13" fill="#c9a227"/><text x="24" y="288" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="268" font-size="17" font-weight="800" fill="#1a1a1a">③ 조치</text><text x="48" y="291" font-size="14.5" fill="#555">발생 후 무엇을 했는지. 피해를 줄이기</text><text x="48" y="311" font-size="14.5" fill="#555">위해 한 행동입니다</text><path d="M24 328 l0 10" stroke="#c9a227" stroke-width="2"/><rect x="0" y="338" width="400" height="90" rx="10" fill="#fff8e7" stroke="#e8d9a8"/><circle cx="24" cy="383" r="13" fill="#c9a227"/><text x="24" y="388" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">4</text><text x="48" y="368" font-size="17" font-weight="800" fill="#1a1a1a">④ 재발 방지</text><text x="48" y="391" font-size="14.5" fill="#555">같은 일이 생기지 않도록 무엇을 바꿀지.</text><text x="48" y="411" font-size="14.5" fill="#555">구체적인 방법이어야 합니다</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「경위서 작성 순서」 내용을 한눈에 정리했습니다.</figcaption></figure>
-<h2>1. 경위서·시말서·사유서 차이</h2>
+<nav class="toc" aria-label="목차"><b>목차</b><ol><li><a href="#s1">경위서·시말서·사유서 차이</a></li><li><a href="#s2">경위서 작성 순서</a></li><li><a href="#s3">예시 — 발주 수량 오류</a></li><li><a href="#s4">쓰지 말아야 할 문장</a></li><li><a href="#s5">경위서 작성을 거부할 수 있나</a></li><li><a href="#s6">경위서가 징계로 이어질까</a></li><li><a href="#s7">상황별 한 줄 가이드</a></li></ol></nav>
+<figure id="auto-fig" style="margin:24px 0;"><svg viewBox="0 0 400 432" width="100%" role="img" aria-label="경위서 작성 순서" xmlns="http://www.w3.org/2000/svg" style="max-width:460px;height:auto;font-family:inherit;display:block;"><text x="0" y="22" font-size="18" font-weight="800" fill="#1a1a1a">경위서 작성 순서</text><rect x="0" y="38" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="83" r="13" fill="#1F3BFF"/><text x="24" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text><text x="48" y="68" font-size="17" font-weight="800" fill="#1a1a1a">① 경과</text><text x="48" y="91" font-size="14.5" fill="#555">언제, 어디서, 무엇이, 어떻게</text><text x="48" y="111" font-size="14.5" fill="#555">일어났는지. 시간 순서대로 씁니다</text><path d="M24 128 l0 10" stroke="#1F3BFF" stroke-width="2"/><rect x="0" y="138" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="183" r="13" fill="#1F3BFF"/><text x="24" y="188" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text><text x="48" y="168" font-size="17" font-weight="800" fill="#1a1a1a">② 원인</text><text x="48" y="191" font-size="14.5" fill="#555">왜 일어났는지. 본인 과실이 있다면 그</text><text x="48" y="211" font-size="14.5" fill="#555">부분을 명확히 적습니다</text><path d="M24 228 l0 10" stroke="#1F3BFF" stroke-width="2"/><rect x="0" y="238" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="283" r="13" fill="#1F3BFF"/><text x="24" y="288" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text><text x="48" y="268" font-size="17" font-weight="800" fill="#1a1a1a">③ 조치</text><text x="48" y="291" font-size="14.5" fill="#555">발생 후 무엇을 했는지. 피해를 줄이기</text><text x="48" y="311" font-size="14.5" fill="#555">위해 한 행동입니다</text><path d="M24 328 l0 10" stroke="#1F3BFF" stroke-width="2"/><rect x="0" y="338" width="400" height="90" rx="10" fill="#f1f3ff" stroke="#c5ccff"/><circle cx="24" cy="383" r="13" fill="#1F3BFF"/><text x="24" y="388" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">4</text><text x="48" y="368" font-size="17" font-weight="800" fill="#1a1a1a">④ 재발 방지</text><text x="48" y="391" font-size="14.5" fill="#555">같은 일이 생기지 않도록 무엇을 바꿀지.</text><text x="48" y="411" font-size="14.5" fill="#555">구체적인 방법이어야 합니다</text></svg><figcaption style="font-size:.8rem;color:var(--text-sub);margin-top:6px;">본문 「경위서 작성 순서」 내용을 한눈에 정리했습니다.</figcaption></figure>
+<h2 id="s1">1. 경위서·시말서·사유서 차이</h2>
 <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
 <tr><th style="text-align:left;padding:9px 0;border-bottom:2px solid var(--black);">문서</th><th style="text-align:left;padding:9px 0;border-bottom:2px solid var(--black);">핵심</th><th style="text-align:left;padding:9px 0;border-bottom:2px solid var(--black);">주로 쓰는 상황</th></tr>
 <tr><td style="padding:9px 0;border-bottom:1px solid var(--gray-100);"><strong>경위서</strong></td><td style="padding:9px 0;border-bottom:1px solid var(--gray-100);">사건의 <b>경과와 원인</b>을 객관적으로 기술</td><td style="padding:9px 0;border-bottom:1px solid var(--gray-100);">업무 실수, 사고, 분실, 납기 지연</td></tr>
@@ -103,7 +76,7 @@
 
 
 <figure data-auto-img="1" style="margin:20px 0;"><img src="/assets/dangguel/auto-incident-report-guide-2.webp" alt="경위서 쓰는 법 핵심 정리" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--gray-100);"><figcaption style="font-size:.85rem;color:var(--text-muted,#888);text-align:center;margin-top:6px;">경위서 쓰는 법 핵심 정리</figcaption></figure>
-<h2>2. 경위서 작성 순서</h2>
+<h2 id="s2">2. 경위서 작성 순서</h2>
 <p>구조는 네 단계면 충분합니다.</p>
 <ul>
 <li><strong>① 경과</strong> — 언제, 어디서, 무엇이, 어떻게 일어났는지. 시간 순서대로 씁니다.</li>
@@ -113,14 +86,14 @@
 </ul>
 <p>여기에 인적사항(소속·직위·성명), 작성일, 서명을 붙이면 됩니다. 회사 양식이 있다면 그 양식을 따르세요.</p>
 
-<h2>3. 예시 — 발주 수량 오류</h2>
+<h2 id="s3">3. 예시 — 발주 수량 오류</h2>
 <blockquote><strong>경과</strong><br/>9월 22일 오전 10시, 거래처 A사 발주서를 시스템에 입력하면서 수량 100개를 1,000개로 잘못 입력했습니다. 9월 23일 오후 2시 물류팀 확인 과정에서 오류가 발견됐습니다.<br/><br/>
 <strong>원인</strong><br/>입력 후 발주서 원본과 대조하는 확인 단계를 거치지 않았습니다.<br/><br/>
 <strong>조치</strong><br/>발견 즉시 공급사에 연락해 출고 전 수량을 100개로 정정했으며, 추가 비용은 발생하지 않았습니다. A사에도 일정 변동이 없음을 알렸습니다.<br/><br/>
 <strong>재발 방지</strong><br/>앞으로 발주 입력 후 원본과 수량·단가를 대조하는 체크 절차를 거치고, 1,000개 이상 발주는 팀 내 1인 확인을 받은 뒤 확정하겠습니다.</blockquote>
 <p>이 예시의 특징은 <strong>감정 표현이 없다</strong>는 점입니다. 사실과 조치만으로도 책임감은 충분히 전달됩니다.</p>
 
-<h2>4. 쓰지 말아야 할 문장</h2>
+<h2 id="s4">4. 쓰지 말아야 할 문장</h2>
 <ul>
 <li>❌ <strong>"다시 이런 일이 생기면 어떤 처벌도 감수하겠습니다"</strong> — 나중에 회사와 다툼이 생겼을 때 불리한 근거가 될 수 있습니다. 재발 방지는 <strong>방법</strong>으로 쓰세요.</li>
 <li>❌ <strong>과도한 사과와 자책</strong> — "무능한 저의 불찰로" 같은 표현은 사실 파악에 도움이 되지 않습니다.</li>
@@ -129,7 +102,7 @@
 <li>❌ <strong>사실과 다른 내용</strong> — 작은 부분이라도 나중에 확인되면 문서 전체의 신뢰를 잃습니다.</li>
 </ul>
 
-<h2>5. 경위서 작성을 거부할 수 있나</h2>
+<h2 id="s5">5. 경위서 작성을 거부할 수 있나</h2>
 <p><strong>상황에 따라 다릅니다.</strong> 판례가 둘로 나뉘는 기준을 보여줍니다.</p>
 <ul>
 <li><strong>사실 경위를 보고하는 경위서</strong> — 서울고등법원은 회사가 사건 내용을 파악하고 소명을 듣기 위해 경위서 작성을 요구하는 것 자체는 <strong>징계로 볼 수 없다</strong>고 판단했습니다(2011누411). 정당한 업무 지시로 볼 수 있어, 이유 없이 거부하면 문제가 될 수 있습니다.</li>
@@ -137,7 +110,7 @@
 </ul>
 <div class="answer-box" style="margin:18px 0;"><b>실무적 대응</b> 반성문을 강요받는다면 <strong>사실 경위는 성실히 적고, 반성·사죄 문구는 넣지 않는</strong> 방식으로 제출할 수 있습니다. 경위 보고까지 거부하는 것보다 이 편이 안전합니다.</div>
 
-<h2>6. 경위서가 징계로 이어질까</h2>
+<h2 id="s6">6. 경위서가 징계로 이어질까</h2>
 <p>경위서 제출 자체는 징계가 아닙니다. 다만 <strong>이후 징계 절차의 자료</strong>로 쓰일 수 있습니다. 그래서 내용이 중요합니다.</p>
 <ul>
 <li>제출 전 <strong>사본을 보관</strong>하세요.</li>
@@ -146,7 +119,7 @@
 </ul>
 <p>반성문 강요가 반복되거나 모욕적인 방식이라면 직장 내 괴롭힘에 해당하는지도 검토해 볼 수 있습니다. 개별 사안은 <strong>고용노동부 고객상담센터 1350</strong>(국번 없이)에서 상담받을 수 있습니다.</p>
 
-<h2>7. 상황별 한 줄 가이드</h2>
+<h2 id="s7">7. 상황별 한 줄 가이드</h2>
 <ul>
 <li><strong>지각·결근</strong> — 사유서 성격. 시간, 사유, 연락 여부, 재발 방지 방법</li>
 <li><strong>업무 실수</strong> — 경과, 원인, 피해 규모, 수습 조치</li>
@@ -168,17 +141,14 @@
 <p>사실 경위는 성실히 적되 반성·사죄 문구는 넣지 않는 방식으로 제출할 수 있습니다. 강요가 반복되거나 모욕적이라면 고용노동부 고객상담센터 1350에서 상담받을 수 있습니다.</p>
 <h3>Q. 경위서를 내면 징계를 받나요?</h3>
 <p>경위서 제출 자체는 징계가 아닙니다. 다만 이후 징계 절차에서 자료로 쓰일 수 있으므로 사실대로 쓰고, 사본을 보관하며, 회사가 작성한 문안에 사실과 다른 부분이 있으면 수정을 요청하세요.</p>
-<div class="inline-tool-box" style="background:var(--gray-50);border-radius:var(--radius);padding:20px 22px;margin:28px 0;">
-  <div style="font-size:.8rem;font-weight:700;color:var(--text-sub);margin-bottom:10px;">✦ 이 글과 함께 쓰면 좋은 무료 도구</div>
-<a href="/tools/checklist" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 자소서 자가진단 체크리스트</a>
-<a href="/tools/word-count" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 글자수 세기</a>
-</div>
-<div class="hub-banner"><div><div class="hub-banner__label">채용공고 & 기업분석</div><div class="hub-banner__title">주요 기업 채용 분석 + 원티드 공고</div></div><a href="/jobs" class="btn btn--gold">바로가기 →</a></div>
-<div class="chip-row" style="margin:28px 0;padding:18px 20px;background:var(--gray-50,#fafaf7);border-radius:12px;"><div style="font-size:.85rem;font-weight:800;margin-bottom:8px;">✦ 함께 보면 좋은 글·도구</div><a href="/tools/minimum-wage" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--white);border:1.5px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.85rem;font-weight:700;text-decoration:none;">🔧 최저임금·시급 계산기</a></div>
-<div class="related-posts">관련 글 → <a href="/tools/resignation-checklist" style="color:var(--gold);font-weight:600;">퇴사 체크리스트(기한 자동 계산)</a> · <a href="/blog/resignation-letter-guide" style="color:var(--gold);font-weight:600;">사직서 쓰는 법</a> · <a href="/blog/recommended-resignation-guide" style="color:var(--gold);font-weight:600;">권고사직 대응</a> · <a href="/blog/employment-certificate-guide" style="color:var(--gold);font-weight:600;">퇴직증명서 발급</a> · <a href="/blog/separation-certificate-guide" style="color:var(--gold);font-weight:600;">이직확인서 처리 조회</a> · <a href="/blog/employment-contract-not-written" style="color:var(--gold);font-weight:600;">근로계약서 미작성 신고</a></div>
-<div class="related-posts"><div class="container"><h3 style="font-size:1rem;font-weight:900;margin-bottom:14px;">함께 읽으면 좋은 글</h3><ul style="list-style:none;padding:0;margin:0;"><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/civil-servant-cover-letter" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공무원 자소서 쓰는 법 (지원동기·성장과정 예시 + 직렬별 전략)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/civil-servant-motivation-examples" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공무원 지원동기 예시 (직렬별 6종 · 지방직 작성법)</a></li><li style="padding:8px 0;border-bottom:1px solid var(--gray-100);"><a href="/blog/cover-letter-public-service" style="color:var(--text);text-decoration:none;font-size:.92rem;font-weight:400;">공기업 자소서 쓰는 법 (NCS 기반 완벽 가이드)</a></li></ul></div></div>
+
+
+
+
+
     <div style="margin:40px 0 72px;">  </div></div>
-  </div></div>
+  <div class="related-posts"><section class="next"><h2>이어서 볼 글과 도구</h2><ul><li><a href="/tools/resignation-checklist">퇴사 체크리스트(기한 자동 계산)</a></li><li><a href="/blog/resignation-letter-guide">사직서 쓰는 법</a></li><li><a href="/blog/recommended-resignation-guide">권고사직 대응</a></li><li><a href="/blog/employment-certificate-guide">퇴직증명서 발급</a></li><li><a href="/blog/separation-certificate-guide">이직확인서 처리 조회</a></li><li><a href="/blog/employment-contract-not-written">근로계약서 미작성 신고</a></li><li><a href="/tools/checklist">자소서 자가진단 체크리스트</a></li><li><a href="/tools/word-count">글자수 세기</a></li></ul><details><summary>1개 더 보기</summary><ul><li><a href="/tools/minimum-wage">최저임금·시급 계산기</a></li></ul></details></section></div>
+</div></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -187,8 +157,8 @@
         <div class="footer__brand">좋은 취업</div>
         <div class="footer__tagline">취업 준비의 흐름을 잡아주는 콘텐츠 사이트</div>
       </div>
-      <nav class="footer__nav">
-        <a href="/">홈</a><a href="/tests">진단·테스트</a><a href="/aptitude">인적성</a><a href="/company-analysis">공채·기업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/tools">도구</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
+      <nav class="footer__nav" aria-label="하단 메뉴">
+        <a href="/aptitude">인적성</a><a href="/tools/job-fortune">취업운</a><a href="/tests">진단</a><a href="/career">취업</a><a href="/cover-letter">자소서</a><a href="/interview">면접</a><a href="/company-analysis">공채·기업</a><a href="/tools">도구</a><a href="/labor">퇴사·서류</a><a href="/mind-care">마음관리</a><a href="/fortune">운세</a><a href="https://unse.jobok.co.kr/">무료 사주·신년운세</a><a href="/about">소개</a><a href="/contact">문의</a><a href="/editorial-policy">편집 원칙</a><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a>
       </nav>
     </div>
     <div class="footer__copy">© 2026 좋은 취업 · yuncontest@naver.com</div>
