@@ -305,6 +305,8 @@ function showResult() {
   else if (pct >= 0.6) msg = '좋아요! 틀린 문제 해설을 확인해보세요.';
   else msg = '연습이 더 필요해요. 아래 해설을 꼼꼼히 보세요.';
   document.getElementById('resultMsg').textContent = msg;
+  var sb=document.getElementById('ncsCard');if(!sb){sb=document.createElement('button');sb.id='ncsCard';sb.type='button';sb.className='btn';sb.style.cssText='margin:0 8px 0 0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;border:none;padding:12px 20px;border-radius:99px';sb.textContent='결과 카드로 겨루기';document.getElementById('resultMsg').insertAdjacentElement('afterend',sb);}
+  sb.onclick=function(){jbCard({tool:'ncs',path:'/ncs',kicker:'NCS '+currentCat+' '+total+'문제',big:score===total?total+'개 모두 맞혔어요':total+'개 중 '+score+'개 맞혔어요',viz:{t:'grid',d:problems.map(function(p,i){return answers[i]===p.answer;})},cta:'너는 몇 개 맞힐까?',text:'NCS '+currentCat+' '+total+'문제 중 '+score+'개 맞혔습니다. 무료로 풀고 점수 비교해 보세요.'});};
   document.getElementById('resultBox').classList.add('show');
   document.getElementById('progressFill').style.width = '100%';
 
@@ -347,5 +349,6 @@ restartQuiz();
 </a>
 <script src="/assets/cp.js?v=4" defer></script>
 <script src="/assets/funnel.ac9bb88e.js" defer></script>
+<script src="/assets/share-card.990b0ff3.js" defer></script>
 </body>
 </html>

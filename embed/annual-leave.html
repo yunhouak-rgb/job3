@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>연차 계산기</title><meta name="robots" content="noindex" /><base target="_blank" />
+<script>window.gtag=function(){};</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /><link rel="stylesheet" href="/assets/site.4285fadb.css" /><style>.tool-hero { padding: calc(var(--header-h) + 56px) 0 36px; border-bottom:1px solid var(--gray-100); }
+.tool-hero__label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
+.tool-hero__title { font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.035em;margin-bottom:12px;line-height:1.15; }
+.tool-hero__desc { font-size:.92rem;color:var(--text-sub);max-width:520px;line-height:1.8;font-weight:300; }
+.tab-bar { display:flex;gap:8px;margin:32px 0 0; }
+.tab-btn { flex:1;padding:14px;border-radius:var(--radius);border:1.5px solid var(--gray-200);background:var(--white);font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--text-sub);transition:all .15s; }
+.tab-btn.active { border-color:var(--gold);background:var(--gold);color:var(--white); }
+.tool-box { background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:32px;margin:16px 0 24px; }
+.tool-label { font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:8px;display:block; }
+.tool-input { width:100%;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:1rem;font-family:inherit;margin-bottom:14px;box-sizing:border-box; }
+.tool-input:focus { outline:none;border-color:var(--gold); }
+.result-card { background:var(--black);color:var(--white);padding:28px;border-radius:var(--radius-lg);margin-top:8px; }
+.result-card__big { font-size:2.4rem;font-weight:900;color:var(--gold);margin-bottom:4px; }
+.result-card__sub { font-size:.85rem;color:rgba(255,255,255,.6); }
+.result-row { display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem; }
+.result-row span:first-child { color:rgba(255,255,255,.6); }
+.result-row span:last-child { font-weight:700; }
+.tool-seo { margin: 48px 0 0; padding-top: 32px; border-top: 1px solid var(--gray-100); }
+.tool-seo h2 { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.02em; margin: 28px 0 12px; color: var(--black); }
+.tool-seo h2:first-child { margin-top: 0; }
+.tool-seo h3 { font-size: 1rem; font-weight: 700; margin: 20px 0 8px; color: var(--black); }
+.tool-seo p { font-size: 0.92rem; color: var(--text-sub); line-height: 1.85; margin-bottom: 14px; font-weight: 300; }
+.tool-seo strong { color: var(--text); font-weight: 700; }
+.tool-seo ul, .tool-seo ol { margin: 10px 0 16px; list-style: none; padding: 0; }
+.tool-seo li { font-size: 0.9rem; color: var(--text-sub); font-weight: 300; line-height: 1.75; padding: 4px 0 4px 14px; border-left: 2px solid var(--gray-200); margin-bottom: 5px; }
+.tool-seo li strong { color: var(--text); font-weight: 700; }
+.tool-seo table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.86rem; }
+.tool-seo th { text-align: left; padding: 9px 0; font-weight: 700; border-bottom: 2px solid var(--black); }
+.tool-seo td { padding: 9px 0; color: var(--text-sub); border-bottom: 1px solid var(--gray-100); font-weight: 300; }
+.tool-seo a { color: var(--gold); font-weight: 700; }
+.sev-main { background: var(--black); color: var(--white); border-radius: var(--radius); padding: 22px 24px; margin: 20px 0 16px; }
+.sev-main__label { font-size: .78rem; opacity: .7; margin-bottom: 6px; font-weight: 400; }
+.sev-main__val { font-size: 2rem; font-weight: 900; letter-spacing: -.03em; }
+.sev-main__val span { font-size: 1rem; font-weight: 700; margin-left: 4px; }
+.sev-tbl { width: 100%; border-collapse: collapse; font-size: .88rem; margin-bottom: 14px; }
+.sev-tbl td { padding: 9px 0; border-bottom: 1px solid var(--gray-100); color: var(--text-sub); font-weight: 300; }
+.sev-tbl td:first-child { color: var(--text-muted); width: 46%; }
+.sev-tbl td b { color: var(--text); font-weight: 700; }
+.sev-note { font-size: .82rem; color: var(--text-muted); line-height: 1.75; font-weight: 300; background: var(--gray-50); border-radius: 10px; padding: 12px 14px; }
+.sev-warn { font-size: .86rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; font-weight: 400; line-height: 1.7; }
+.sev-hint { font-size: .8rem; color: var(--text-muted); font-weight: 300; margin: -6px 0 14px; line-height: 1.6; }
+.nx{margin:22px 0 0;padding:22px 20px;background:#faf8f3;border:1px solid #eadfc8;border-radius:14px;}
+.nx__label{font-size:.74rem;font-weight:900;letter-spacing:.05em;color:var(--gold);margin-bottom:7px;}
+.nx__title{font-size:1.02rem;font-weight:900;color:var(--black);margin-bottom:9px;letter-spacing:-.02em;line-height:1.5;}
+.nx__desc{font-size:.91rem;color:var(--text-sub);line-height:1.85;font-weight:300;margin-bottom:13px;}
+.nx__desc b{color:var(--text);font-weight:700;}
+.nx__links{display:flex;gap:8px;flex-wrap:wrap;}
+.nx__links a{display:inline-block;padding:8px 15px;background:var(--white);border:1.5px solid #e2d9c6;border-radius:99px;color:var(--text);font-size:.85rem;font-weight:700;text-decoration:none;}
+.nx--warn{background:#fffbeb;border-color:#fde68a;}
+.nx--warn .nx__label{color:#b45309;}</style><style id="t4">
+main .tool-hero{padding:26px 0 4px!important;}
+.t4 .nx{background:#eef2fc!important;border-color:#d5def5!important;}
+.tool-seo h3{font-size:1.05rem!important;margin:20px 0 4px!important;}
+.tool-seo li a,.tool-seo p a{color:var(--pt);text-decoration:underline;text-underline-offset:3px;}
+.t4{border:1px solid #dfe5f0;border-radius:24px;background:rgba(255,255,255,.78);padding:26px 28px;margin:24px 0;}
+.t4 h2{font-size:1.2rem;margin:0 0 12px;}
+.tt{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:18px;}
+.tt button{border:0;border-bottom:2.5px solid transparent;background:none;min-height:44px;padding:0;font-family:inherit;font-weight:600;font-size:1.02rem;color:#4b5571;cursor:pointer;}
+.tt button[aria-selected=true]{color:var(--pt);border-color:var(--pt);}
+.tp{display:none;}.tp.on{display:block;}
+.t4 input[type=text],.t4 input[type=date],.t4 input[type=number]{height:50px;padding:0 16px;border:1.5px solid rgba(19,27,54,.18);border-radius:14px;background:#fff;font-family:inherit;font-weight:500;font-size:1.02rem;color:var(--ink);min-width:0;width:100%;}
+.t4 input:focus,.t4 textarea:focus{outline:0;border-color:var(--pt);}
+.t4 label{font-size:.95rem;font-weight:600;color:#4b5571;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}.g2 label input{margin-top:6px;}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500!important;cursor:pointer;}.ck input{width:18px;height:18px;accent-color:#2f54d8;}
+.lb{border:0;background:none;color:var(--pt);font-family:inherit;font-weight:600;font-size:1rem;min-height:44px;padding:0;cursor:pointer;margin-right:18px;}
+.lb.x{color:#6b7590;font-weight:500;}
+.big{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;line-height:1.2;color:var(--pt);font-variant-numeric:tabular-nums;}
+.rw{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #e3e8f2;}.rw:last-child{border:0;}.rw span{color:#4b5571;}.rw b{font-variant-numeric:tabular-nums;text-align:right;}
+.t4 textarea{width:100%;min-height:230px;border:1.5px solid rgba(19,27,54,.18);border-radius:18px;padding:16px 18px;font-family:inherit;font-weight:400;font-size:1.02rem;line-height:1.75;color:var(--ink);background:#fff;resize:vertical;}
+.t4 table{width:100%;border-collapse:collapse;}.t4 th,.t4 td{text-align:left;padding:10px 6px;border-bottom:1px solid #e3e8f2;font-size:1rem;}.t4 th{border-bottom:1.5px solid var(--ink);}
+.t4 td:last-child,.t4 th:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+@media (max-width:600px){.t4{padding:20px 18px;}.g2{grid-template-columns:1fr;}.big{font-size:2.2rem;}}
+</style><style>html,body{background:#fff;margin:0}body{padding:4px;font-family:"Pretendard Variable",Pretendard,sans-serif;color:#131b36}
+body .t4,body .tool-box{margin:0!important;border:1px solid #dfe5f0;border-radius:18px;padding:20px 18px}
+body .tab-bar,body .ui-quick{margin-top:0!important}
+.nx,.sev-next,#wcNext{display:none!important}
+.emf{margin:12px 4px 6px;font-size:.9rem;line-height:1.6;color:#4b5571}.emf a{color:#2445b4;text-decoration:underline;text-underline-offset:3px}</style></head><body>
+<div class="t4"><div class="tt" role="tablist"><button type="button" role="tab" aria-selected="true">입사일 기준</button><button type="button" role="tab" aria-selected="false">회계연도 기준</button></div>
+<div class="g2"><label>입사일<input type="date" id="jD"></label><label>기준일<input type="date" id="bD"></label><label>이미 쓴 연차 (일)<input type="number" id="uD" inputmode="decimal" min="0" step="0.5" placeholder="0"></label><label>월 통상임금 (만원, 선택)<input type="number" id="wD" inputmode="numeric" min="0" placeholder="넣으면 수당도 계산"></label></div>
+<div id="lR" aria-live="polite"></div><p style="margin:12px 0 0;color:#4b5571;font-size:.95rem">상시근로자 5인 이상, 주 40시간, 개근과 출근율 80% 이상을 전제로 합니다.</p></div>
+<p class="emf"><a href="/tools/annual-leave?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=annual-leave" rel="nofollow noopener">계산 기준과 예시 보기</a> 좋은 취업</p>
+<script>function toggleMenu(){const m=document.getElementById('mobileMenu');const b=document.getElementById('menuBtn');m.classList.toggle('open');b.textContent=m.classList.contains('open')?'✕ 닫기':'☰ 메뉴';}
+document.addEventListener('click',function(e){const m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!document.getElementById('menuBtn').contains(e.target)){m.classList.remove('open');document.getElementById('menuBtn').textContent='☰ 메뉴';}});
+
+function d(id){return document.getElementById(id);}
+function dayDiff(a,b){return Math.round((b-a)/86400000);}
+function addMonths(dt,n){var y=dt.getFullYear(),m=dt.getMonth(),day=dt.getDate();
+  var t=new Date(y,m+n,1);var last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();
+  t.setDate(Math.min(day,last));return t;}
+function fmt(dt){return dt.toISOString().slice(0,10);}
+
+function annualForYear(n){ // n = 만 근속연수 (1 이상)
+  if(n<1) return 0;
+  var v = 15 + Math.floor((n-1)/2);
+  return Math.min(v,25);
+}
+
+
+function nxBox(ev,g,warn){
+  var links=g.l.map(function(x){
+    return '<a href="'+x[0]+'" onclick="if(typeof gtag!==\'undefined\')gtag(\'event\',\''+ev+'\',{to:\''+x[0]+'\'});">'+x[1]+'</a>';
+  }).join('');
+  return '<div class="nx'+(warn?' nx--warn':'')+'"><div class="nx__label">다음 단계</div>'
+    +'<div class="nx__title">'+g.t+'</div><div class="nx__desc">'+g.d+'</div>'
+    +'<div class="nx__links">'+links+'</div></div>';
+}
+
+function leaveNext(years, monthly, total, nextV){
+  var g, warn=false;
+  if(years===0){
+    g={t:'1년이 되는 날 15일이 한꺼번에 생깁니다',
+       d:'지금은 <b>1개월 개근마다 1일</b>씩 쌓이는 구간입니다(최대 11일). 입사 1년이 되고 출근율 80%를 넘으면 <b>15일이 일괄 발생</b>합니다. 다만 1년 미만 기간에 생긴 연차는 <b>입사일로부터 1년</b>이 사용 기한이니, 그전에 쓰지 않으면 소멸합니다.',
+       l:[['/tools/annual-leave-pay','미사용 연차수당 계산'],['/tools/career-length','재직일수 확인']]};
+  } else if(years>=3 && years<21){
+    var gasan=Math.min(15+Math.floor((years-1)/2),25)-15;
+    g={t:'가산휴가 '+gasan+'일이 붙어 있습니다',
+       d:'3년 이상 계속근로자는 <b>매 2년마다 1일</b>이 가산됩니다. 다음 입사기념일에는 <b>'+nextV+'일</b>이 발생합니다. 회사가 기본 15일만 주고 있다면 가산분을 확인해 보세요.',
+       l:[['/tools/annual-leave-pay','연차수당 계산'],['/tools/severance','퇴직금 계산'],['/tools/overtime-pay','초과근무 수당']]};
+  } else if(years>=21){
+    g={t:'연차 한도 25일에 도달했습니다',
+       d:'가산휴가를 포함한 <b>법정 상한이 25일</b>입니다. 이보다 더 주는 회사도 있지만 법이 요구하는 최소는 여기까지입니다. 쓰지 못한 연차는 <b>1일 통상임금 × 미사용 일수</b>로 정산받습니다.',
+       l:[['/tools/annual-leave-pay','연차수당 계산'],['/tools/severance','퇴직금 계산']]};
+  } else {
+    g={t:'못 쓴 연차는 수당으로 받습니다',
+       d:'연차는 <b>발생일로부터 1년</b> 안에 써야 합니다. 소멸하면 원칙적으로 <b>미사용 연차수당</b>을 청구할 수 있습니다. 다만 회사가 적법하게 <b>연차사용촉진제도</b>를 시행했다면 지급 의무가 면제될 수 있습니다.',
+       l:[['/tools/annual-leave-pay','연차수당 계산'],['/tools/severance','퇴직금에 반영되나'],['/worker-type','내 업무 성향 보기']]};
+  }
+  return nxBox('leave_next_click',g,warn);
+}
+
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},DAY=864e5,W='일월화수목금토';
+function P(v){if(!v)return null;var a=v.split('-');return Date.UTC(+a[0],a[1]-1,+a[2]);}
+function I(t){return new Date(t).toISOString().slice(0,10);}
+function T(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}
+function K(t){var d=new Date(t);return d.getUTCFullYear()+'.'+(d.getUTCMonth()+1)+'.'+d.getUTCDate()+'.';}
+function AM(a,n){var x=new Date(a),q=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+n,1)),l=new Date(Date.UTC(q.getUTCFullYear(),q.getUTCMonth()+1,0)).getUTCDate();return Date.UTC(q.getUTCFullYear(),q.getUTCMonth(),Math.min(x.getUTCDate(),l));}
+function row(k,v){return '<div class="rw"><span>'+k+'</span><b>'+v+'</b></div>';}
+
+function Y(n){return n<1?0:Math.min(15+Math.floor((n-1)/2),25);}
+function yrs(j,b){var y=0;while(AM(j,(y+1)*12)<=b)y++;return y;}
+function mon(j,b){var m=0;while(m<11&&AM(j,m+1)<=b)m++;return m;}
+/* 입사일 기준: 지금 쓸 수 있는 연차, 내역, 다음 발생 */
+function byJoin(j,b){var y=yrs(j,b),h=[],m=mon(j,b);h.push(['1년 미만 월 단위',m,AM(j,12)]);for(var n=1;n<=y;n++)h.push(['만 '+n+'년 ('+K(AM(j,n*12))+')',Y(n),AM(j,(n+1)*12)]);
+ return {now:y?Y(y):m,h:h,next:y?[AM(j,(y+1)*12),Y(y+1)]:m<11?[AM(j,m+1),1]:[AM(j,12),15],y:y};}
+/* 회계연도 기준: 1월 1일 부여분 + 아직 1년이 안 된 월 단위 연차 */
+function byYear(j,b){var jy=new Date(j).getUTCFullYear(),by=new Date(b).getUTCFullYear(),h=[],m=mon(j,b),y=yrs(j,b),cur=0;h.push(['1년 미만 월 단위',m,AM(j,12)]);
+ for(var q=jy+1;q<=by;q++){var t=Date.UTC(q,0,1),k=yrs(j,t),v=k>=1?Y(k):Math.round(15*((t-j)/DAY)/365*100)/100;h.push([q+'년 1월 1일'+(k<1?' (비례)':''),v,Date.UTC(q+1,0,1)]);cur=v;}
+ var t2=Date.UTC(by+1,0,1),k2=yrs(j,t2),v2=k2>=1?Y(k2):Math.round(15*((t2-j)/DAY)/365*100)/100;
+ return {now:Math.round((cur+(y<1?m:0))*100)/100,h:h,next:[t2,v2],y:y};}
+var mode=0,sent=0;
+function go(){var j=P($('jD').value),b=P($('bD').value),o=$('lR');if(j===null||b===null){o.innerHTML='';return;}if(b<j){o.innerHTML='<p style="color:#b3263a;font-weight:600;margin:14px 0 0">기준일이 입사일보다 빠릅니다.</p>';return;}
+ var r=mode?byYear(j,b):byJoin(j,b),u=Math.max(0,parseFloat($('uD').value)||0),w=parseFloat($('wD').value)||0,left=Math.round((r.now-u)*100)/100;
+ var h='<p style="margin:18px 0 0;color:#4b5571">'+(u?'남은 연차':'지금 쓸 수 있는 연차')+'</p><p class="big" style="margin:0 0 6px">'+left+'일</p>';
+ if(left<0)h+='<p style="color:#b3263a;margin:0 0 6px">발생한 연차보다 '+(-left)+'일 더 썼습니다. 퇴사할 때 정산 대상이 될 수 있습니다.</p>';
+ if(u)h+=row('발생',r.now+'일')+row('사용',u+'일');
+ h+=row('근속','만 '+r.y+'년 '+Math.floor((b-AM(j,r.y*12))/DAY)+'일')+row('다음 발생',K(r.next[0])+' '+r.next[1]+'일');
+ if(w>0&&left>0)h+=row('남은 연차를 수당으로 (세전)','약 '+Math.round(w*10000/209*8*left).toLocaleString()+'원');
+ h+='<details style="margin-top:8px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pt);font-weight:600">발생 내역 보기</summary>'+r.h.map(function(x){return row(x[0],x[1]+'일, '+K(x[2]-DAY)+'까지');}).join('')+'</details>';
+ h+='<p style="margin:10px 0 0;color:#4b5571;font-size:.95rem">'+(mode?'1월 1일에 한꺼번에 주는 방식입니다. 소수점 처리와 가산 시점은 회사 규정에 따라 다릅니다.':'앞 기간에 쓰지 못한 연차는 기한이 지난 것으로 보고 뺐습니다.')+'</p>'+leaveNext(r.y,r.now,0,r.next[1]);o.innerHTML=h;
+ if(!sent){sent=1;try{gtag('event','tool_calc',{tool:'annual-leave'});}catch(e){}}}
+var tb=[].slice.call(document.querySelectorAll('.tt button')),tp=[].slice.call(document.querySelectorAll('.tp'));tb.forEach(function(b,i){b.onclick=function(){mode=i;tb.forEach(function(x,k){x.setAttribute('aria-selected',i===k);});go();};});
+$('bD').value=I(T());['jD','bD','uD','wD'].forEach(function(i){$(i).addEventListener('input',go);});window.__al={j:byJoin,y:byYear,P:P,I:I};
+})();
+</script>
+</body></html>

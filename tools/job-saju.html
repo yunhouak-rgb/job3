@@ -429,15 +429,18 @@ function calc(){
      +(shared||shareIx<0?'':'<div class="sjg"><div><b>친구에게 공유하면 '+rows[shareIx][0][1]+'월 풀이를 바로 열어 드려요</b><p>카카오톡·인스타·문자로 공유하면 한 달이 더 열립니다. PC에서는 링크가 복사됩니다.</p><button type="button" onclick="shareUnlock()">공유하고 '+rows[shareIx][0][1]+'월 열기</button></div></div>');
     ev('saju_paywall_view');
   }
-  html+='<div class="sjn"><button type="button" onclick="shareUnlock()">공유하기</button><a href="/tools/job-fortune">오늘의 카드</a><a href="/tools/new-year-job-luck-2027">신년 직장운</a></div>'
+  html+='<div class="sjn"><button type="button" onclick="sjCard()">결과 카드 만들기</button><a href="/tools/job-fortune">오늘의 카드</a><a href="/tools/new-year-job-luck-2027">신년 직장운</a></div>'
    +'<p class="sj-note">전통 명리의 일간과 해·달 천간의 십신 관계를 바탕으로 한 재미 콘텐츠이며 합격 여부를 예측하지 않습니다. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있습니다.</p>';
   out.innerHTML=html;
+  var un=isUnlocked(),c=Math.floor(st/2),bm=bestIx>=0?rows[bestIx][0]:null;
+  window.sjCard=function(){var see=function(ix){return un||open(ix);};jbCard({tool:'job-saju',path:'/tools/job-saju',kicker:'2027 합격 달력',big:bm?'내 합격운 달은 '+bm[1]+'월':'나의 2027 합격 달력',line:gzName+', '+ACOL[c]+' '+ANI[br][1],viz:{t:'months',d:rows.map(function(x,ix){return [x[0][1],see(ix)?TG[x[1]][1][2]:null];})},cta:'너는 몇 월이 강해?',foot:'재미로 보는 콘텐츠',note:'생일은 카드에 들어가지 않습니다.',text:'2027년 합격 달력을 봤어요. '+(bm?'합격운이 강한 달은 '+bm[1]+'월! ':'')+'너는 몇 월이 강해?',done:un?null:sjShared});};
   var sb=d('sjSticky');
   if(!isUnlocked() && d('sjPay')){ if(!sb){sb=document.createElement('div');sb.id='sjSticky';document.body.appendChild(sb);}
     sb.innerHTML='<button type="button" onclick="document.getElementById(\'sjPay\').scrollIntoView({behavior:\'smooth\'});ev(\'saju_sticky_click\');">'+gzName+' 합격운 강한 달 보기 →</button>'; }
   else if(sb){ sb.parentNode.removeChild(sb); }
   ev('saju_calc',{element:EL[de],from:tg.from});
 }
+function sjShared(){try{if(localStorage.getItem('sj-shared')==='1')return;localStorage.setItem('sj-shared','1');}catch(e){} ev('saju_share_unlock'); calc();}
 function shareUnlock(){ var u=location.origin+location.pathname; var data={title:'2027년 내 합격운이 강한 달은?', text:'생년월일만 넣으면 일주로 2027 취업 달력을 알려줘요', url:u};
   function done(){ try{localStorage.setItem('sj-shared','1');}catch(e){} ev('saju_share_unlock'); calc(); }
   if(navigator.share){ navigator.share(data).then(done).catch(function(){}); }
@@ -446,5 +449,6 @@ document.addEventListener('DOMContentLoaded',function(){var q=new URLSearchParam
 
 </script>
 <script src="/assets/deep-report.js?v=4" defer></script>
+<script src="/assets/share-card.990b0ff3.js" defer></script>
 </body>
 </html>

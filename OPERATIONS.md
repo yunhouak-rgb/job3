@@ -1803,3 +1803,13 @@ cd job3-site && cat OPERATIONS.md
 - 글자 링크 4개를 채운 버튼으로 바꾸고 제목 바로 아래로 올림. 문구: 내 생일로 확인하기 / 10문제 풀어 보기 / 내 약점 찾기 / 내 답 고쳐 보기. 옆에 걸리는 시간·조건 표시. 예시를 누르면 그 카드 버튼을 한 번 강조
 - 측정: home_go(to) 클릭, home_sample 대비 home_go 비율. 재측정 2027-01-05
 - 같은 날 추가: 결과 예시 카드의 무료·유료 리포트 구분 줄 삭제(운영자 지시). 무료·유료 차이는 홈 자주 묻는 질문에만 남김
+
+### 2026-12-29 (14) 결과 공유 카드·계산기 퍼가기
+- **결과 카드**: assets/share-card.<해시>.js (원본 scripts/share/share-card.js, 배치 wire_card.py). 1080x1350 이미지를 브라우저에서 그림, 서버 전송 없음. 적용 7곳: aptitude, ncs, gsat, diagnosis, worker-type, tools/career-interest-test, tools/job-saju. 생일·이름은 카드에 넣지 않음. 합격 달력은 무료로 열린 달만 표시하고 나머지는 '?'
+- GA: share_card_open(tool), share_card(tool, how=native|save|link). 유입: utm_source=share & utm_medium=card
+- **퍼가기**: /tools/embed(안내·코드 복사), embed/*.html 8종(dday, word-count, neis-byte-counter, career-length, annual-leave, salary, unemployment-benefit, weekly-holiday-pay). **해당 도구를 고치면 저장소 루트에서 `python3 scripts/embed_build.py` 재실행**
+- embed/*는 광고·GA 없음, noindex, X-Frame-Options 해제(_headers). 링크는 nofollow(구글 위젯 링크 정책). 점검 스크립트의 embed 8건 경고(noindex·description·canonical·GA 등)는 의도된 것
+- GA: embed_copy(tool, how). 유입: utm_source=embed & utm_medium=widget
+- 네이버 블로그(스마트에디터 ONE)는 HTML 미지원이라 링크만 가능
+- 실업급여 계산기 결과표 스타일 누락(sev-sub, sev-table) 수정, 연봉·퇴직금·실업급여·주휴수당 결과를 밝은 디자인으로 통일(style#r4)
+- 재측정: 2027-01-12 share_card, embed_copy, utm share/embed 세션

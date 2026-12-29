@@ -21,3 +21,7 @@
 /latpeed-assets/*
   Access-Control-Allow-Origin: https://www.latpeed.com
   X-Robots-Tag: noindex
+
+/embed/*
+  ! X-Frame-Options
+  X-Robots-Tag: noindex

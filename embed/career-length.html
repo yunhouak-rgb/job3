@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>경력 계산기</title><meta name="robots" content="noindex" /><base target="_blank" />
+<script>window.gtag=function(){};</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /><link rel="stylesheet" href="/assets/site.4285fadb.css" /><style>.tool-hero { padding: calc(var(--header-h) + 56px) 0 36px; border-bottom:1px solid var(--gray-100); }
+.tool-hero__label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
+.tool-hero__title { font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.035em;margin-bottom:12px;line-height:1.15; }
+.tool-hero__desc { font-size:.92rem;color:var(--text-sub);max-width:520px;line-height:1.8;font-weight:300; }
+.tab-bar { display:flex;gap:8px;margin:32px 0 0; }
+.tab-btn { flex:1;padding:14px;border-radius:var(--radius);border:1.5px solid var(--gray-200);background:var(--white);font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--text-sub);transition:all .15s; }
+.tab-btn.active { border-color:var(--gold);background:var(--gold);color:var(--white); }
+.tool-box { background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:32px;margin:16px 0 24px; }
+.tool-label { font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:8px;display:block; }
+.tool-input { width:100%;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:1rem;font-family:inherit;margin-bottom:14px;box-sizing:border-box; }
+.tool-input:focus { outline:none;border-color:var(--gold); }
+.result-card { background:var(--black);color:var(--white);padding:28px;border-radius:var(--radius-lg);margin-top:8px; }
+.result-card__big { font-size:2.4rem;font-weight:900;color:var(--gold);margin-bottom:4px; }
+.result-card__sub { font-size:.85rem;color:rgba(255,255,255,.6); }
+.result-row { display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem; }
+.result-row span:first-child { color:rgba(255,255,255,.6); }
+.result-row span:last-child { font-weight:700; }
+.tool-seo { margin: 48px 0 0; padding-top: 32px; border-top: 1px solid var(--gray-100); }
+.tool-seo h2 { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.02em; margin: 28px 0 12px; color: var(--black); }
+.tool-seo h2:first-child { margin-top: 0; }
+.tool-seo h3 { font-size: 1rem; font-weight: 700; margin: 20px 0 8px; color: var(--black); }
+.tool-seo p { font-size: 0.92rem; color: var(--text-sub); line-height: 1.85; margin-bottom: 14px; font-weight: 300; }
+.tool-seo strong { color: var(--text); font-weight: 700; }
+.tool-seo ul, .tool-seo ol { margin: 10px 0 16px; list-style: none; padding: 0; }
+.tool-seo li { font-size: 0.9rem; color: var(--text-sub); font-weight: 300; line-height: 1.75; padding: 4px 0 4px 14px; border-left: 2px solid var(--gray-200); margin-bottom: 5px; }
+.tool-seo li strong { color: var(--text); font-weight: 700; }
+.tool-seo table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.86rem; }
+.tool-seo th { text-align: left; padding: 9px 0; font-weight: 700; border-bottom: 2px solid var(--black); }
+.tool-seo td { padding: 9px 0; color: var(--text-sub); border-bottom: 1px solid var(--gray-100); font-weight: 300; }
+.tool-seo a { color: var(--gold); font-weight: 700; }
+.sev-main { background: var(--black); color: var(--white); border-radius: var(--radius); padding: 22px 24px; margin: 20px 0 16px; }
+.sev-main__label { font-size: .78rem; opacity: .7; margin-bottom: 6px; font-weight: 400; }
+.sev-main__val { font-size: 2rem; font-weight: 900; letter-spacing: -.03em; }
+.sev-main__val span { font-size: 1rem; font-weight: 700; margin-left: 4px; }
+.sev-tbl { width: 100%; border-collapse: collapse; font-size: .88rem; margin-bottom: 14px; }
+.sev-tbl td { padding: 9px 0; border-bottom: 1px solid var(--gray-100); color: var(--text-sub); font-weight: 300; }
+.sev-tbl td:first-child { color: var(--text-muted); width: 46%; }
+.sev-tbl td b { color: var(--text); font-weight: 700; }
+.sev-note { font-size: .82rem; color: var(--text-muted); line-height: 1.75; font-weight: 300; background: var(--gray-50); border-radius: 10px; padding: 12px 14px; }
+.sev-warn { font-size: .86rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; font-weight: 400; line-height: 1.7; }
+.sev-hint { font-size: .8rem; color: var(--text-muted); font-weight: 300; margin: -6px 0 14px; line-height: 1.6; }
+.nx{margin:22px 0 0;padding:22px 20px;background:#faf8f3;border:1px solid #eadfc8;border-radius:14px;}
+.nx__label{font-size:.74rem;font-weight:900;letter-spacing:.05em;color:var(--gold);margin-bottom:7px;}
+.nx__title{font-size:1.02rem;font-weight:900;color:var(--black);margin-bottom:9px;letter-spacing:-.02em;line-height:1.5;}
+.nx__desc{font-size:.91rem;color:var(--text-sub);line-height:1.85;font-weight:300;margin-bottom:13px;}
+.nx__desc b{color:var(--text);font-weight:700;}
+.nx__links{display:flex;gap:8px;flex-wrap:wrap;}
+.nx__links a{display:inline-block;padding:8px 15px;background:var(--white);border:1.5px solid #e2d9c6;border-radius:99px;color:var(--text);font-size:.85rem;font-weight:700;text-decoration:none;}
+.nx--warn{background:#fffbeb;border-color:#fde68a;}
+.nx--warn .nx__label{color:#b45309;}</style><style id="t4">
+main .tool-hero{padding:26px 0 4px!important;}
+.t4 .nx{background:#eef2fc!important;border-color:#d5def5!important;}
+.tool-seo h3{font-size:1.05rem!important;margin:20px 0 4px!important;}
+.tool-seo li a,.tool-seo p a{color:var(--pt);text-decoration:underline;text-underline-offset:3px;}
+.t4{border:1px solid #dfe5f0;border-radius:24px;background:rgba(255,255,255,.78);padding:26px 28px;margin:24px 0;}
+.t4 h2{font-size:1.2rem;margin:0 0 12px;}
+.tt{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:18px;}
+.tt button{border:0;border-bottom:2.5px solid transparent;background:none;min-height:44px;padding:0;font-family:inherit;font-weight:600;font-size:1.02rem;color:#4b5571;cursor:pointer;}
+.tt button[aria-selected=true]{color:var(--pt);border-color:var(--pt);}
+.tp{display:none;}.tp.on{display:block;}
+.t4 input[type=text],.t4 input[type=date],.t4 input[type=number]{height:50px;padding:0 16px;border:1.5px solid rgba(19,27,54,.18);border-radius:14px;background:#fff;font-family:inherit;font-weight:500;font-size:1.02rem;color:var(--ink);min-width:0;width:100%;}
+.t4 input:focus,.t4 textarea:focus{outline:0;border-color:var(--pt);}
+.t4 label{font-size:.95rem;font-weight:600;color:#4b5571;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}.g2 label input{margin-top:6px;}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500!important;cursor:pointer;}.ck input{width:18px;height:18px;accent-color:#2f54d8;}
+.lb{border:0;background:none;color:var(--pt);font-family:inherit;font-weight:600;font-size:1rem;min-height:44px;padding:0;cursor:pointer;margin-right:18px;}
+.lb.x{color:#6b7590;font-weight:500;}
+.big{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;line-height:1.2;color:var(--pt);font-variant-numeric:tabular-nums;}
+.rw{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #e3e8f2;}.rw:last-child{border:0;}.rw span{color:#4b5571;}.rw b{font-variant-numeric:tabular-nums;text-align:right;}
+.t4 textarea{width:100%;min-height:230px;border:1.5px solid rgba(19,27,54,.18);border-radius:18px;padding:16px 18px;font-family:inherit;font-weight:400;font-size:1.02rem;line-height:1.75;color:var(--ink);background:#fff;resize:vertical;}
+.t4 table{width:100%;border-collapse:collapse;}.t4 th,.t4 td{text-align:left;padding:10px 6px;border-bottom:1px solid #e3e8f2;font-size:1rem;}.t4 th{border-bottom:1.5px solid var(--ink);}
+.t4 td:last-child,.t4 th:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+@media (max-width:600px){.t4{padding:20px 18px;}.g2{grid-template-columns:1fr;}.big{font-size:2.2rem;}}
+</style><style id="t5">.ab{margin:0 0 34px;}.ab h2{font-size:1.2rem!important;line-height:1.45;margin:0 0 10px;}.ab table{width:100%;border-collapse:collapse;margin:14px 0 6px;}.ab th,.ab td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid #e3e8f2;font-size:.98rem;line-height:1.6;}.ab th{border-bottom:1.5px solid #131b36;}.ab td:first-child{font-weight:600;white-space:nowrap;}.ab .nt{color:#4b5571;font-size:.93rem;}@media(max-width:600px){.ab th,.ab td{padding:9px 5px;font-size:.93rem;}}</style><style>html,body{background:#fff;margin:0}body{padding:4px;font-family:"Pretendard Variable",Pretendard,sans-serif;color:#131b36}
+body .t4,body .tool-box{margin:0!important;border:1px solid #dfe5f0;border-radius:18px;padding:20px 18px}
+body .tab-bar,body .ui-quick{margin-top:0!important}
+.nx,.sev-next,#wcNext{display:none!important}
+.emf{margin:12px 4px 6px;font-size:.9rem;line-height:1.6;color:#4b5571}.emf a{color:#2445b4;text-decoration:underline;text-underline-offset:3px}</style></head><body>
+<div class="t4"><div id="cr"></div><button class="lb" type="button" id="cAdd">회사 추가</button><label class="ck"><input type="checkbox" id="cOv" checked> 겹친 기간은 한 번만 계산</label><div id="resCar" aria-live="polite"></div></div>
+<p class="emf"><a href="/tools/career-length?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=career-length" rel="nofollow noopener">계산 기준과 예시 보기</a> 좋은 취업</p>
+<script>function toggleMenu(){const m=document.getElementById('mobileMenu');const b=document.getElementById('menuBtn');m.classList.toggle('open');b.textContent=m.classList.contains('open')?'✕ 닫기':'☰ 메뉴';}
+document.addEventListener('click',function(e){const m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!document.getElementById('menuBtn').contains(e.target)){m.classList.remove('open');document.getElementById('menuBtn').textContent='☰ 메뉴';}});
+
+
+function nxBox(ev,g,warn){
+  var links=g.l.map(function(x){
+    return '<a href="'+x[0]+'" onclick="if(typeof gtag!==\'undefined\')gtag(\'event\',\''+ev+'\',{to:\''+x[0]+'\'});">'+x[1]+'</a>';
+  }).join('');
+  return '<div class="nx'+(warn?' nx--warn':'')+'"><div class="nx__label">다음 단계</div>'
+    +'<div class="nx__title">'+g.t+'</div><div class="nx__desc">'+g.d+'</div>'
+    +'<div class="nx__links">'+links+'</div></div>';
+}
+
+function carNext(totalDays, cnt){
+  var g, warn=false;
+  var years = totalDays/365;
+  if(totalDays<365){
+    g={t:'1년 미만이면 달라지는 것들',
+       d:'재직 1년 미만이면 <b>법정 퇴직금 대상이 아닙니다.</b> 연차도 1개월 개근마다 1일씩만 발생합니다. 경력직 지원 자격도 대개 1년 이상을 요구하므로, 퇴사 시점을 조정할 수 있다면 1년을 채우는 편이 유리합니다.',
+       l:[['/tools/severance','퇴직금 기준 확인'],['/tools/annual-leave','연차 발생 확인']]};
+  } else if(cnt>=3){
+    g={t:'여러 회사 경력은 정리 방식이 중요합니다',
+       d:'<b>'+cnt+'개 기간</b>을 합산했습니다. 이력서에는 <b>총 경력을 맨 위에 요약</b>하고 각 회사를 최근 순으로 적으세요. 짧은 경력도 숨기지 마세요. <b>4대보험 이력으로 확인</b>되므로 공백으로 두면 오히려 질문을 받습니다.',
+       l:[['/tools/resume-builder','이력서 만들기'],['/tools/career-description','경력기술서 작성'],['/blog/job-change-salary-raise','이직 연봉 협상']]};
+  } else if(years>=3){
+    g={t:'경력기술서를 따로 준비하세요',
+       d:'3년 이상이면 이력서만으로 성과를 다 담기 어렵습니다. 경력직 전형에서는 <b>이력서와 경력기술서가 자소서보다 우선순위가 높습니다.</b> STAR 구조로 프로젝트 3~5개를 정리해 두세요.',
+       l:[['/tools/career-description','경력기술서 작성'],['/tools/resume-builder','이력서 만들기'],['/tools/raise','연봉 인상률 계산']]};
+  } else {
+    g={t:'경력을 반올림하지 마세요',
+       d:'2년 9개월을 "3년"으로 쓰면 <b>경력증명서와 대조될 때 신뢰가 깎입니다.</b> 정확히 적는 편이 낫습니다. 지원 자격이 "3년 이상"이라면 몇 개월 차이로 서류에서 걸릴 수 있으니 기간을 먼저 확인하세요.',
+       l:[['/tools/resume-builder','이력서 만들기'],['/tools/career-description','경력기술서 작성'],['/tools/severance','퇴직금 계산']]};
+  }
+  return nxBox('car_next_click',g,warn);
+}
+
+
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},DAY=864e5,rows=[],sent=0;
+function P(v){if(!v)return null;var a=v.split('-');return Date.UTC(+a[0],a[1]-1,+a[2]);}
+function T(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}
+function I(t){return new Date(t).toISOString().slice(0,10);}
+/* a일부터 b일까지(양쪽 포함) 년·개월·일 */
+function ymd(a,b){b+=DAY;var x=new Date(a),y=new Date(b),m=(y.getUTCFullYear()-x.getUTCFullYear())*12+y.getUTCMonth()-x.getUTCMonth();function add(n){var q=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+n,1)),l=new Date(Date.UTC(q.getUTCFullYear(),q.getUTCMonth()+1,0)).getUTCDate();return Date.UTC(q.getUTCFullYear(),q.getUTCMonth(),Math.min(x.getUTCDate(),l));}if(add(m)>b)m--;return [Math.floor(m/12),m%12,Math.round((b-add(m))/DAY)];}
+function tx(r){return ((r[0]?r[0]+'년 ':'')+(r[1]?r[1]+'개월 ':'')+(r[2]?r[2]+'일':'')).trim()||'0일';}
+function sum(l){var y=0,m=0,d=0;l.forEach(function(r){y+=r[0];m+=r[1];d+=r[2];});m+=Math.floor(d/30);d%=30;y+=Math.floor(m/12);m%=12;return [y,m,d];}
+function merge(l){l=l.slice().sort(function(a,b){return a[0]-b[0];});var o=[];l.forEach(function(x){var p=o[o.length-1];if(p&&x[0]<=p[1])p[1]=Math.max(p[1],x[1]);else o.push(x.slice());});return o;}
+function add(){var w=document.createElement('div');w.style.cssText='padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid #e3e8f2';w.innerHTML='<div class="g2"><label>입사일<input type="date" class="a"></label><label>퇴사일<input type="date" class="b"></label></div><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><label class="ck"><input type="checkbox" class="n"> 재직 중 (오늘까지)</label><button type="button" class="lb x">삭제</button></div>';
+ var r={w:w,a:w.querySelector('.a'),b:w.querySelector('.b'),n:w.querySelector('.n')};r.n.onchange=function(){r.b.disabled=r.n.checked;if(r.n.checked)r.b.value=I(T());go();};r.a.oninput=r.b.oninput=go;w.querySelector('.lb').onclick=function(){if(rows.length<2){r.a.value=r.b.value='';r.n.checked=false;r.b.disabled=false;}else{rows.splice(rows.indexOf(r),1);w.remove();}go();};rows.push(r);$('cr').appendChild(w);}
+function row(k,v){return '<div class="rw"><span>'+k+'</span><b>'+v+'</b></div>';}
+function go(){var l=[],bad=0;rows.forEach(function(r){var a=P(r.a.value),b=r.n.checked?T():P(r.b.value);if(a===null||b===null)return;if(b<a){bad=1;return;}l.push([a,b]);});
+ if(!l.length){$('resCar').innerHTML=bad?'<p style="color:#b3263a;font-weight:600">퇴사일이 입사일보다 빠릅니다. 날짜를 확인하세요.</p>':'';return;}
+ var u=$('cOv').checked?merge(l):l,s=sum(u.map(function(x){return ymd(x[0],x[1]);})),d=u.reduce(function(n,x){return n+Math.round((x[1]-x[0])/DAY)+1;},0),raw=l.reduce(function(n,x){return n+Math.round((x[1]-x[0])/DAY)+1;},0),mo=s[0]*12+s[1],line='총 경력 '+((s[0]?s[0]+'년 ':'')+(s[1]||!s[0]?s[1]+'개월':'')).trim()+(l.length>1?'('+l.length+'개사)':'');
+ $('resCar').innerHTML='<p class="big" style="margin:12px 0 6px">'+tx(s)+'</p>'+row('개월로는',mo+'개월'+(s[2]?' '+s[2]+'일':''))+row('총 재직일수',d.toLocaleString()+'일')+row('재직일수 ÷ 365','약 '+(d/365).toFixed(2)+'년')+(raw>d?row('겹쳐서 뺀 기간',(raw-d).toLocaleString()+'일'):'')+(l.length>1?l.map(function(x,i){return row((i+1)+'번째 회사',tx(ymd(x[0],x[1])));}).join(''):'')+row('이력서 문구',line)+'<button type="button" class="lb" id="cCp">문구 복사</button>'+(bad?'<p style="color:#b3263a">퇴사일이 입사일보다 빠른 줄은 뺐습니다.</p>':'')+(typeof carNext==='function'?carNext(d,l.length):'');
+ $('cCp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(line):Promise.reject()).then(function(){b.textContent='복사했습니다';},function(){b.textContent=line;});};
+ if(!sent){sent=1;try{gtag('event','tool_calc',{tool:'career-length'});}catch(e){}}}
+$('cAdd').onclick=function(){add();};$('cOv').onchange=go;add();window.__cr={ymd:ymd,sum:sum,merge:merge,P:P};
+})();
+</script>
+</body></html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>나이스 바이트 계산기</title><meta name="robots" content="noindex" /><base target="_blank" />
+<script>window.gtag=function(){};</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /><link rel="stylesheet" href="/assets/site.4285fadb.css" /><style>.tool-hero { padding: calc(var(--header-h) + 56px) 0 36px; border-bottom:1px solid var(--gray-100); }
+.tool-hero__label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
+.tool-hero__title { font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.035em;margin-bottom:12px;line-height:1.15; }
+.tool-hero__desc { font-size:.92rem;color:var(--text-sub);max-width:520px;line-height:1.8;font-weight:300; }
+.tool-box { background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:32px;margin:36px 0; }
+.tool-input { width:100%;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:1rem;font-family:inherit;margin-bottom:14px;box-sizing:border-box; }
+.tool-input:focus { outline:none;border-color:var(--gold); }
+.tool-label { font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:8px;display:block; }
+.tool-textarea { width:100%;min-height:200px;padding:16px;border:1.5px solid var(--gray-200);border-radius:var(--radius);font-size:.95rem;font-family:inherit;line-height:1.7;resize:vertical;box-sizing:border-box; }
+.tool-textarea:focus { outline:none;border-color:var(--gold); }
+.result-card { background:var(--black);color:var(--white);padding:28px;border-radius:var(--radius-lg);margin-top:20px; }
+.result-card__big { font-size:2.4rem;font-weight:900;color:var(--gold);margin-bottom:4px; }
+.result-card__sub { font-size:.85rem;color:rgba(255,255,255,.6); }
+.result-row { display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem; }
+.result-row span:first-child { color:rgba(255,255,255,.6); }
+.result-row span:last-child { font-weight:700; }
+.stat-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px; }
+.stat-box { background:var(--gray-50);padding:18px;border-radius:var(--radius);text-align:center; }
+.stat-box__num { font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:-.02em; }
+.stat-box__label { font-size:.72rem;color:var(--text-muted);margin-top:4px; }
+.tool-seo { margin: 48px 0 0; padding-top: 32px; border-top: 1px solid var(--gray-100); }
+.tool-seo h2 { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.02em; margin: 28px 0 12px; color: var(--black); }
+.tool-seo h2:first-child { margin-top: 0; }
+.tool-seo p { font-size: 0.92rem; color: var(--text-sub); line-height: 1.85; margin-bottom: 14px; font-weight: 300; }
+.tool-seo strong { color: var(--text); font-weight: 700; }
+.nx{margin:20px 0 0;padding:20px;background:#faf8f3;border:1px solid #eadfc8;border-radius:14px;}
+.nx__label{font-size:.74rem;font-weight:900;letter-spacing:.05em;color:var(--gold);margin-bottom:7px;}
+.nx__title{font-size:1.02rem;font-weight:900;color:var(--black);margin-bottom:9px;letter-spacing:-.02em;line-height:1.5;}
+.nx__desc{font-size:.91rem;color:var(--text-sub);line-height:1.85;font-weight:300;margin-bottom:13px;}
+.nx__desc b{color:var(--text);font-weight:700;}
+.nx__links{display:flex;gap:8px;flex-wrap:wrap;}
+.nx__links a{display:inline-block;padding:8px 15px;background:var(--white);border:1.5px solid #e2d9c6;border-radius:99px;color:var(--text);font-size:.85rem;font-weight:700;text-decoration:none;}
+.nx__links a.nx--buy{background:var(--black);border-color:var(--black);color:var(--white);}
+</style><style id="t4">
+main .tool-hero{padding:26px 0 4px!important;}
+.t4 .nx{background:#eef2fc!important;border-color:#d5def5!important;}
+.tool-seo h3{font-size:1.05rem!important;margin:20px 0 4px!important;}
+.tool-seo li a,.tool-seo p a{color:var(--pt);text-decoration:underline;text-underline-offset:3px;}
+.t4{border:1px solid #dfe5f0;border-radius:24px;background:rgba(255,255,255,.78);padding:26px 28px;margin:24px 0;}
+.t4 h2{font-size:1.2rem;margin:0 0 12px;}
+.tt{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:18px;}
+.tt button{border:0;border-bottom:2.5px solid transparent;background:none;min-height:44px;padding:0;font-family:inherit;font-weight:600;font-size:1.02rem;color:#4b5571;cursor:pointer;}
+.tt button[aria-selected=true]{color:var(--pt);border-color:var(--pt);}
+.tp{display:none;}.tp.on{display:block;}
+.t4 input[type=text],.t4 input[type=date],.t4 input[type=number]{height:50px;padding:0 16px;border:1.5px solid rgba(19,27,54,.18);border-radius:14px;background:#fff;font-family:inherit;font-weight:500;font-size:1.02rem;color:var(--ink);min-width:0;width:100%;}
+.t4 input:focus,.t4 textarea:focus{outline:0;border-color:var(--pt);}
+.t4 label{font-size:.95rem;font-weight:600;color:#4b5571;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}.g2 label input{margin-top:6px;}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500!important;cursor:pointer;}.ck input{width:18px;height:18px;accent-color:#2f54d8;}
+.lb{border:0;background:none;color:var(--pt);font-family:inherit;font-weight:600;font-size:1rem;min-height:44px;padding:0;cursor:pointer;margin-right:18px;}
+.lb.x{color:#6b7590;font-weight:500;}
+.big{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;line-height:1.2;color:var(--pt);font-variant-numeric:tabular-nums;}
+.rw{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #e3e8f2;}.rw:last-child{border:0;}.rw span{color:#4b5571;}.rw b{font-variant-numeric:tabular-nums;text-align:right;}
+.t4 textarea{width:100%;min-height:230px;border:1.5px solid rgba(19,27,54,.18);border-radius:18px;padding:16px 18px;font-family:inherit;font-weight:400;font-size:1.02rem;line-height:1.75;color:var(--ink);background:#fff;resize:vertical;}
+.t4 table{width:100%;border-collapse:collapse;}.t4 th,.t4 td{text-align:left;padding:10px 6px;border-bottom:1px solid #e3e8f2;font-size:1rem;}.t4 th{border-bottom:1.5px solid var(--ink);}
+.t4 td:last-child,.t4 th:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+@media (max-width:600px){.t4{padding:20px 18px;}.g2{grid-template-columns:1fr;}.big{font-size:2.2rem;}}
+</style><style id="t5">.ab{margin:0 0 34px;}.ab h2{font-size:1.2rem!important;line-height:1.45;margin:0 0 10px;}.ab table{width:100%;border-collapse:collapse;margin:14px 0 6px;}.ab th,.ab td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid #e3e8f2;font-size:.98rem;line-height:1.6;}.ab th{border-bottom:1.5px solid #131b36;}.ab td:first-child{font-weight:600;white-space:nowrap;}.ab .nt{color:#4b5571;font-size:.93rem;}@media(max-width:600px){.ab th,.ab td{padding:9px 5px;font-size:.93rem;}}</style><style>html,body{background:#fff;margin:0}body{padding:4px;font-family:"Pretendard Variable",Pretendard,sans-serif;color:#131b36}
+body .t4,body .tool-box{margin:0!important;border:1px solid #dfe5f0;border-radius:18px;padding:20px 18px}
+body .tab-bar,body .ui-quick{margin-top:0!important}
+.nx,.sev-next,#wcNext{display:none!important}
+.emf{margin:12px 4px 6px;font-size:.9rem;line-height:1.6;color:#4b5571}.emf a{color:#2445b4;text-decoration:underline;text-underline-offset:3px}</style></head><body>
+<div class="t4"><div class="g2"><label>항목 (2026학년도 고등학교)<select id="nK" class="tool-input" style="margin:6px 0 0;height:50px"><option value="1500">세부능력 및 특기사항 (과목별) 1,500바이트</option><option value="1500">자율·자치활동 특기사항 1,500바이트</option><option value="1500">동아리활동 특기사항 1,500바이트</option><option value="1500">진로활동 특기사항 1,500바이트</option><option value="900">행동특성 및 종합의견 900바이트</option><option value="0">직접 입력</option></select></label><label>한도 (바이트)<input type="number" id="nL" inputmode="numeric" value="1500"></label></div>
+<textarea id="nT" style="margin-top:14px" placeholder="생기부에 쓸 글을 붙여 넣으세요" aria-label="바이트를 셀 글"></textarea>
+<p style="margin:14px 0 0;color:#4b5571">바이트</p><p class="big" style="margin:0"><span id="nB">0</span></p><div id="nR" aria-live="polite" style="margin:8px 0 10px"></div>
+<div class="rw"><span>글자수 (공백 포함)</span><b id="nC">0자</b></div><div class="rw"><span>글자수 (공백 제외)</span><b id="nN">0자</b></div><div class="rw"><span>줄바꿈</span><b id="nE">0번</b></div>
+<label class="ck"><input type="checkbox" id="n2"> 엔터를 2바이트로 세기</label><br><button class="lb" type="button" id="nCp">전체 복사</button><button class="lb x" type="button" id="nX">지우기</button></div>
+<p class="emf"><a href="/tools/neis-byte-counter?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=neis-byte-counter" rel="nofollow noopener">계산 기준과 예시 보기</a> 좋은 취업</p>
+<script>
+function toggleMenu(){const m=document.getElementById('mobileMenu');const b=document.getElementById('menuBtn');m.classList.toggle('open');b.textContent=m.classList.contains('open')?'✕ 닫기':'☰ 메뉴';}
+document.addEventListener('click',function(e){const m=document.getElementById('mobileMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!document.getElementById('menuBtn').contains(e.target)){m.classList.remove('open');document.getElementById('menuBtn').textContent='☰ 메뉴';}});
+
+
+function nxBox(ev,g){
+  var links=g.l.map(function(x){
+    var cls=x[2]?' class="nx--buy"':'';
+    return '<a href="'+x[0]+'"'+cls+' onclick="if(typeof gtag!==\'undefined\')gtag(\'event\',\''+ev+'\',{to:\''+x[0]+'\'});">'+x[1]+'</a>';
+  }).join('');
+  return '<div class="nx"><div class="nx__label">다음 단계</div>'
+    +'<div class="nx__title">'+g.t+'</div><div class="nx__desc">'+g.d+'</div>'
+    +'<div class="nx__links">'+links+'</div></div>';
+}
+
+function wcNext(n){
+  var g;
+  if(n===0){ return ''; }
+  if(n<300){
+    g={t:'아직 분량이 부족합니다',
+       d:'대부분의 자소서 문항은 <b>500~1,000자</b>를 요구합니다. 분량이 짧다면 대개 <b>행동 서술이 빠져</b> 있습니다. 무엇을 했고 왜 그렇게 판단했는지를 더하면 자연스럽게 채워집니다.',
+       l:[['/tools/star','STAR로 경험 늘리기'],['/blog/cover-letter-experience-question','경험 구체화']]};
+  } else if(n<=1100){
+    g={t:'분량은 적당합니다 — 이제 밀도',
+       d:'글자수는 맞았으니 <b>같은 분량에 무엇이 담겼는지</b>가 남았습니다. 숫자가 하나 이상 있는지, 마지막 문장이 직무와 닿아 있는지 확인하세요. <b>상투어가 많으면 분량만 차고 내용은 비어 보입니다.</b>',
+       l:[['/tools/keyword','상투어 분석'],['/tools/checklist','제출 전 자가진단']]};
+  } else {
+    g={t:'줄여야 합니다 — 무엇을 뺄까',
+       d:'초과분을 줄일 때는 <b>배경 설명부터</b> 덜어내세요. 상황(S)과 과제(T)는 두세 문장이면 충분하고, <b>행동(A)과 결과(R)는 남겨야</b> 합니다. 형용사와 접속사를 정리하면 10~15%는 줄어듭니다.',
+       l:[['/tools/keyword','불필요한 표현 찾기'],['/blog/cover-letter-length','적정 분량 기준']]};
+  }
+  return nxBox('wc_next_click',g);
+}
+
+
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},t=$('nT'),sent=0;
+function by(s,e){var n=0;for(var c of s){var p=c.codePointAt(0);n+=c==='\n'?e:p<128?1:p<2048?2:p<65536?3:4;}return n;}
+function go(){var v=t.value.replace(/\r/g,''),a=Array.from(v),e=$('n2').checked?2:1,b=by(v,e),L=parseInt($('nL').value,10)||0;
+$('nB').textContent=b.toLocaleString();$('nC').textContent=a.length.toLocaleString()+'자';$('nN').textContent=a.filter(function(x){return !/\s/.test(x);}).length.toLocaleString()+'자';$('nE').textContent=(v.split('\n').length-1)+'번';
+if(L){var o=b>L,p=Math.round(b/L*100),d=Math.abs(L-b);$('nR').innerHTML='<div style="height:8px;border-radius:9px;background:rgba(19,27,54,.1);overflow:hidden"><div style="height:100%;border-radius:9px;width:'+Math.min(100,p)+'%;background:'+(o?'#b3263a':'#2f54d8')+'"></div></div><p style="margin:8px 0 0;font-weight:600;color:'+(o?'#b3263a':'inherit')+'">'+d.toLocaleString()+'바이트 '+(o?'넘었습니다':'남았습니다')+' (한글 약 '+(o?Math.ceil(d/3):Math.floor(d/3)).toLocaleString()+'자)</p>';}else $('nR').innerHTML='';
+if(a.length>20&&!sent){sent=1;try{gtag('event','tool_calc',{tool:'neis'});}catch(e){}}}
+t.oninput=$('nL').oninput=$('n2').onchange=go;$('nK').onchange=function(){if(+this.value)$('nL').value=this.value;else{$('nL').focus();$('nL').select();}go();};$('nL').addEventListener('input',function(){$('nK').value=['1500','900'].indexOf(this.value)<0?'0':$('nK').value;});
+$('nCp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='복사했습니다';},function(){t.select();b.textContent='선택했습니다. 복사하세요';});setTimeout(function(){b.textContent='전체 복사';},1800);};
+$('nX').onclick=function(){t.value='';go();t.focus();};go();
+})();
+</script>
+</body></html>

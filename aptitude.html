@@ -497,8 +497,8 @@ function showResult() {
   else if (pct >= 0.6) msg = '좋아요! 틀린 문제 해설을 확인해보세요.';
   else msg = '연습이 더 필요해요. 아래 해설을 꼼꼼히 보세요.';
   document.getElementById('resultMsg').textContent = msg;
-  var sb=document.getElementById('aptShareBtn'); if(!sb){sb=document.createElement('button');sb.id='aptShareBtn';sb.className='btn';sb.style.cssText='margin:12px 8px 0 0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;border:none;padding:12px 20px;border-radius:99px';sb.textContent='결과 공유하기';document.getElementById('resultMsg').insertAdjacentElement('afterend',sb);}
-  sb.onclick=function(){jbShare('인적성 '+currentCat+' '+total+'문제 중 '+score+'개 맞혔습니다. 무료로 풀어 보고 점수 비교해 보세요.',null,'aptitude');};
+  var sb=document.getElementById('aptShareBtn'); if(!sb){sb=document.createElement('button');sb.id='aptShareBtn';sb.className='btn';sb.style.cssText='margin:12px 8px 0 0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;border:none;padding:12px 20px;border-radius:99px';sb.textContent='결과 카드로 겨루기';document.getElementById('resultMsg').insertAdjacentElement('afterend',sb);}
+  sb.onclick=function(){jbCard({tool:'aptitude',path:'/aptitude',kicker:'인적성 '+currentCat+' '+total+'문제',big:score===total?total+'개 모두 맞혔어요':total+'개 중 '+score+'개 맞혔어요',viz:{t:'grid',d:problems.map(function(p,i){return answers[i]===p.answer;})},cta:'너는 몇 개 맞힐까?',text:'인적성 '+currentCat+' '+total+'문제 중 '+score+'개 맞혔습니다. 무료로 풀고 점수 비교해 보세요.'});};
   document.getElementById('resultBox').classList.add('show');
   document.getElementById('progressFill').style.width = '100%';
 
@@ -641,5 +641,6 @@ function jbShare(text,url,tool){var u=url||location.origin+location.pathname;try
 function alertBox(m){var b=document.createElement('div');b.textContent=m;b.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2a44;color:#fff;padding:12px 18px;border-radius:10px;font-size:.88rem;z-index:9999;max-width:90%';document.body.appendChild(b);setTimeout(function(){b.remove();},2600);}
 </script>
 <script>function aptPrint(){var el=document.querySelector('.apt-static');if(!el)return;if(typeof gtag!=='undefined')gtag('event','apt_print');var w=window.open('','_blank');w.document.write('<'+'html><'+'head><meta charset="utf-8"><'+'title>인적성검사 문제 100제 · 좋은 취업<\/title><'+'style>body{font-family:sans-serif;line-height:1.7;padding:24px;font-size:13px}h2{font-size:18px}h3{font-size:15px;margin-top:18px}details{display:block}summary{font-weight:700}<\/style><\/head><'+'body>'+el.innerHTML.replace(/<details/g,'<details open')+'<p>출처: jobok.co.kr/aptitude<\/p><\/body><\/html>');w.document.close();w.focus();setTimeout(function(){w.print();},400);}</script>
+<script src="/assets/share-card.990b0ff3.js" defer></script>
 </body>
 </html>

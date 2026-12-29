@@ -450,6 +450,7 @@ header:not(.site-header) h1{font-size:1.6rem;}
             <div class="share-section">
                 <h3>결과 공유하기</h3>
                 <div class="share-buttons">
+                    <button type="button" class="share-btn" style="background:#2f54d8;color:#fff" onclick="dxCard()">결과 카드 만들기</button>
                     <button onclick="shareKakao()" class="share-btn kakao-btn">
                          카카오톡
                     </button>
@@ -1257,6 +1258,7 @@ function renderWeakArea(sectionScores){
                 return '<div class="rs-row' + (i === lo && gap ? ' lo' : i === hi && gap ? ' hi' : '') + '"><span>' + DX_AREA[i] + '</span><i><b style="width:' + v + '%"></b></i><em>' + v + '</em><small>' + (i === lo && gap ? '먼저 채울 곳' : i === hi && gap ? '가장 강한 곳' : '') + '</small></div>';
             }).join('');
             document.querySelector('#recommendation .analysis-text').textContent = DX_G[grade][1];
+            window.dxCard = function() { jbCard({ tool: 'diagnosis', path: '/diagnosis', kicker: '취업 준비 진단 40문항', big: gap < 10 ? '다섯 영역이 고르게 왔어요' : '내 강점은 ' + DX_AREA[hi], line: '다음에 채울 곳은 ' + DX_AREA[lo] + '입니다', viz: { t: 'bars', d: pct.map(function(v, i) { return [DX_AREA[i], v]; }), hi: gap < 10 ? -1 : hi, max: 100 }, cta: '너는 뭐가 제일 강할까?', text: '취업 준비 진단을 해 봤습니다. ' + (gap < 10 ? '다섯 영역이 고르게 나왔어요.' : '가장 강한 곳은 ' + DX_AREA[hi] + '입니다.') }); };
         }
 
         function scrollToTop() {
@@ -1528,5 +1530,6 @@ function dxReserve(){
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search).get('code');if(q)dxApply(q);else{var c=dxGet('dx-code');if(c)dxDecrypt(c);}});</script>
 <script>function toggleMenu(){var m=document.getElementById('mobileMenu'),b=document.getElementById('menuBtn');if(!m||!b)return;m.classList.toggle('open');b.textContent=m.classList.contains('open')?'✕ 닫기':'☰ 메뉴';}</script>
+<script src="/assets/share-card.990b0ff3.js" defer></script>
 </body>
 </html>
