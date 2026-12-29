@@ -59,7 +59,7 @@ body.home .site-header .container,body.home .footer .container,.wr,.sc{max-width
 .cd .tip{color:var(--ink);font-weight:500;}
 .cd dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0 4px;font-size:.97rem;}
 .cd dt{font-weight:600;}.cd dd{margin:0;color:var(--sub);}
-.go{display:flex;align-items:center;gap:16px;margin:16px 0 8px;}
+.go{display:flex;align-items:center;gap:16px;margin:16px 0 0;}
 .go .pill{min-width:212px;min-height:54px;font-size:1.06rem;font-weight:700;box-shadow:0 14px 26px -14px rgba(47,84,216,.75);}
 .go span{font-size:.95rem;color:var(--sub);word-break:keep-all;}
 .go .pill.hi{animation:hi 1s var(--eo);}

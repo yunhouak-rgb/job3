@@ -39,7 +39,7 @@ CD=[('2027 합격 달력','지원을 몰아서 낼 달과 준비할 달을 나�
 ('인적성 100문제','풀면 바로 채점되고 어디서 점수가 새는지 보입니다.',f2,'100문제와 해설, 영역별 점수','약점 맞춤 4주 계획, 추가 40문제','/aptitude','10문제 풀어 보기|가입 없이 바로 채점'),
 ('취업 준비도 진단','40문항에 답하면 다섯 영역 가운데 빈 곳이 드러납니다.',f3,'총점과 약한 영역, 먼저 할 일','문항별 처방과 4주 계획','/diagnosis','내 약점 찾기|40문항, 5~10분'),
 ('면접 복기','분위기를 풀이하고, 막힌 답을 쓸 수 있는 문장으로 바꿉니다.',f4,'시그널 해석, 점수, 답 하나 고치기','나머지 막힌 질문의 예시 답과 꼬리 질문','/tools/interview-review','내 답 고쳐 보기|3분이면 끝')]
-sm='<section class="sc"><h2>해 보면 이런 결과가 나옵니다</h2><p class="sub">예시를 눌러 보세요. 시작은 모두 무료이고 가입도 필요 없습니다. 더 자세한 내용만 유료 리포트로 나눴습니다.</p><div class="cd">'+''.join(f'<article>{v}<h3>{t}</h3><p>{d}</p><div class="go"><a class="pill" href="{u}" data-e="home_go">{b.split("|")[0]}{AR}</a><span>{b.split("|")[1]}</span></div><dl><dt>무료</dt><dd>{f}</dd><dt>유료 리포트</dt><dd>{x}</dd></dl></article>' for t,d,v,f,x,u,b in CD)+'</div></section>'
+sm='<section class="sc"><h2>해 보면 이런 결과가 나옵니다</h2><p class="sub">예시를 눌러 보세요. 시작은 모두 무료이고 가입도 필요 없습니다.</p><div class="cd">'+''.join(f'<article>{v}<h3>{t}</h3><p>{d}</p><div class="go"><a class="pill" href="{u}" data-e="home_go">{b.split("|")[0]}{AR}</a><span>{b.split("|")[1]}</span></div></article>' for t,d,v,f,x,u,b in CD)+'</div></section>'
 # 공채
 def gr(rows,span,months,first):
     o=''
