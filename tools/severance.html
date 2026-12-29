@@ -352,6 +352,7 @@ function taxBlock(pay, days){
     +'</div>';
 }
 
+function ymdL(t){return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);}
 function calcSeverance(){
   var joinV=d('joinDate').value, leaveV=d('leaveDate').value;
   var out=d('resSev');
@@ -401,7 +402,7 @@ function calcSeverance(){
    '<div class="sev-main__val">'+won(sev)+'<span>원</span></div></div>'+
    '<table class="sev-tbl">'+
    '<tr><td>재직일수</td><td>'+workDays.toLocaleString('ko-KR')+'일 ('+y+'년 '+mo+'개월 '+dd+'일)</td></tr>'+
-   '<tr><td>평균임금 산정기간</td><td>'+start.toISOString().slice(0,10)+' ~ '+leave.toISOString().slice(0,10)+' ('+periodDays+'일)</td></tr>'+
+   '<tr><td>평균임금 산정기간</td><td>'+ymdL(start)+' ~ '+ymdL(leave)+' ('+periodDays+'일)</td></tr>'+
    '<tr><td>3개월 임금총액</td><td>'+won(wage3)+'원</td></tr>'+
    '<tr><td>상여금 산입 (연간×3/12)</td><td>'+won(bonus*3/12)+'원</td></tr>'+
    '<tr><td>연차수당 산입 (연간×3/12)</td><td>'+won(annual*3/12)+'원</td></tr>'+
