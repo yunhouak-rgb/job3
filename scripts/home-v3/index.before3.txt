@@ -35,7 +35,7 @@
 <link rel="alternate" type="application/rss+xml" title="좋은 취업" href="https://jobok.co.kr/rss.xml" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8590540653325105"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/site.6d494159.css" />
+  <link rel="stylesheet" href="/assets/site.98b826bc.css" />
   <link rel="stylesheet" href="/assets/home.46c26cc5.css" />
   <script>document.documentElement.className+=" js"</script>
   
