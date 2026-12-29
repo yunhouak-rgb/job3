@@ -135,8 +135,8 @@
     <div class="sev-hint">이전 직장 기간도 합산됩니다. 정확한 이력은 고용보험 홈페이지에서 조회할 수 있습니다.</div>
 
     <label class="tool-label">퇴사(이직) 연도</label>
-    <select class="tool-input" id="uiYear" onchange="setUiYear(this.value)"><option value="2026">2026년 퇴사 (하한 66,048원·상한 68,100원)</option><option value="2027">2027년 퇴사 (하한 68,480원)</option></select>
-    <div class="sev-hint">하한액은 퇴사 당시 최저임금으로 정해집니다. 2027년 상한액은 시행령 개정 전이라, 개정되면 반영합니다.</div>
+    <select class="tool-input" id="uiYear" onchange="setUiYear(this.value)"><option value="2026">2026년 퇴사 (하한 66,048원·상한 68,100원)</option><option value="2027">2027년 퇴사 (하한 68,480원·상한 약 70,568원)</option></select>
+    <div class="sev-hint">하한액은 퇴사 당시 최저임금으로 정해집니다. 2027년 상한액은 2026년 12월 29일 의결된 시행령 산식으로 계산한 값입니다.</div>
 
     <div id="resUI"></div>
 
@@ -164,7 +164,7 @@
 <li><strong>3단계</strong> — 그 값을 <strong>상한액과 하한액 사이로</strong> 조정합니다.</li>
 </ul>
 <p>2026년 기준으로 <strong>1일 하한액은 66,048원, 상한액은 68,100원</strong>입니다. 하한액은 <strong>최저임금의 80% × 1일 8시간</strong>으로 산정되며, 2026년 최저임금(시급 10,320원) 인상에 따라 함께 올랐습니다.</p>
-<p><strong>2027년에 퇴사하면 하한액은 1일 68,480원</strong>(최저임금 10,700원 × 8시간 × 80%)이 됩니다. 현행 상한액 68,100원보다 높아, 상한액이 개정되기 전까지는 하한액이 그대로 지급됩니다(고용보험법 제46조). 정부는 상한액을 하한액의 103%로 연동하는 개편을 추진 중이며, 시행령이 바뀌면 이 계산기에 반영합니다. 위 계산기에서 퇴사 연도를 2027년으로 고르면 바로 확인할 수 있습니다.</p>
+<p><strong>2027년에 퇴사하면 하한액은 1일 68,480원</strong>(최저임금 10,700원 × 8시간 × 80%)이 됩니다. 상한액은 하한액의 103%로 바뀌어 약 70,568원입니다. 시행령이 2026년 12월 29일 국무회의에서 의결됐고 2027년 1월 1일부터 시행됩니다. 위 계산기에서 퇴사 연도를 2027년으로 고르면 바로 확인할 수 있습니다.</p>
 
 <h2>대부분 비슷한 금액을 받습니다</h2>
 <p>이 제도의 특징입니다. <strong>상한액과 하한액 차이가 2,052원뿐</strong>이라 실제로는 수급자 대부분이 비슷한 금액을 받습니다.</p>
@@ -199,7 +199,7 @@
 <ul>
 <li><strong>세금이 없습니다</strong> — 구직급여에는 소득세와 4대보험료가 공제되지 않습니다. 표시된 금액이 그대로 입금됩니다.</li>
 <li><strong>실업크레딧</strong> — 수급 기간 중 신청하면 국민연금 보험료의 일부를 지원받아 가입기간을 이어갈 수 있습니다.</li>
-<li><strong>조기재취업수당</strong> — 소정급여일수를 절반 이상 남기고 재취업해 일정 기간 근속하면 남은 급여의 일부를 받을 수 있습니다.</li>
+<li><strong><a href="/blog/early-reemployment-allowance">조기재취업수당</a></strong> — 절반 이상 남기고 재취업해 12개월 이상 일하면 남은 급여의 절반을 받습니다. 2026년 11월 1일 이후 신청자는 월평균 임금 300만 원 이상이면 제외됩니다.</li>
 <li><strong>실업인정</strong> — 정해진 주기마다 재취업 활동을 증명해야 합니다. 빠뜨리면 해당 기간 급여가 지급되지 않습니다.</li>
 <li><strong>부정수급 주의</strong> — 아르바이트 등 소득이 생기면 반드시 신고해야 합니다.</li>
 </ul>
@@ -250,7 +250,7 @@ function d(i){return document.getElementById(i);}
 function nm(i){var v=parseFloat((d(i).value||'').toString().replace(/,/g,''));return isNaN(v)?0:v;}
 function won(n){return Math.round(n).toLocaleString('ko-KR');}
 
-var UI_TBL={2026:[66048,68100],2027:[68480,68100]}; // 1일 하한·상한. 2027 하한=10,700×8×80%, 상한은 시행령 개정 전 68,100원(하한이 더 높으면 하한액 지급, 고용보험법 제46조②)
+var UI_TBL={2026:[66048,68100],2027:[68480,70568]}; // 1일 하한·상한. 2027 하한=10,700×8×80%, 상한=임금일액 상한(최저임금×8×1.374)×60%, 2026-12-29 국무회의 의결
 var UI_Y=(Date.now()>=Date.parse('2027-01-01T00:00:00+09:00'))?2027:2026; var LOWER=UI_TBL[UI_Y][0], UPPER=UI_TBL[UI_Y][1];
 function setUiYear(y){UI_Y=+y;LOWER=UI_TBL[UI_Y][0];UPPER=UI_TBL[UI_Y][1];calcUI();}
 var RATE=0.6;
