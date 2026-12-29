@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://jobok.co.kr/tests</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://jobok.co.kr/diagnosis</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -139,12 +145,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-retake-strategy</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/job-search-anxiety</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -193,12 +193,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-search-burnout</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/resume-writing-guide</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -235,12 +229,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-search-sns-strategy</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/cover-letter-aspiration</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -253,26 +241,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/interview-first-day</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/cover-letter-collaboration-guide</loc>
     <lastmod>2026-06-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/new-employee-mindset</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/interview-technical-question</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -285,18 +255,6 @@
   <url>
     <loc>https://jobok.co.kr/blog/cover-letter-hr-position</loc>
     <lastmod>2026-05-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-search-gap-year</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-search-restart</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -343,12 +301,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-search-information</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/interview-mindset</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -356,12 +308,6 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/blog/cover-letter-self-analysis</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/interview-group-interview</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -379,37 +325,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-search-comparison</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/cover-letter-project-experience</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/cover-letter-academic</loc>
-    <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/cover-letter-communication</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/interview-company-research-question</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-search-compare-offers</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -434,12 +356,6 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/blog/interview-future-plan</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-search-network</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -475,19 +391,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/interview-mindset-winning</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/cover-letter-sales-position</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-search-mental-health</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -500,12 +404,6 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/blog/cover-letter-planning-position</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/interview-difficult-person</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -536,12 +434,6 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/blog/secretary-cover-letter</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/flight-attendant-cover-letter</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -799,12 +691,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/roadmap</loc>
-    <lastmod>2026-05-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/job-trend-2026</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -835,18 +721,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/interview-dualkualsik-answer</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-youth-employment</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/job-trend-2026-second-half</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -854,12 +728,6 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/blog/interview-pass-fail</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-startup-hiring</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -879,18 +747,6 @@
   <url>
     <loc>https://jobok.co.kr/blog/interview-job-expertise-answer</loc>
     <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-ai-talent</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/ai-job-market-change-2026</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -949,12 +805,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-precise-hiring</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/company-research-method</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1009,18 +859,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-direct-sourcing</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/company-jd-analysis</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/ai-interview-guide</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -1057,12 +895,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-search-self-understanding</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/aptitude-test-guide</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -1071,12 +903,6 @@
   <url>
     <loc>https://jobok.co.kr/blog/interview-honorific-manner</loc>
     <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-semiconductor-hiring</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1099,12 +925,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-rehire</loc>
-    <lastmod>2026-08-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/interview-bank-questions</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -1112,12 +932,6 @@
   </url>
   <url>
     <loc>https://jobok.co.kr/blog/job-search-financial-cert</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-bank-hiring</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1285,18 +1099,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-trend-2026-skill-hiring</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-news-2026-june-employment</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/hyundai-rotem-cover-letter</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -1333,20 +1135,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jobok.co.kr/blog/job-news-2026-youth-employment-plan</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jobok.co.kr/blog/cover-letter-length</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/job-search-routine-2026</loc>
-    <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2235,12 +2025,6 @@
   <url>
     <loc>https://jobok.co.kr/blog/year-end-tax-2026</loc>
     <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://jobok.co.kr/blog/year-end-tax-preview</loc>
-    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
