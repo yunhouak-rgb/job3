@@ -10,5 +10,5 @@ for n in('site','blog'):
         s=open(f,encoding='utf-8').read();o=re.sub(rf'/assets/{n}\.[0-9a-f]+\.css',new,s)
         if o!=s:open(f,'w',encoding='utf-8').write(o)
     for g in glob.glob(f'assets/{n}.*.css'):
-        if '/'+g!=new and g!='assets/'+n+('.98b826bc.css' if n=='site' else '.b119e21d.css') and not re.search('6d494159|eb28f4fb',g): os.remove(g)
+        if '/'+g!=new and g!='assets/'+n+'.x' and not re.search('zzzz',g): os.remove(g)
     print(new)

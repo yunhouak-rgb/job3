@@ -73,7 +73,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jobok.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "취업 준비도 자가진단", "item": "https://jobok.co.kr/diagnosis"}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8590540653325105"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/site.b8282e1d.css" />
+  <link rel="stylesheet" href="/assets/site.4285fadb.css" />
   <style>:root{
 --black:#0a0a0a; --white:#ffffff;
 --gray-50:#f5f6f7; --gray-100:#ecedef; --gray-200:#dadce0; --gray-400:#b0b0a8; --gray-600:#6b6b63;
@@ -451,10 +451,10 @@ header:not(.site-header) h1{font-size:1.6rem;}
                 <h3>결과 공유하기</h3>
                 <div class="share-buttons">
                     <button onclick="shareKakao()" class="share-btn kakao-btn">
-                        <span>💬</span> 카카오톡
+                         카카오톡
                     </button>
                     <button onclick="copyLink()" class="share-btn copy-btn">
-                        <span>🔗</span> 링크 복사
+                         링크 복사
                     </button>
                 </div>
             </div>
@@ -1478,7 +1478,7 @@ function dxRender(o){
   var bars='<div class="dx-bars">'+pct.map(function(p,i){return '<div class="dx-bar'+(i===w1||i===w2?' w':'')+'"><span>'+DX_AREA[i]+'</span><i><b style="width:'+p+'%"></b></i><em>'+p+'</em></div>';}).join('')+'</div>';
   var g=dxGrade(tot),nx={E:[70,'D'],D:[100,'C'],C:[130,'B'],B:[160,'A']}[g];
   var pc=function(i,b){return '<div class="dx-plan"><b><em>'+(i+1)+'단계</em>'+DX_PL[g][i]+'</b>'+b[0]+'<div class="dx-ex"><b>예시</b>'+b[1]+'</div><div class="dx-done">✔ 완료 기준: '+b[2]+'</div></div>';};
-  var html='<div class="dx-wrap"><div class="dx-cover"><small>✦ '+(DX_PAID?'취업 준비 정밀 리포트':'다음에 할 일')+'</small><h3>'+(DX_PAID?'총점 '+tot+'점 · '+g+'등급, 이렇게 올립니다':'먼저 고칠 문항 '+weak.length+'개를 찾았습니다')+'</h3>'+(DX_PAID?bars+'<p>낮은 2개 영역: <b>'+DX_AREA[w1]+'</b> · <b>'+DX_AREA[w2]+'</b></p>':'')+'</div><div class="dx-body">';
+  var html='<div class="dx-wrap"><div class="dx-cover"><small>'+(DX_PAID?'취업 준비 정밀 리포트':'다음에 할 일')+'</small><h3>'+(DX_PAID?'총점 '+tot+'점 · '+g+'등급, 이렇게 올립니다':'먼저 고칠 문항 '+weak.length+'개를 찾았습니다')+'</h3>'+(DX_PAID?bars+'<p>낮은 2개 영역: <b>'+DX_AREA[w1]+'</b> · <b>'+DX_AREA[w2]+'</b></p>':'')+'</div><div class="dx-body">';
   if(DX_PAID){
     var P=DX_PAID,lv=function(p){return p<50?0:p<75?1:2;};
     var fx=function(x){return card({area:DX_AREA[x.a],sc:x.v+'/5',q:q(x.n),t:DX_T[x.n-1],how:P.how[x.n-1],ex:P.ex[x.n-1],link:P.link[x.n-1][0],lt:P.link[x.n-1][1],n:x.n});};
@@ -1500,11 +1500,11 @@ function dxRender(o){
     html+='<button type="button" class="dx-btn dx-noprint" style="margin-top:20px;" onclick="dxEv(\'dx_print\');document.querySelectorAll(\'.dx-wrap details\').forEach(function(d){d.open=true;});window.print();">PDF로 저장·인쇄하기</button><p class="dx-note">리포트는 이 기기에 저장됩니다. 다른 기기에서는 받은 링크를 다시 열고 진단하면 됩니다. 4주 뒤 다시 진단하면 지난 점수와 비교해 보여 드립니다.</p>';
   } else {
     var F=DX_FREE[w1];
-    html+='<h4><span class="dx-tag">무료</span>'+g+'등급 액션 플랜</h4>'+pc(0,DX_P1[g])+[1,2].map(function(i){return '<div class="dx-lock"><span><small>'+(i+1)+'단계</small>'+DX_PL[g][i]+'</span><span>🔒</span></div>';}).join('');
+    html+='<h4><span class="dx-tag">무료</span>'+g+'등급 액션 플랜</h4>'+pc(0,DX_P1[g])+[1,2].map(function(i){return '<div class="dx-lock"><span><small>'+(i+1)+'단계</small>'+DX_PL[g][i]+'</span></div>';}).join('');
     html+='<h4><span class="dx-tag">무료</span>'+DX_AREA[w1]+' 영역에서 먼저 할 일</h4>'+card({area:DX_AREA[w1],sc:pct[w1]+'점',q:'',t:DX_T[F.n-1],how:F.how,ex:F.ex,link:F.link,lt:F.lt,n:F.n});
     var lk=weak.filter(function(x){return x.n!==F.n;});
-    html+='<h4>점수가 낮은 문항부터 고칠 것</h4>'+lk.slice(0,5).map(function(x){return '<div class="dx-lock"><span><small>'+DX_AREA[x.a]+' · '+x.v+'/5점</small>'+DX_T[x.n-1]+'</span><span>🔒</span></div>';}).join('')+(lk.length>5?'<div class="dx-more">외 '+(lk.length-5)+'개 더 있어요</div>':'');
-    html+='<h4>정밀 리포트에서 열리는 것</h4><div class="dx-grid"><div>🩺<b>문항별 처방 '+weak.length+'개</b>하는 방법과 바로 쓰는 예시 문장</div><div>🎯<b>액션 플랜 전체</b>2·3단계 방법, 예시, 완료 기준과 5개 영역 해석</div><div>🗓️<b>4주 체크리스트</b>'+DX_AREA[w1]+'·'+DX_AREA[w2]+' 중심, 진행 저장</div><div>🎤<b>면접 질문 15개</b>약한 곳을 찌르는 질문과 답하는 순서</div><div>✍️<b>문장 틀 10개</b>빈칸만 채워 자소서·면접에 사용</div><div>🔁<b>재진단 비교</b>지난 점수와 변화를 나란히, PDF 저장</div></div>';
+    html+='<h4>점수가 낮은 문항부터 고칠 것</h4>'+lk.slice(0,5).map(function(x){return '<div class="dx-lock"><span><small>'+DX_AREA[x.a]+' · '+x.v+'/5점</small>'+DX_T[x.n-1]+'</span></div>';}).join('')+(lk.length>5?'<div class="dx-more">외 '+(lk.length-5)+'개 더 있어요</div>':'');
+    html+='<h4>정밀 리포트에서 열리는 것</h4><div class="dx-grid"><div><b>문항별 처방 '+weak.length+'개</b>하는 방법과 바로 쓰는 예시 문장</div><div><b>액션 플랜 전체</b>2·3단계 방법, 예시, 완료 기준과 5개 영역 해석</div><div><b>4주 체크리스트</b>'+DX_AREA[w1]+'·'+DX_AREA[w2]+' 중심, 진행 저장</div><div><b>면접 질문 15개</b>약한 곳을 찌르는 질문과 답하는 순서</div><div><b>문장 틀 10개</b>빈칸만 채워 자소서·면접에 사용</div><div><b>재진단 비교</b>지난 점수와 변화를 나란히, PDF 저장</div></div>';
     var reserved=dxGet('dx-reserved');
     html+=(DX_BUY_URL?'<a class="dx-btn" href="'+DX_BUY_URL+'" target="_blank" rel="noopener" onclick="dxEv(\'dx_buy_click\')">내 정밀 리포트 전체 열기 →</a><div class="dx-trust"><span>✓ 가입 없이 결제</span><span>✓ 결제 후 전용 링크로 바로 열림</span><span>1회 결제 2,900원</span></div>'
       :(reserved?'<div class="dx-btn dx-off">사전 예약 완료 · 출시되면 메일로 한 번 안내합니다</div>':'<div class="dx-res"><div style="font-weight:900;margin:0 0 4px;">준비 중인 유료 리포트예요</div><div class="dx-note" style="margin:0 0 10px;">이메일을 남기면 출시될 때 한 번 안내합니다. 예약은 무료이고 결제가 없습니다.</div><input id="dxMail" type="email" placeholder="이메일 주소" autocomplete="email"/><label class="dx-agree"><input type="checkbox" id="dxAgree"/> <span>[필수] 개인정보 수집·이용 동의 — 항목: 이메일, 진단 점수·등급 / 목적: 정밀 리포트 출시 안내 1회 / 보유: 안내 후 즉시 파기(출시하지 않으면 6개월 후 파기). 동의하지 않을 수 있으며, 이 경우 예약만 할 수 없습니다. <a href="/privacy#pv-diagnosis" target="_blank">자세히</a></span></label><button class="dx-btn" type="button" onclick="dxReserve()">정밀 리포트 사전 예약하기 →</button><div id="dxResMsg" class="dx-note"></div></div>'));

@@ -29,7 +29,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자소서에서 피해야 할 표현은?", "acceptedAnswer": {"@type": "Answer", "text": "성실, 책임감, 열정, 최선, 원활한 소통 같은 상투어와 매우·굉장히·정말 같은 강조 부사, 그리고 \"귀사의 발전에 기여하겠습니다\"처럼 주어가 없는 문장입니다."}}, {"@type": "Question", "name": "추상적인 표현을 어떻게 고치나요?", "acceptedAnswer": {"@type": "Answer", "text": "형용사를 지우고 그 형용사가 나올 수밖에 없는 장면을 쓰세요. \"책임감이 강합니다\" 대신 \"마감 이틀 전 팀원 이탈로 남은 분량을 재배분해 일정 안에 마쳤습니다\"처럼 쓰면 읽는 사람이 스스로 판단합니다."}}, {"@type": "Question", "name": "AI로 자소서를 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "문장 다듬기, 중복 표현 찾기, 분량 조절은 활용해도 됩니다. 다만 없는 경험을 만들거나 통째로 대신 쓰게 하면 안 됩니다. AI는 대필가가 아니라 편집자 역할까지입니다."}}]}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8590540653325105"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/site.b8282e1d.css" />
+  <link rel="stylesheet" href="/assets/site.4285fadb.css" />
   <style>.tool-hero { padding: calc(var(--header-h) + 56px) 0 36px; border-bottom:1px solid var(--gray-100); }
 .tool-hero__label { font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
 .tool-hero__title { font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.035em;margin-bottom:12px;line-height:1.15; }
@@ -233,7 +233,7 @@ function analyzeText(){
   let weakHtml = '';
   if(weakFound.length > 0){
     weakHtml = `<div style="background:#fee;border-left:3px solid #ef4444;padding:16px;border-radius:0 8px 8px 0;margin-top:16px;">
-      <div style="font-size:.78rem;font-weight:700;color:#ef4444;margin-bottom:8px;">⚠️ 피하면 좋은 추상적 표현 ${weakFound.length}종 발견</div>
+      <div style="font-size:.78rem;font-weight:700;color:#ef4444;margin-bottom:8px;">피하면 좋은 추상적 표현 ${weakFound.length}종 발견</div>
       <div style="font-size:.88rem;color:var(--text-sub);line-height:1.8;">${weakFound.map(w=>`"${w.word}" (${w.count}회)`).join(', ')}<br/>구체적인 경험과 숫자로 바꾸면 설득력이 높아집니다.</div>
     </div>`;
   } else {
@@ -242,7 +242,7 @@ function analyzeText(){
     </div>`;
   }
   const numAdvice = numbers < 2
-    ? `<div style="background:#fff3e0;border-left:3px solid #e65100;padding:16px;border-radius:0 8px 8px 0;margin-top:10px;"><div style="font-size:.88rem;color:#e65100;">💡 숫자가 ${numbers}개뿐입니다. 경험에 구체적 수치(기간·인원·성과)를 넣으면 신뢰도가 올라갑니다.</div></div>`
+    ? `<div style="background:#fff3e0;border-left:3px solid #e65100;padding:16px;border-radius:0 8px 8px 0;margin-top:10px;"><div style="font-size:.88rem;color:#e65100;">숫자가 ${numbers}개뿐입니다. 경험에 구체적 수치(기간·인원·성과)를 넣으면 신뢰도가 올라갑니다.</div></div>`
     : `<div style="background:#e8f5e9;border-left:3px solid #22c55e;padding:16px;border-radius:0 8px 8px 0;margin-top:10px;"><div style="font-size:.88rem;color:#2e7d32;">✓ 숫자 ${numbers}개 사용 — 구체성이 좋습니다.</div></div>`;
   document.getElementById('kwResult').innerHTML = `
     <div class="stat-grid" style="margin-top:16px;">
@@ -257,7 +257,6 @@ function analyzeText(){
 </script>
 <!-- 카카오 문의 플로팅 버튼 -->
 <a href="https://open.kakao.com/o/sTpjuoQh" target="_blank" rel="noopener" id="kakaoFloat" onclick="gtag&&gtag('event','contact_kakao_click',{'location':'float'});" aria-label="카카오톡 문의">
-  <span class="kf-icon">💬</span>
   <span class="kf-text">자소서·취업 상담</span>
 </a>
 <script src="/assets/funnel.ac9bb88e.js" defer></script>

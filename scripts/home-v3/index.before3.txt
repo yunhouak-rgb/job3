@@ -35,7 +35,7 @@
 <link rel="alternate" type="application/rss+xml" title="좋은 취업" href="https://jobok.co.kr/rss.xml" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8590540653325105"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/assets/site.98b826bc.css" />
+  <link rel="stylesheet" href="/assets/site.4285fadb.css" />
   <link rel="stylesheet" href="/assets/home.46c26cc5.css" />
   <script>document.documentElement.className+=" js"</script>
   
@@ -96,7 +96,6 @@ document.addEventListener('click',function(e){
 </script>
 <!-- 카카오 문의 플로팅 버튼 -->
 <a href="https://open.kakao.com/o/sTpjuoQh" target="_blank" rel="noopener" id="kakaoFloat" onclick="gtag&&gtag('event','contact_kakao_click',{'location':'float'});" aria-label="카카오톡 문의">
-  <span class="kf-icon">💬</span>
   <span class="kf-text">자소서·취업 상담</span>
 </a>
 <script src="/assets/funnel.ac9bb88e.js" defer></script>
