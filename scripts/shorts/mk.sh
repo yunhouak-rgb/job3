@@ -1,0 +1,1 @@
+for d in "$@"; do (python3 render9.py 0 $d & python3 render9.py 1 $d & wait); (cd $d; printf "file p0.mp4\nfile p1.mp4\n">l.txt; ffmpeg -y -loglevel error -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart full.mp4); ls -la $d/full.mp4; done
