@@ -78,7 +78,7 @@ def build(slug, title, desc, kw, date, answer, intro, toc, body, faq, related, c
     tocs = '<div style="background:var(--gray-50);border-radius:var(--radius);padding:20px 24px;margin:28px 0;">\n  <div style="font-size:.85rem;font-weight:700;color:var(--text-sub);margin-bottom:12px;">📑 목차</div>\n  <ol style="margin:0;padding-left:20px;font-size:.9rem;line-height:1.9;color:var(--text-sub);">' + ''.join(f'<li>{t}</li>' for t in toc) + '</ol>\n</div>'
     main = (f'<main>\n  <nav class="breadcrumb"><div class="container"><a href="/">홈</a><span>›</span><a href="{cat[1]}">{cat[0]}</a><span>›</span>{H.escape(title, quote=False)}</div></nav>\n'
             f'  <div class="post-header"><div class="container">\n    <div class="post-header__label"><a href="{cat[1]}" style="color:var(--text-muted);text-decoration:none;">{cat[0]}</a></div>\n'
-            f'    <h1 class="post-header__title">{H.escape(title, quote=False)}</h1>\n    <div class="post-header__meta"><span><a href="/about" style="color:inherit;text-decoration:none;">좋은 취업 · 15년차 인사담당자</a></span><span>{date}</span></div>\n  </div></div>\n'
+            f'    <h1 class="post-header__title">{H.escape(title, quote=False)}</h1>\n    <div class="post-header__meta"><span><a href="/about" style="color:inherit;text-decoration:none;">좋은 취업 · 17년차 인사담당자</a></span><span>{date}</span></div>\n  </div></div>\n'
             '  <div class="container"><div class="post-body"><p style="font-size:.78rem;color:var(--text-muted,#999);margin:0 0 14px;">이 글에는 쿠팡 파트너스 링크가 있으며, 이를 통해 구매하면 일정액의 수수료를 받습니다.</p>\n'
             f'<div class="answer-box"><b>핵심 답변</b>{answer}</div>\n{intro}\n{tocs}\n{body}\n{faqh}\n{rel1}\n{rel2}')
     out = head + '<body>' + rest[:i] + main + rest[j:]

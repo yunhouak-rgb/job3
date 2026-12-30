@@ -84,7 +84,7 @@ def build(c):
     c["related"] = [(_t(u, t), u) for t, u in c["related"]]
     rel = "".join(f'<a href="{u}" class="post-item" style="display:grid;grid-template-columns:1fr;padding:16px 0;border-bottom:1px solid var(--gray-100);"><div><div class="post-item__cat">관련 글</div><div class="post-item__title">{t}</div></div></a>' for t, u in c["related"])
     body += section("관련 글", f"{c['name']} 지원 전에 읽어야 할 글", f'<div class="post-list">{rel}</div>') + '''
-    <p style="font-size:.8rem;color:var(--text-muted);margin:28px 0 80px;line-height:1.7">일정·전형은 공고마다 바뀔 수 있습니다. 지원 전 공식 채용 홈페이지의 공고 원문을 확인하세요. 작성: <a href="/about" style="color:inherit;">15년차 인사담당자</a> · 새 공고가 나오면 이 페이지에 반영합니다.</p>
+    <p style="font-size:.8rem;color:var(--text-muted);margin:28px 0 80px;line-height:1.7">일정·전형은 공고마다 바뀔 수 있습니다. 지원 전 공식 채용 홈페이지의 공고 원문을 확인하세요. 작성: <a href="/about" style="color:inherit;">17년차 인사담당자</a> · 새 공고가 나오면 이 페이지에 반영합니다.</p>
   </div>
 </main>'''
     i, j = s.find("<main"), s.find("</main>") + 7
