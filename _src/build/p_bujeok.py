@@ -58,7 +58,7 @@ function save(){var cv=window._cv;MG.ev('mg_bj_save',{k:CUR});cv.toBlob(function
  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'내 행운 부적'}).catch(function(){});}
  else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();}},'image/png');}
 function sh(){MG.share('행운 부적 선물 🎁','너한테 '+BJ[CUR][0]+' 하나 만들어 줄게! 여기서 네 이름 넣고 받아 가 ✨',location.origin+'/bujeok-'+CUR+'?gift=1');MG.ev('mg_share',{page:'bujeok',k:CUR});}
-document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('bjB','bjBLate');MG.$('bjWish').value=BJ[CUR][1];MG.$('bjWish').addEventListener('input',function(){this.dataset.touched=1;});
+document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('bjB','bjBLate');if(MG.unlocked('bj')){var bd=MG.$('bjB').closest('details');if(bd){bd.open=true;bd.querySelector('summary').textContent='🌙 생년월일을 넣어야 사주 맞춤 부적이 돼요';}}MG.$('bjWish').value=BJ[CUR][1];MG.$('bjWish').addEventListener('input',function(){this.dataset.touched=1;});
  if(new URLSearchParams(location.search).get('gift'))MG.$('bjOut').innerHTML='<div class="card center fade"><b>🎁 친구가 부적을 선물했어요!</b><p class="note">이름만 넣으면 나만의 '+BJ[CUR][0]+'이 완성돼요.</p></div>';});
 </script>'''
 

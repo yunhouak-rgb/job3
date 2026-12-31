@@ -58,7 +58,7 @@ async function run(){await NM.load();var B=base();if(!B)return;var r=(document.q
    if(!un)h+=MG.payBox('nm',{kicker:'✦ 우리 아기 전용',title:'나머지 이름 후보 '+(L.length-3)+'개 전체 보기',items:['✍️ 사주 맞춤 이름 후보 최대 30개 (한글·한자·뜻)','🔢 후보마다 수리 4격 길수 확인 완료','🗣️ 성과 이어지는 발음오행 흐름 표시','📋 출생신고 전 대법원 인명용 한자 재확인 안내'],cta:'이름 후보 전체 보기'});}
   MG.ev('mg_name_rec',{n:L.length});}
  MG.$('out').innerHTML=h;MG.$('out').scrollIntoView({behavior:'smooth'});}
-document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();});
+document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();if(MG.unlocked('nm')||MG.unlocked('gm')){var mr=document.querySelector('input[name=mode][value=r]');if(mr){mr.checked=true;mode();}}});
 </script>'''
     return body, faq, js
 
