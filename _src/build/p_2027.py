@@ -123,18 +123,18 @@ function calc(scroll){
    +'<p class="note">내 재물운이 가장 강한 달은 <b>?월</b>, 큰 결정을 미루면 좋은 달은 <b>?월</b> 🔒<br>'+(shared?'1~4월':'1~3월')+'은 무료로 열어 두었어요.</p>'+rows.map(function(x,i){return open(i)?full(x[0],x[1],'무료'):lockr(x[0],x[1]);}).join('')+'<button class="btn ghost w" style="margin-top:14px" onclick="wall3()">무료 1~3월을 폰 배경화면으로 저장</button></div>'
    +(shared?'':'<div class="card center"><b>친구에게 공유하면 4월을 바로 열어 드려요 💌</b><p class="note">카카오톡·인스타·문자 등 공유창으로 보내요. PC에서는 링크가 복사돼요.</p><button class="btn ghost w" onclick="shareUnlock()">공유하고 4월 열기</button></div>')
    +(MG.unlocked('ny27s')?sumHtml(LS):'')
-   +MG.tiers({from:'2027',kicker:'✦ '+nm+' 전용',title:nm+'의 4월~12월, 이어서 볼까요?',seasonal:'사주에서 새해는 입춘(2027년 2월 4일)에 시작돼요. 한 해 계획은 입춘 전에 세워 두세요.',cta:'12개월 전체 보기'});
+   +MG.tiers({from:'2027',kicker:'✦ '+p[0]+'년 '+p[1]+'월 '+p[2]+'일생 전용',title:'내 4월~12월, 이어서 볼까요?',seasonal:'사주에서 새해는 입춘(2027년 2월 4일)에 시작돼요. 한 해 계획은 입춘 전에 세워 두세요.',cta:'12개월 전체 보기'});
   MG.ev('mg27_paywall_view');
  }
  html+=MG.xjob(c.a,'2027');
  html+='<p class="note" style="margin-top:12px">일간과 해·달 천간의 십신 관계로 풀이한 재미 콘텐츠이며 미래를 예측하지 않아요. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있어요.</p>';
  out.innerHTML=html;if(scroll)out.scrollIntoView({behavior:'smooth'});
- if(!U&&MG.$('pay'))MG.sticky('🔓 '+nm+' 2027년 12개월 전체 보기');else MG.unsticky();
+ if(!U&&MG.$('pay'))MG.sticky('내 4월~12월 이어서 보기 · 4,900원');else MG.unsticky();
  if(own){}else if(MG.dSeol()>0)out.insertAdjacentHTML('beforeend',MG.seolCard('2027'));else out.insertAdjacentHTML('beforeend','<a class="card shop-card" href="/family" onclick="MG.ev(\'mg_2027_fam\')"><img src="/img/tg-read.webp" alt="" loading="lazy"><span><b>부모님·배우자·아이는 어떤 해일까?</b><small>생일만 넣으면 가족 달력 1~3월을 무료로 보여 드려요</small></span></a>');
  if(U&&!own)out.insertAdjacentHTML('beforeend',MG.crossSell('ny27'));
  MG.ev('mg27_calc',{year_god:yt});}
 function shareUnlock(){MG.share('2027 정미년, 내 운이 강한 달은?','생년월일만 넣으면 2027년 월별 운세를 알려줘요 🧧',location.origin+'/2027',function(){MG.save('nf27-shared','1');MG.ev('mg27_share_unlock');calc();});}
-document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();GIFT=await MG.readGift();if(GIFT){MG.$('nb').value=GIFT.b;var gt=document.createElement('p');gt.className='card center';gt.style.background='#fff8e9';gt.style.scrollMarginTop='76px';gt.innerHTML='<b style="font-size:1.15rem"></b><br>가족이 보낸 2027년 12개월 운세예요. 아래로 내려서 보세요.';gt.firstChild.textContent='🎁 '+(GIFT.n==='나'?'':GIFT.n+', ')+'선물이 도착했어요';MG.$('out').before(gt);MG.ev('mg_gift_open');calc(false);gt.scrollIntoView({block:'start'});return;}MG.fillBirth('nb','nbLate');if(MG.$('nb').value)calc(false);});
+document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();GIFT=await MG.readGift();if(GIFT){MG.$('nb').value=GIFT.b;var gt=document.createElement('p');gt.className='card center';gt.style.background='#fff8e9';gt.style.scrollMarginTop='76px';gt.innerHTML='<b style="font-size:1.15rem"></b><br>가족이 보낸 2027년 12개월 운세예요. 아래로 내려서 보세요.';gt.firstChild.textContent='🎁 '+(GIFT.n==='나'?'':GIFT.n+', ')+'선물이 도착했어요';MG.$('out').before(gt);MG.ev('mg_gift_open');calc(false);gt.scrollIntoView({block:'start'});return;}MG.fillBirth('nb','nbLate');if(MG.$('nb').value)calc(location.hash==='#go');});
 </script>
 '''
     return page('/2027', '2027 운세 무료 — 2027년 신년운세·월별 운세 보기 | 운세보는 호랭이', '2027 운세를 생년월일로 무료 확인. 내 일주로 보는 한 해 총평, 띠별 관계·삼재, 1~3월 월별 직장·재물·연애운까지.', '2027 신년운세 🧧 정미년 내 운은?', body, js, faq, [('2027 신년운세', '/2027')], og_title='2027 정미년, 내 운이 강한 달은? 🧧', kw='2027 신년운세,2027 운세,신년운세 무료,정미년 운세,2027 삼재')

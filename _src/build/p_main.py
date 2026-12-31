@@ -22,7 +22,7 @@ def index():
     lead = {'ny': '정미년, 양의 해를 미리 보기', 'sj': '태어난 날로 보는 나', 'gh': '그 사람과 나 사이', 'dr': '어젯밤 꿈, 오늘의 카드', 'nm': '좋은 이름과 행운 그림', 'ts': '1분이면 끝나는 테스트'}
     cats = ''.join(f'''<section class="cat"><a class="ch" href="{h}"><img src="/img/{pic[k]}.webp" alt="" width="84" height="80" loading="lazy"><span><b>{n}</b><small>{lead[k]}</small></span></a><ul>{''.join(f'<li><a href="{a}">{b}</a></li>' for a, b, _ in items[:6])}</ul></section>''' for k, n, h, items in NV.GROUPS)
     body = f'''<section class="hh"><div class="ht"><span class="k">2027 정미년 · 붉은 양의 해<b class="dip" hidden></b></span><h1><small class="h1k">무료 사주·2027 신년운세</small>2027년, 나는<br>어떤 해일까?</h1><p>회원가입 없이 무료로 보는 사주·궁합·신년운세</p><img src="/img/tg-fan.webp" width="400" height="370" alt="부채를 든 호랭이" fetchpriority="high"></div>
-<div class="hc"><h2>태어난 해를 누르세요</h2><div class="hd" id="hd">{dec}</div><div class="hy" id="hy"></div><div class="ho"><span>생일을 알면 달마다 볼 수 있어요</span><a href="/2027" onclick="MG.ev('mg_home_cta',{{p:'ny27'}})">생일로 열두 달 보기</a></div></div></section>
+<div class="hc"><h2>생일로 2027년 바로 보기</h2><div class="hb card0"><input type="date" id="hb" min="1920-01-01" max="2026-12-31" aria-label="생년월일"><button class="btn" type="button" onclick="hgo()">무료로 보기</button></div><p class="hbn">양력 숫자 8자리 · 가입 없음 · 1~3월 무료</p><h3 class="hh3">태어난 해만 알아도 돼요</h3><div class="hd" id="hd">{dec}</div><div class="hy" id="hy"></div></div></section>
 <div data-seol="home" hidden></div>
 <div id="me" class="hme" hidden></div>
 <h2 class="ht2">무엇이 궁금하세요?</h2><div class="cats">{cats}</div>
@@ -44,6 +44,9 @@ def index():
 var ZN=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
 function hdec(d){document.querySelectorAll('#hd button').forEach(function(b){var o=+b.dataset.d===d;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);if(o){var p=b.parentNode;p.scrollLeft=b.offsetLeft-p.offsetLeft-p.clientWidth/2+b.clientWidth/2;}});
  var h='';for(var y=d;y<d+10;y++)h+='<a href="/year?y='+y+'" onclick="MG.ev(\\'mg_home_cta\\',{p:\\'year\\'})">'+y+'<small>'+ZN[(y-4)%12]+'띠</small></a>';MG.$('hy').innerHTML=h;}
+function hgo(){var v=MG.$('hb').value;if(!MG.parse(v)){alert('생일을 숫자 8자리로 넣어 주세요. 예) 19670515');var t=MG.$('hbT');t&&t.focus();return;}
+ MG.rememberBirth(v,MG.load('mg-birth')===v&&MG.load('mg-late')==='1');MG.ev('mg_home_cta',{p:'birth'});location.href='/2027#go';}
+document.addEventListener('DOMContentLoaded',function(){var ht=MG.$('hbT');ht&&ht.addEventListener('keydown',function(e){if(e.key==='Enter'){ht.blur();hgo();}});});
 document.addEventListener('DOMContentLoaded',function(){var v=MG.load('mg-birth'),p=v&&MG.parse(v);hdec(p&&p[0]>=1940&&p[0]<2020?Math.floor(p[0]/10)*10:1970);
  if(p){var q='?b='+v+(MG.load('mg-late')==='1'?'&late=1':'');MG.$('me').innerHTML='<b>'+p[0]+'.'+('0'+p[1]).slice(-2)+'.'+('0'+p[2]).slice(-2)+' 생일로 이어 보기</b><a href="/2027">2027 달력</a><a href="/today'+q+'">오늘의 운세</a><a href="/saju'+q+'">내 사주</a>';MG.$('me').hidden=false;}});
 </script>'''
