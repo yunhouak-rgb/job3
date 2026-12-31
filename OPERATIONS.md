@@ -1878,3 +1878,9 @@ cd job3-site && cat OPERATIONS.md
 - 소개문: 업로드 시간(12시 직장인·19시 면접)과 좋은 취업 무료 도구 안내 추가. 링크 2개: 도구 모음(기존), /coaching?from=yt_about(신규)
 - 채널 국가: 비어 있음 → 대한민국. 키워드 15개 입력. 업로드 기본값: 카테고리 교육, 동영상·제목 언어 한국어
 - 아동용 아님, 고급 기능 등은 손대지 않음. 작업 후 채널 '우리집 노후 숫자'로 원복
+
+## 2026-12-31 미뤄 둔 확인
+- 네이버 색인(naver_index.py, 검색 결과 기준): 새로 잡힘 annual-leave·raise(12/29 개편분). 아직 없음 21개: 시험 글 2편(sick-leave-guide, early-reemployment-allowance), dday, annual-leave-pay, neis-byte-counter, weekly-holiday-pay, payslip, labor-contract, resignation-letter, pdf-merge, jpg-to-pdf, mbti-job, year-end-tax-calculator, freelancer-tax, employment-certificate, gsat, ncs, personality-test, career, tests, coaching → IndexNow 재제출(네이버·공용 200). 서치어드바이저 콘솔은 Claude 브라우저 접근 차단 → 수집 요청은 운영자
+- Bing: 웹마스터 미로그인, site: 검색은 사람 확인 화면 → 중단. 실적 확인은 운영자 로그인 후
+- 실업급여 상한 70,568원 재검토: 입법예고 개정령안 산식(최저임금×8×137.4%×60% = 70,568.64)과 일치, 수정 없음. 관보 공포 확정 금액은 아직 못 찾음 → 1/5 재확인
+- 다음: 1/5 색인 재확인(위 21개), 1/12 순위·브리핑 인용
