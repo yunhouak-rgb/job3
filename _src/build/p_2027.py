@@ -115,11 +115,12 @@ function calc(scroll){
  html+='<h3>'+MG.ANI[zb][0]+' '+TN(zb)+'띠 × 2027 양</h3><p>'+ZREL[zb]+sam+'</p><p class="note">띠는 입춘 기준이에요(1월~입춘 전 출생은 앞 해 띠, 입춘 당일 출생은 시각에 따라 다를 수 있어요).</p></div>';
  var shared=MG.load('nf27-shared')==='1';
  LS=summ(rows);LN=nm;R3=rows.slice(0,3);
+ var c={a:0,b:0,d:0};rows.forEach(function(x){var a=TG[x[1]][1];if(a[0]>=4)c.a++;if(a[1]>=4)c.b++;if(a[2]>=4)c.d++;});
  if(!U&&MG.unlocked('ny27s'))html='<div id="mysum" class="fade" style="scroll-margin-top:76px">'+sumHtml(LS).replace('🧭 2027년 한눈에 보기','✅ 내 요약 카드 (구매한 상품)')+'</div>'+html;
  if(U){
   html+='<div class="card"><h3>📅 2027년 월별 운세 (1~12월)</h3>'+rows.map(function(x){return full(x[0],x[1]);}).join('')+'</div>'+sumHtml(LS);
  }else{
-  var open=function(i){return i<3||(shared&&i<4);},c={a:0,b:0,d:0};rows.forEach(function(x){var a=TG[x[1]][1];if(a[0]>=4)c.a++;if(a[1]>=4)c.b++;if(a[2]>=4)c.d++;});
+  var open=function(i){return i<3||(shared&&i<4);};
   html+='<div class="card" id="cal"><h3>📅 '+nm+'의 2027 운세 달력</h3><div class="grid g3 center" style="grid-template-columns:repeat(3,1fr);margin:6px 0 10px"><div class="tile t-yel" style="padding:10px"><b>'+c.a+'개월</b><small>직장운 강한 달</small></div><div class="tile t-mint" style="padding:10px"><b>'+c.b+'개월</b><small>재물운 강한 달</small></div><div class="tile t-pink" style="padding:10px"><b>'+c.d+'개월</b><small>연애운 강한 달</small></div></div>'
    +'<p class="note">내 재물운이 가장 강한 달은 <b>?월</b>, 큰 결정을 미루면 좋은 달은 <b>?월</b> 🔒<br>'+(shared?'1~4월':'1~3월')+'은 무료로 열어 두었어요.</p>'+rows.map(function(x,i){return open(i)?full(x[0],x[1],'무료'):lockr(x[0],x[1]);}).join('')+'<button class="btn ghost w" style="margin-top:14px" onclick="wall3()">무료 1~3월을 폰 배경화면으로 저장</button></div>'
    +(shared?'':'<div class="card center"><b>친구에게 공유하면 4월을 바로 열어 드려요 💌</b><p class="note">카카오톡·인스타·문자 등 공유창으로 보내요. PC에서는 링크가 복사돼요.</p><button class="btn ghost w" onclick="shareUnlock()">공유하고 4월 열기</button></div>')
