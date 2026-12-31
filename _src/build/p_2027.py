@@ -25,7 +25,8 @@ def ny2027():
            ('무료로 어디까지 볼 수 있나요?', '내 일주, 2027년 한 해 총평, 띠와 2027년의 관계, 1~3월 월별 운세는 무료예요. 친구에게 공유하면 4월도 열려요.'),
            ('12개월 전체는 어떻게 보나요?', '1회 결제로 12개월 월별 운세와 직장·재물·연애운 좋은 달, 조심할 달 요약을 볼 수 있어요. 결제 후 받은 이용 코드를 넣으면 바로 열려요.'),
            ('가족 운세도 볼 수 있나요?', '네. 이용 코드를 넣은 기기에서는 생년월일만 바꿔 넣으면 가족의 12개월 운세도 볼 수 있어요. 온 가족을 표 하나로 보거나 부모님께 링크로 보내려면 <a href="/family">가족 신년운세</a>를 이용해 주세요.')]
-    js = r'''<script>
+    js = r'''<script src="/assets/report.js" defer></script>
+<script>
 var LAST=null;
 var TG={
  jeonggwan:['정관',[5,3,4,4],'인정과 안정이 오는 달','일과 관계 모두 정해진 틀 안에서 신뢰가 쌓이는 때예요. 평가·계약·약속처럼 공식적인 일을 진행하기 좋고, 진지한 인연이 이어지기 쉬운 달로 봐요.'],
@@ -76,21 +77,22 @@ function full(r,t,tag){var g=TG[t];return '<div class="month"><div class="h">202
 function lockr(r,t){return '<div class="lock"><span>2027년 '+r[0]+'월 · '+MG.S[r[1]]+MG.B[r[2]]+' <span style="filter:blur(4px)" aria-hidden="true">'+TG[t][2]+'</span></span><span>🔒</span></div>';}
 function pick(rows,ax){return rows.filter(function(x){return TG[x[1]][1][ax]>=4;}).sort(function(a,b){return TG[b[1]][1][ax]-TG[a[1]][1][ax];}).slice(0,3).map(function(x){return x[0][0]+'월';});}
 function summ(rows){var q=[0,1,2,3].map(function(k){var s=0;rows.slice(k*3,k*3+3).forEach(function(x){s+=TG[x[1]][1].reduce(function(a,b){return a+b;},0);});return s;}),bq=q.indexOf(Math.max.apply(null,q));
- var so=function(a){return a.slice().sort(function(x,y){return parseInt(x)-parseInt(y);});};return {job:so(pick(rows,0)),money:so(pick(rows,1)),love:so(pick(rows,2)),ppl:so(pick(rows,3)),cau:rows.filter(function(x){return x[1]==='geopjae';}).map(function(x){return x[0][0]+'월';}),talk:rows.filter(function(x){return x[1]==='sanggwan';}).map(function(x){return x[0][0]+'월';}),bq:bq};}
+ var so=function(a){return a.slice().sort(function(x,y){return parseInt(x)-parseInt(y);});};return {job:so(pick(rows,0)),money:so(pick(rows,1)),love:so(pick(rows,2)),ppl:so(pick(rows,3)),cau:rows.filter(function(x){return x[1]==='geopjae';}).map(function(x){return x[0][0]+'월';}),talk:rows.filter(function(x){return x[1]==='sanggwan';}).map(function(x){return x[0][0]+'월';}),bq:bq,top:(function(){var v=rows.map(function(x){return TG[x[1]][1].reduce(function(a,b){return a+b;},0);}),m=Math.max.apply(null,v);return rows.filter(function(x,i){return v[i]===m;}).map(function(x){return x[0][0];});})()};}
 function sumHtml(S){return '<div class="card"><h3>🧭 2027년 한눈에 보기</h3><ul style="padding-left:18px;margin:0">'
    +'<li><b>직장운 좋은 달:</b> '+(S.job.join(', ')||'뚜렷한 달 없음')+'</li><li><b>재물운 좋은 달:</b> '+(S.money.join(', ')||'뚜렷한 달 없음')+'</li>'
    +'<li><b>연애운 좋은 달:</b> '+(S.love.join(', ')||'뚜렷한 달 없음')+'</li><li><b>사람 운 좋은 달:</b> '+(S.ppl.join(', ')||'—')+'</li>'
    +'<li><b>지출·큰 결정 조심할 달:</b> '+(S.cau.join(', ')||'없음')+'</li><li><b>말조심할 달:</b> '+(S.talk.join(', ')||'없음')+'</li>'
-   +'<li><b>가장 힘이 실리는 분기:</b> '+(S.bq+1)+'분기('+(S.bq*3+1)+'~'+(S.bq*3+3)+'월)</li></ul>'
-   +'<button class="btn w" style="margin-top:12px" onclick="wall()">📱 배경화면 카드로 저장</button></div>';}
+   +'<li><b>가장 힘이 실리는 달:</b> '+S.top.join('월, ')+'월</li></ul>'
+   +'</div>';}
 var LS=null,LN='',GIFT=null;
-function wall(){if(!LS)return;var c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');
- var g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#fbe6c6');g.addColorStop(1,'#f3e7d3');x.fillStyle=g;x.fillRect(0,0,1080,1920);
- x.fillStyle='#33466b';x.textAlign='center';x.font='bold 64px sans-serif';x.fillText('2027 정미년',540,330);x.font='bold 88px sans-serif';x.fillStyle='#e8654f';x.fillText(LN+'의 한 해',540,450);
- var L=[['💼 직장운 좋은 달',LS.job],['💰 재물운 좋은 달',LS.money],['💗 연애운 좋은 달',LS.love],['🤝 사람 운 좋은 달',LS.ppl],['⚠️ 지출 조심할 달',LS.cau],['🤐 말조심할 달',LS.talk]],y=600;
- L.forEach(function(r){x.fillStyle='#ffffff';x.beginPath();x.roundRect?x.roundRect(110,y,860,150,40):x.rect(110,y,860,150);x.fill();x.fillStyle='#7a7163';x.font='bold 40px sans-serif';x.textAlign='left';x.fillText(r[0],160,y+65);x.fillStyle='#43354b';x.font='bold 52px sans-serif';x.fillText(r[1].join(' · ')||'—',160,y+128);y+=180;});
- x.textAlign='center';x.fillStyle='#43354b';x.font='bold 50px sans-serif';x.fillText('가장 힘이 실리는 때: '+(LS.bq+1)+'분기 ('+(LS.bq*3+1)+'~'+(LS.bq*3+3)+'월)',540,y+80);
- MG.saveImg(c,'2027-'+LN+'.png');MG.ev('mg27_wall');}
+var RD=null;
+async function rep(k,b){if(!RD)return;var o=b.textContent;b.disabled=true;b.textContent='만드는 중…';try{
+ if(k==='full'){var r=await MG.rep.full(RD,function(n,t){b.textContent='만드는 중… '+n+'/'+t+'쪽';});MG.viewer({title:'2027 신년운세 리포트',btn:'전체 리포트 저장하기 (PDF)',main:{b:r.pdf,n:'2027-unse-report.pdf'},files:r.pages.map(function(p,i){return {b:p,n:'2027-unse-'+(i+1)+'.jpg'};})});}
+ else{var c=await MG.rep[k](RD);MG.viewer({title:k==='card'?'2027 요약 카드':'2027 배경화면',files:[{b:c,n:k==='card'?'2027-unse-card.jpg':'2027-unse-wallpaper.jpg'}]});}
+ MG.ev('mg27_rep',{k:k});}catch(e){alert('파일을 만들지 못했어요. 화면을 새로고침한 뒤 다시 눌러 주세요.');}
+ b.disabled=false;b.textContent=o;}
+function dlHtml(f){return '<div class="card center dlbox"><h3 class="mt0">'+(f?'내 리포트 저장하기':'내 카드 저장하기')+'</h3>'+(f?'<p style="margin:0">12개월 풀이 전체를 11쪽 파일로 받아 두세요.</p><button class="btn gold w" onclick="rep(\'full\',this)">전체 리포트 받기 (PDF 11쪽)</button>':'<img class="pv" id="pv" alt="내 2027 요약 카드 미리보기" onclick="this.nextElementSibling.click()">')+'<button class="btn '+(f?'ghost':'gold')+' w" onclick="rep(\'card\',this)">요약 카드 받기</button><button class="btn ghost w" onclick="rep(\'wall\',this)">휴대폰 배경화면 받기</button></div>';}
+async function pv(){var g=MG.$('pv');if(!g)return;try{g.src=URL.createObjectURL(await MG.rep.card(RD));}catch(e){g.remove();}}
 /* 무료 1~3월 배경화면: 위쪽 1/4은 잠금화면 시계 자리로 비워 둔다 */
 async function wall3(){if(!R3)return;var F='Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif',c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');
  x.fillStyle='#f8ebd5';x.fillRect(0,0,1080,1920);x.fillStyle='#fbdcae';x.beginPath();x.arc(540,1990,760,0,7);x.fill();
@@ -100,7 +102,7 @@ async function wall3(){if(!R3)return;var F='Pretendard,"Apple SD Gothic Neo","Ma
   x.textAlign='left';x.fillStyle='#2c3142';fit(x,g[2],284,y+88,680,'800',46,F);x.fillStyle='#6b6356';fit(x,TIP[r[1]][0],284,y+148,680,'600',34,F);});
  var im=new Image();im.src='/img/tg-fan.webp';try{await im.decode();x.drawImage(im,330,1374,420,420*im.naturalHeight/im.naturalWidth);}catch(e){}
  x.fillStyle='#33466b';x.fillRect(0,1752,1080,168);x.textAlign='center';x.fillStyle='#fff';x.font='800 44px '+F;x.fillText('unse.jobok.co.kr',540,1822);x.fillStyle='#d3dbea';x.font='600 30px '+F;x.fillText('운세보는 호랭이 · 생일로 보는 2027 달력',540,1872);
- MG.saveImg(c,'2027-1-3.png');MG.ev('mg27_wall_free');}
+ MG.saveImg(c,'2027-1-3.png','무료 1~3월 배경화면');MG.ev('mg27_wall_free');}
 function fit(x,t,l,y,w,wt,s,F){do{x.font=wt+' '+s+'px '+F;s-=2;}while(x.measureText(t).width>w&&s>22);x.fillText(t,l,y);}
 var R3=null;
 function calc(scroll){
@@ -116,8 +118,10 @@ function calc(scroll){
  var shared=MG.load('nf27-shared')==='1';
  LS=summ(rows);LN=nm;R3=rows.slice(0,3);
  var c={a:0,b:0,d:0};rows.forEach(function(x){var a=TG[x[1]][1];if(a[0]>=4)c.a++;if(a[1]>=4)c.b++;if(a[2]>=4)c.d++;});
- if(!U&&MG.unlocked('ny27s'))html='<div id="mysum" class="fade" style="scroll-margin-top:76px">'+sumHtml(LS).replace('🧭 2027년 한눈에 보기','✅ 내 요약 카드 (구매한 상품)')+'</div>'+html;
+ if(U||MG.unlocked('ny27s'))RD={rows:rows,yt:yt,br:br,LS:LS,name:MG.animal(st,br),ilju:nm,birth:p[0]+'년 '+p[1]+'월 '+p[2]+'일생',year:YEAR[yt],zb:zb,year1:YEAR[yt].split('. ')[0].replace(/해예요$/,'해'),zname:zb===10?'개':TN(zb),zrel:ZREL[zb],sam:!!sam,rel:rel,gz:gz};
+ if(!U&&MG.unlocked('ny27s'))html='<div id="mysum" class="fade" style="scroll-margin-top:76px">'+sumHtml(LS).replace('🧭 2027년 한눈에 보기','✅ 내 요약 카드 (구매한 상품)')+dlHtml(false)+'</div>'+html;
  if(U){
+  html=dlHtml(true)+html;
   html+='<div class="card"><h3>📅 2027년 월별 운세 (1~12월)</h3>'+rows.map(function(x){return full(x[0],x[1]);}).join('')+'</div>'+sumHtml(LS);
  }else{
   var open=function(i){return i<3||(shared&&i<4);};
@@ -129,7 +133,7 @@ function calc(scroll){
  }
  html+=MG.xjob(c.a,'2027');
  html+='<p class="note" style="margin-top:12px">일간과 해·달 천간의 십신 관계로 풀이한 재미 콘텐츠이며 미래를 예측하지 않아요. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있어요.</p>';
- out.innerHTML=html;if(scroll)out.scrollIntoView({behavior:'smooth'});
+ out.innerHTML=html;pv();if(scroll)out.scrollIntoView({behavior:'smooth'});
  if(!U&&MG.$('pay'))MG.sticky('내 4월~12월 이어서 보기 · 4,900원');else MG.unsticky();
  if(own){}else if(MG.dSeol()>0)out.insertAdjacentHTML('beforeend',MG.seolCard('2027'));else out.insertAdjacentHTML('beforeend','<a class="card shop-card" href="/family" onclick="MG.ev(\'mg_2027_fam\')"><img src="/img/tg-read.webp" alt="" loading="lazy"><span><b>부모님·배우자·아이는 어떤 해일까?</b><small>생일만 넣으면 가족 달력 1~3월을 무료로 보여 드려요</small></span></a>');
  if(U&&!own)out.insertAdjacentHTML('beforeend',MG.crossSell('ny27'));

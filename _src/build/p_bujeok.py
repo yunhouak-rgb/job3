@@ -54,9 +54,7 @@ async function draw(scroll){var paid=MG.unlocked('bj'),inf=info(),cv=await rende
  +(paid?'<p class="note">고화질·사주 맞춤 부적이 열려 있어요.'+(inf?'':' 생년월일을 넣으면 일주 동물과 좋은 달이 들어가요.')+'</p>':'')+'</div>';
  if(!paid){var t=BJ[CUR];h+=MG.payBox('bj',{kicker:'✦ '+(inf?inf.nm+' 전용':'사주 맞춤'),title:'사주 맞춤 행운 부적 열기',items:['🖼️ 고화질(1440×2560) · 하단 문구 없는 깨끗한 배경화면','🐾 내 일주 동물 캐릭터가 부적에 쏙','🎨 내 일간에 맞는 행운의 색으로 배경 변경',(inf?'📅 '+t[5]+' '+(inf.months.join('·')||'—')+'월 표시':'📅 2027년 '+t[5]+' 표시'),'♾️ 6종 부적 모두, 가족 것까지 계속 만들기'],cta:'맞춤 부적 만들기'});}
  MG.$('bjOut').innerHTML=h;if(scroll)MG.$('bjOut').scrollIntoView({behavior:'smooth'});MG.ev('mg_bj_make',{k:CUR,paid:paid?1:0,birth:inf?1:0});}
-function save(){var cv=window._cv;MG.ev('mg_bj_save',{k:CUR});cv.toBlob(function(b){var f=new File([b],'horangi-bujeok-'+CUR+'.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'내 행운 부적'}).catch(function(){});}
- else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();}},'image/png');}
+function save(){var cv=window._cv;MG.ev('mg_bj_save',{k:CUR});MG.saveImg(cv,'horangi-bujeok-'+CUR+'.png','내 행운 부적');}
 function sh(){MG.share('행운 부적 선물 🎁','너한테 '+BJ[CUR][0]+' 하나 만들어 줄게! 여기서 네 이름 넣고 받아 가 ✨',location.origin+'/bujeok-'+CUR+'?gift=1');MG.ev('mg_share',{page:'bujeok',k:CUR});}
 document.addEventListener('DOMContentLoaded',async function(){await MG.codeFromUrl();MG.fillBirth('bjB','bjBLate');if(MG.unlocked('bj')){var bd=MG.$('bjB').closest('details');if(bd){bd.open=true;bd.querySelector('summary').textContent='🌙 생년월일을 넣어야 사주 맞춤 부적이 돼요';}}MG.$('bjWish').value=BJ[CUR][1];MG.$('bjWish').addEventListener('input',function(){this.dataset.touched=1;});
  if(new URLSearchParams(location.search).get('gift'))MG.$('bjOut').innerHTML='<div class="card center fade"><b>🎁 친구가 부적을 선물했어요!</b><p class="note">이름만 넣으면 나만의 '+BJ[CUR][0]+'이 완성돼요.</p></div>';});

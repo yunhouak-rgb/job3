@@ -74,7 +74,7 @@ MG.BR=[
  '의리 있고 책임감이 강해요. 내 사람은 끝까지 지켜요.',
  '마음이 넓고 복이 많다고 봐요. 즐길 줄 알고 먹는 것도 좋아해요.'
 ];
-MG.ilju=function(st,br){return MG.S[st]+MG.B[br]+'일주';};
+MG.ilju=function(st,br){return st===2&&br===8?'병신(丙申)일주':MG.S[st]+MG.B[br]+'일주';};
 MG.animal=function(st,br){return MG.ACOL[MG.el(st)]+' '+MG.ANI[br][1];};
 // 오늘 날짜(한국 시간)
 MG.todayKST=function(){var n=new Date(Date.now()+9*3600000);return[n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate()];};
@@ -100,6 +100,7 @@ MG.unlocked=function(k){var v=MG.load('mg-u-'+k);if(v&&(MG.P[k].h.indexOf(v)>=0|
 MG.applyCode=async function(raw){var c=(raw||'').trim().toUpperCase();if(!c)return[];var h=await MG.hash(c),got=[];
  if(MG.P.pkg.h.indexOf(h)>=0){['ny27','love27','gh','pkg'].forEach(function(k){MG.save('mg-u-'+k,h);});got=['pkg'];}
  else Object.keys(MG.P).forEach(function(k){if(MG.P[k].h.indexOf(h)>=0){MG.save('mg-u-'+k,h);got.push(k);if(k==='ny27')MG.save('nf27-unlock',h);}});
+ if(got.length)MG.save('mg-raw',c);
  if(got.length)MG.ev('mg_unlock',{p:got.join(',')});return got;};
 MG.codeFromUrl=async function(){var q=new URLSearchParams(location.search).get('code');if(q){var g=await MG.applyCode(q);if(g.length){history.replaceState(null,'',location.pathname);MG.opened(g);return true;}}var o=null;try{o=sessionStorage.getItem('mg-open');sessionStorage.removeItem('mg-open');}catch(e){}if(o){MG.opened(o.split(','));return true;}return false;};
 /* 결제 링크·이용 코드로 열렸을 때 안내 */
@@ -176,8 +177,22 @@ document.addEventListener('DOMContentLoaded',function(){try{MG.inviteToast();}ca
 MG.menu=function(o){var m=MG.$('allmenu'),b=document.querySelector('.mbtn');if(!m)return;var open=o===undefined?m.hidden:o;m.hidden=!open;document.documentElement.classList.toggle('mopen',open);if(b)b.setAttribute('aria-expanded',open);if(open){MG.ev('mg_menu_open',{p:location.pathname});var c=m.querySelector('.amh button');c&&c.focus();}else if(b)b.focus({preventScroll:true});};
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var m=MG.$('allmenu');if(m&&!m.hidden)MG.menu(false);else if(document.activeElement&&document.activeElement.closest('.gnb'))document.activeElement.blur();});
 document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.snb [aria-current]');if(c){var p=c.closest('.in');p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2;}});
-/* 그림 저장: 휴대폰은 공유창(사진에 저장), PC는 내려받기 */
-MG.saveImg=function(c,name){c.toBlob(function(b){var f;try{f=new File([b],name,{type:'image/png'});}catch(e){}var dl=function(){var a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(b);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},9e3);};if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(e){if(e.name!=='AbortError')dl();});else dl();},'image/png');};
+/* 저장 창: 완성된 그림을 먼저 보여 주고 내려받는다. files=[{b:Blob,n:영문 파일명}], o={main:Blob+이름, title} */
+MG.inapp=function(){return /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent);};
+MG.dl=function(b,n){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.rel='noopener';a.style.display='none';
+ function go(){document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);setTimeout(function(){URL.revokeObjectURL(a.href);},6e5);}
+ if(ios&&navigator.canShare){var f=new File([b],n,{type:b.type});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e.name!=='AbortError')go();});return;}}go();};
+MG.outUrl=function(){var c=MG.load('mg-raw'),p=location.pathname+(c?'?code='+encodeURIComponent(c):'');if(/KAKAOTALK/i.test(navigator.userAgent))return 'kakaotalk://web/openExternal?url='+encodeURIComponent(location.origin+p);if(/Android/i.test(navigator.userAgent))return 'intent://'+location.host+p+'#Intent;scheme=https;package=com.android.chrome;end';return '';};
+MG.viewer=function(o){var old=MG.$('mgv');old&&old.remove();var d=document.createElement('div'),us=[],back=document.activeElement;d.id='mgv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',o.title);
+ var m=o.main||o.files[0],inapp=MG.inapp(),out=inapp?MG.outUrl():'';
+ d.innerHTML='<div class="mgv-h"><b>'+o.title+'</b><button type="button" class="mgv-x" aria-label="닫기">✕</button></div><div class="mgv-b"></div><div class="mgv-f">'+(inapp?'<p>지금 보는 앱 안에서는 파일 저장이 막힐 수 있어요.'+(out?'':' 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.')+'</p>'+(out?'<a class="btn gold w" href="'+out+'">인터넷 앱으로 열어서 저장하기</a>':''):'<button type="button" class="btn gold w" data-s>'+(o.btn||'저장하기')+'</button>')+'<button type="button" class="btn ghost w" data-k hidden>카톡 등으로 보내기</button><p class="note" role="status">'+(o.main?'11쪽 전체가 파일 하나로 저장돼요. 필요한 쪽만 저장하려면 그림을 길게 누르세요.':'저장이 안 되면 그림을 길게 눌러 "이미지 저장"을 누르세요.')+'</p></div>';
+ o.files.forEach(function(f,i){var u=URL.createObjectURL(f.b),g=new Image();us.push(u);g.src=u;g.alt=o.title+(o.files.length>1?' '+(i+1)+'쪽':'');d.querySelector('.mgv-b').appendChild(g);});
+ function close(){d.remove();document.documentElement.classList.remove('mopen');us.forEach(function(u){URL.revokeObjectURL(u);});document.removeEventListener('keydown',esc);back&&back.focus&&back.focus({preventScroll:true});}function esc(e){if(e.key==='Escape')close();}
+ d.querySelector('.mgv-x').onclick=close;document.addEventListener('keydown',esc);var s=d.querySelector('[data-s]');if(s)s.onclick=function(){MG.dl(m.b,m.n);MG.ev('mg_save',{k:m.n});d.querySelector('.note').textContent='저장했어요. 갤러리나 "내 파일 › 다운로드"에서 볼 수 있어요. 안 보이면 그림을 길게 눌러 저장하세요.';};
+ try{var f=new File([m.b],m.n,{type:m.b.type}),k=d.querySelector('[data-k]');if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){k.hidden=false;k.onclick=function(){navigator.share({files:[f],title:o.title}).catch(function(){});};}}catch(e){}
+ document.body.appendChild(d);document.documentElement.classList.add('mopen');d.querySelector('.mgv-x').focus({preventScroll:true});};
+MG.saveImg=function(c,name,title){c.toBlob(function(b){MG.viewer({title:title||'그림 저장',files:[{b:b,n:name.replace(/[^\w.-]/g,'').replace(/\.png$/,'')+'.jpg'}]});},'image/jpeg',.92);};
 /* 입춘(2027-02-04 10:46 KST)까지 남은 날 */
 MG.dSeol=function(){var t=Date.UTC(2027,1,6,15,0),n=Date.now();return n<t?Math.ceil((t-n)/864e5):0;};
 MG.seolTxt=function(){var d=MG.dSeol();return d>0?'설날까지 D-'+d:'';};
