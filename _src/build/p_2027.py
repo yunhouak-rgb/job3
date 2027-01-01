@@ -136,7 +136,7 @@ function calc(scroll){
  out.innerHTML=html;pv();if(scroll)out.scrollIntoView({behavior:'smooth'});
  if(!U&&MG.$('pay'))MG.sticky('내 4월~12월 이어서 보기 · 4,900원');else MG.unsticky();
  if(own){}else if(MG.dSeol()>0)out.insertAdjacentHTML('beforeend',MG.seolCard('2027'));else out.insertAdjacentHTML('beforeend','<a class="card shop-card" href="/family" onclick="MG.ev(\'mg_2027_fam\')"><img src="/img/tg-read.webp" alt="" loading="lazy"><span><b>부모님·배우자·아이는 어떤 해일까?</b><small>생일만 넣으면 가족 달력 1~3월을 무료로 보여 드려요</small></span></a>');
- if(U&&!own)out.insertAdjacentHTML('beforeend',MG.qna('buyer')+MG.crossSell('ny27'));
+ if(U&&!own)out.insertAdjacentHTML('beforeend',MG.det('buyer')+MG.crossSell('ny27'));
  MG.ev('mg27_calc',{year_god:yt});}
 function shareUnlock(){MG.share('2027 정미년, 내 운이 강한 달은?','생년월일만 넣으면 2027년 월별 운세를 알려줘요 🧧',location.origin+'/2027',function(){MG.save('nf27-shared','1');MG.ev('mg27_share_unlock');calc();});}
 document.addEventListener('DOMContentLoaded',async function(){var OP=await MG.codeFromUrl();GIFT=await MG.readGift();if(GIFT){MG.$('nb').value=GIFT.b;var gt=document.createElement('p');gt.className='card center';gt.style.background='#fff8e9';gt.style.scrollMarginTop='76px';gt.innerHTML='<b style="font-size:1.15rem"></b><br>가족이 보낸 2027년 12개월 운세예요. 아래로 내려서 보세요.';gt.firstChild.textContent='🎁 '+(GIFT.n==='나'?'':GIFT.n+', ')+'선물이 도착했어요';MG.$('out').before(gt);MG.ev('mg_gift_open');calc(false);gt.scrollIntoView({block:'start'});return;}MG.fillBirth('nb','nbLate');if(MG.$('nb').value)calc(OP||location.hash==='#go');});
