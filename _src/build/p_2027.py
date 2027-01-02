@@ -126,14 +126,14 @@ function calc(scroll){
  }else{
   var open=function(i){return i<3||(shared&&i<4);};
   html+='<div class="card" id="cal"><h3>📅 '+nm+'의 2027 운세 달력</h3><div class="grid g3 center" style="grid-template-columns:repeat(3,1fr);margin:6px 0 10px"><div class="tile t-yel" style="padding:10px"><b>'+c.a+'개월</b><small>직장운 강한 달</small></div><div class="tile t-mint" style="padding:10px"><b>'+c.b+'개월</b><small>재물운 강한 달</small></div><div class="tile t-pink" style="padding:10px"><b>'+c.d+'개월</b><small>연애운 강한 달</small></div></div>'
-   +'<p class="note">내 재물운이 가장 강한 달은 <b>?월</b>, 큰 결정을 미루면 좋은 달은 <b>?월</b> 🔒<br>'+(shared?'1~4월':'1~3월')+'은 무료로 열어 두었어요.</p>'+rows.map(function(x,i){return open(i)?full(x[0],x[1],'무료'):lockr(x[0],x[1]);}).join('')+'<button class="btn ghost w" style="margin-top:14px" onclick="wall3()">무료 1~3월을 폰 배경화면으로 저장</button></div>'
+   +'<p class="note">내 재물운이 가장 강한 달은 <b>?월</b>, 큰 결정을 미루면 좋은 달은 <b>?월</b> 🔒<br>'+(shared?'1~4월':'1~3월')+'은 무료로 열어 두었어요.</p>'+rows.map(function(x,i){return open(i)?full(x[0],x[1],'무료'):(i>0&&open(i-1)?MG.mid(x[0][0]):'')+lockr(x[0],x[1]);}).join('')+'<button class="btn ghost w" style="margin-top:14px" onclick="wall3()">무료 1~3월을 폰 배경화면으로 저장</button></div>'
    +(shared?'':'<div class="card center"><b>친구에게 공유하면 4월을 바로 열어 드려요 💌</b><p class="note">카카오톡·인스타·문자 등 공유창으로 보내요. PC에서는 링크가 복사돼요.</p><button class="btn ghost w" onclick="shareUnlock()">공유하고 4월 열기</button></div>')
    +MG.tiers({from:'2027',kicker:'✦ '+p[0]+'년 '+p[1]+'월 '+p[2]+'일생 전용',title:'내 4월~12월, 이어서 볼까요?',seasonal:'사주에서 새해는 입춘(2027년 2월 4일)에 시작돼요. 한 해 계획은 입춘 전에 세워 두세요.',cta:'12개월 전체 보기'});
   MG.ev('mg27_paywall_view');
  }
  html+=MG.xjob(c.a,'2027');
  html+='<p class="note" style="margin-top:12px">일간과 해·달 천간의 십신 관계로 풀이한 재미 콘텐츠이며 미래를 예측하지 않아요. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있어요.</p>';
- out.innerHTML=html;pv();if(scroll)out.scrollIntoView({behavior:'smooth'});
+ out.innerHTML=html;pv();MG.seen(['mid','pay','det']);if(scroll)out.scrollIntoView({behavior:'smooth'});
  if(!U&&MG.$('pay'))MG.sticky('내 4월~12월 이어서 보기 · 4,900원');else MG.unsticky();
  if(own){}else if(MG.dSeol()>0)out.insertAdjacentHTML('beforeend',MG.seolCard('2027'));else out.insertAdjacentHTML('beforeend','<a class="card shop-card" href="/family" onclick="MG.ev(\'mg_2027_fam\')"><img src="/img/tg-read.webp" alt="" loading="lazy"><span><b>부모님·배우자·아이는 어떤 해일까?</b><small>생일만 넣으면 가족 달력 1~3월을 무료로 보여 드려요</small></span></a>');
  if(U&&!own)out.insertAdjacentHTML('beforeend',MG.det('buyer')+MG.crossSell('ny27'));
