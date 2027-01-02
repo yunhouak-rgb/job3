@@ -128,7 +128,9 @@ function run(){var r=calcSaju();if(!r)return;var c=r.cnt,tot=c.reduce(function(a
  +'<h4>많은 기운</h4><ul>'+top.map(function(i){return '<li><b>'+OH[i][0]+'</b> — '+OH[i][5]+'이 커요. '+OH[i][6]+'.</li>';}).join('')+'</ul>'
  +(no.length?'<h4>없는 기운</h4><ul>'+no.map(function(i){return '<li><b>'+OH[i][0]+'</b> — '+OH[i][7]+'. 어울리는 색은 '+OH[i][4]+', 방향은 '+OH[i][3]+'이에요.</li>';}).join('')+'</ul>':'<p>다섯 기운이 모두 들어 있는 사주예요.</p>')
  +'<p class="note">글자 개수만 센 간단 분석이에요. 재미로 참고해 주세요.</p><a class="btn gold w" href="/2027">이 사주의 2027년 열두 달 보기 (무료)</a><a class="btn ghost w" style="margin-top:8px" href="/saju">내 일주 성격 풀이 보기</a></div>';
- $('out').innerHTML=h;$('out').scrollIntoView({behavior:'smooth',block:'start'});try{MG.ev('mg_ohaeng',{no:no.length});}catch(e){}}
+ var w=no.length?no[0]:c.indexOf(Math.min.apply(null,c)),ST=[['초록','그린 아벤츄린, 녹색 옥'],['빨강','카넬리안, 붉은 마노'],['노랑·갈색','호안석, 시트린'],['흰색','백수정, 백마노'],['검정·파랑','오닉스, 소달라이트']][w];
+ h+='<div class="card" id="band"><small class="pay-kicker">전통에서는 모자란 기운을 색으로 채웠어요</small><h3>나에게 어울리는 팔찌 색은 '+ST[0]+'</h3><p>가장 적은 기운은 <b>'+OH[w][0]+'('+OH[w][1]+')</b>이에요. 이 색에 흔히 쓰는 돌은 '+ST[1]+'이에요.</p><p><b>사주 오행 팔찌를 준비할지 고민하고 있어요.</b> 나온다면 얼마까지 괜찮으세요? 결제는 없고 의견만 받아요.</p><div class="row" id="bq">'+['1만 원대','2만 원대','3만 원 이상','안 살래요'].map(function(t,i){return '<button class="btn ghost" style="flex:1 1 40%;font-size:1rem;padding:12px" onclick="bq('+i+')">'+t+'</button>';}).join('')+'</div><p class="note">장신구로 보는 색 이야기예요. 건강이나 운을 바꾸는 효과가 있다는 뜻은 아니에요.</p></div>'+MG.more('ohaeng',r.d[0]);window.bq=function(i){MG.ev('mg_band',{a:['1','2','3','no'][i],e:w});MG.$('bq').innerHTML='<p class="center" style="width:100%"><b>의견 고마워요!</b></p>';};
+ $('out').innerHTML=h;MG.seen(['band']);$('out').scrollIntoView({behavior:'smooth',block:'start'});try{MG.ev('mg_ohaeng',{no:no.length});}catch(e){}}
 </script>'''.replace('%OH%', json.dumps(OH, ensure_ascii=False))
     faq = [('내 사주 오행은 어떻게 확인하나요?', '생년월일을 넣으면 사주 글자를 뽑아 목·화·토·금·수 개수를 바로 세어 줍니다. 태어난 시간을 넣으면 여덟 글자로 셉니다.'),
            ('없는 오행이 있으면 안 좋은가요?', '아닙니다. 글자가 여덟 개뿐이라 한두 기운이 비는 사주는 드물지 않습니다. 개수만으로 좋고 나쁨을 정하지 않습니다.'),

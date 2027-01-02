@@ -31,6 +31,7 @@ def son():
 <div style="margin-top:12px"><button class="btn w" onclick="chk()">손없는날 확인 🔎</button></div><div id="so"></div></section>
 <section class="card"><h2 class="mt0">2027 손없는날 1월~12월</h2><p class="note">분홍색은 주말·공휴일과 겹치는 날이에요. 이사 수요가 몰리니 일찍 예약하세요.</p>
 <div style="overflow-x:auto"><table class="gtable"><thead><tr><th>월</th><th>손없는날 (양력)</th><th>개수</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<section class="card center" style="background:#fbe6df"><h2 class="mt0">손 없는 날이어도 나와 부딪히면 피해요</h2><p>생일을 넣으면 내 띠와 태어난 날에 맞는 이사·계약·개업 날짜를 골라 드려요.</p><a class="btn gold w" href="/good-day" onclick="MG.ev('mg_more',{{p:'gd',from:'son'}})">내 좋은 날 무료로 보기</a></section>
 <section class="card"><h2 class="mt0">2026년 12월 남은 손없는날</h2><p>{dec26}</p></section>
 <section class="card"><h2 class="mt0">🧧 2027년, 이사보다 먼저 볼 것</h2><p>손없는날은 날짜만 보는 방법이에요. 내 띠와 사주로 보는 2027년 흐름은 따로 확인해 보세요.</p>
 <div class="g4"><a class="tile t-pink" href="/2027">{IMG('tg-fan')}<b>2027 신년운세</b><small>좋은 달 미리 보기</small></a><a class="tile t-mint" href="/tti/rat">{IMG('tg-fan')}<b>띠별 운세</b><small>12띠 2027</small></a><a class="tile t-lav" href="/tojeong">{IMG('tg-fan')}<b>토정비결</b><small>2027 무료</small></a><a class="tile t-yel" href="/column/samjae-2027">{IMG('tg-fan')}<b>2027 삼재</b><small>삼재띠 확인</small></a></div></section>

@@ -79,4 +79,5 @@ async function pdf(js){var e=new TextEncoder(),out=[],len=0,off=[],n=js.length;f
  var x0=len,m=3+n*3;w('xref\n0 '+m+'\n0000000000 65535 f \n');for(i=1;i<m;i++)w(('000000000'+off[i]).slice(-10)+' 00000 n \n');w('trailer\n<</Size '+m+'/Root 1 0 R>>\nstartxref\n'+x0+'\n%%EOF');return new Blob(out,{type:'application/pdf'});}
 MG.rep={card:async function(d){await prep(d);return blob(card());},wall:async function(d){await prep(d);return blob(wall());},
  full:async function(d,cb){await prep(d);var a=[];for(var n=1;n<=TOTAL;n++){a.push(await blob(draw(n)));if(cb)cb(n,TOTAL);await new Promise(function(r){setTimeout(r,0);});}return {pages:a,pdf:await pdf(a)};}};
+MG._r={mk:mk,rr:rr,t:t,para:para,im:im,pic:pic,blob:blob,pdf:pdf,PW:PW,PH:PH};
 })();

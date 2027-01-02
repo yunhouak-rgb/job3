@@ -131,7 +131,7 @@ function calc(scroll){
    +MG.tiers({from:'2027',kicker:'✦ '+p[0]+'년 '+p[1]+'월 '+p[2]+'일생 전용',title:'내 4월~12월, 이어서 볼까요?',seasonal:'사주에서 새해는 입춘(2027년 2월 4일)에 시작돼요. 한 해 계획은 입춘 전에 세워 두세요.',cta:'12개월 전체 보기'});
   MG.ev('mg27_paywall_view');
  }
- html+=MG.xjob(c.a,'2027');
+ html+=(own?'':MG.more('2027',p[0]))+(p[0]>1977?MG.xjob(c.a,'2027'):'');
  html+='<p class="note" style="margin-top:12px">일간과 해·달 천간의 십신 관계로 풀이한 재미 콘텐츠이며 미래를 예측하지 않아요. 해는 입춘, 달은 절기를 경계로 바뀌어 양력 날짜와 며칠 차이가 날 수 있어요.</p>';
  out.innerHTML=html;pv();MG.seen(['mid','pay','det']);if(scroll)out.scrollIntoView({behavior:'smooth'});
  if(!U&&MG.$('pay'))MG.sticky('내 4월~12월 이어서 보기 · 4,900원');else MG.unsticky();

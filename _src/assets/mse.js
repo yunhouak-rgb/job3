@@ -27,5 +27,5 @@ function saju(y,m,d,hh,mi,known,male){var off=tz(y,m,d);if(!known){hh=12;mi=0;}
  var P=[H,D,M,Y],cnt=[0,0,0,0,0];P.forEach(function(p){if(p){cnt[ELG[p.s]]++;cnt[ELZ[p.b]]++;}});
  var fw=(Y.s%2===0)===!!male,days=fw?(nxt[0]-u)/1440:(u-cur[0])/1440,dn0=Math.max(1,Math.round(days/3)),mi60=i60(M.s,M.b),DU=[];
  for(var j=1;j<=10;j++){var g=gz(((mi60+(fw?j:-j))%60+60)%60);g.age=dn0+(j-1)*10;g.ss=ss(D.s,g.s);DU.push(g);}
- return {P:P,cnt:cnt,ss:P.map(function(p,i){return p?{s:i===1?'일간(나)':ss(D.s,p.s),b:ss(D.s,ZM[p.b])}:null;}),ani:ANI[Y.b],sy:sy,cur:[JN[cur[1]],fmt(cur[0],off)],nxt:[JN[nxt[1]],fmt(nxt[0],off)],du:DU,fw:fw,dnum:dn0,off:off,lunar:s2l(y,m,d)};}
+ return {P:P,cnt:cnt,ss:P.map(function(p,i){return p?{s:i===1?'일간(나)':ss(D.s,p.s),b:ss(D.s,ZM[p.b])}:null;}),ani:ANI[Y.b],sy:sy,cur:[JN[cur[1]],fmt(cur[0],off)],nxt:[JN[nxt[1]],fmt(nxt[0],off)],du:DU,fw:fw,dnum:dn0,dys:days,off:off,lunar:s2l(y,m,d)};}
 return {s2l:s2l,l2s:l2s,saju:saju,gz:gz,dn:dn,G:G,Z:Z,GK:GK,ZK:ZK,EL:EL,ELG:ELG,ELZ:ELZ,ANI:ANI,off:L.off};})();

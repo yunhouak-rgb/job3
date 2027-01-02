@@ -53,7 +53,7 @@ function run(){var D=readDate();if(!D)return;var tu=$('tu').checked,t=($('tm').v
  +'<table class="ms-t"><tr>'+hd+'</tr><tr>'+top+'</tr><tr>'+bot+'</tr></table>'
  +'<h4>오행 분포 ('+tot+'글자)</h4>'+eb+'<h4>대운 ('+(r.fw?'순행':'역행')+' · 대운수 '+r.dnum+')</h4><div class="du">'+du+'</div>'
  +'<p class="note">태어난 달의 절기: '+r.cur[0]+' '+r.cur[1]+' ~ 다음 절기 '+r.nxt[0]+' '+r.nxt[1]+(r.off===510?' · 당시 표준시 UTC+8:30 적용':'')+'</p>'
- +'<a class="btn w" href="/saju" style="margin-top:8px">이 사주, 무슨 뜻인지 풀이 보기 →</a></div>';
+ +'<a class="btn w" href="/saju" style="margin-top:8px">이 사주, 무슨 뜻인지 풀이 보기 →</a><a class="btn gold w" href="/daeun" style="margin-top:8px">내 대운, 지나온 길부터 풀어 보기 →</a></div>';
  try{MG.ev('mg_mse_run',{t:tu?0:1});}catch(e){}}
 </script>'''
     faq = [('만세력이란 무엇인가요?', '태어난 연·월·일·시를 60갑자 간지로 바꿔 사주팔자 여덟 글자를 찾는 달력입니다.'),
